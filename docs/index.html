@@ -135,7 +135,7 @@
     <div class="hud-card">
       <div class="dot"></div>
       <div>
-        <div class="title">krishna's server room</div>
+        <div class="title">Krishna's Studio</div>
         <div class="sub" id="clockLabel">Mumbai, IN · loading...</div>
       </div>
     </div>
@@ -407,8 +407,10 @@
     controls.maxDistance = 36;
     controls.maxPolarAngle = Math.PI / 2 - 0.05;
 
-    // Lights
-    const ambientLight = new THREE.AmbientLight('#94a3b8', 0.6);
+    // Lights (Natural Studio Hemisphere + Rim + Point Lights)
+    const hemiLight = new THREE.HemisphereLight('#e2e8f0', '#0b1017', 0.45);
+    scene.add(hemiLight);
+    const ambientLight = new THREE.AmbientLight('#94a3b8', 0.45);
     scene.add(ambientLight);
     const studioLight = new THREE.DirectionalLight('#fff5e6', 0);
     studioLight.position.set(-2, 6, 5);
@@ -2081,17 +2083,18 @@
     projBeam.rotation.x = Math.PI / 2 + 0.48;
     teamZone.add(projBeam);
 
-    // Articulated 3D Human Builder (realistic proportions, swivel chair, typing/gesturing arms)
+    // HQ Articulated 3D Human Builder (sculpted torso, joints, hands, facial features, shoes)
     function createPerson({ shirt, hair = '#111827', skin = '#d4956a', seated = true, typing = true }) {
       const group = new THREE.Group();
-      const shirtMat = new THREE.MeshStandardMaterial({ color: shirt, roughness: 0.72 });
-      const pMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.85 });
-      const sMat = new THREE.MeshStandardMaterial({ color: skin, roughness: 0.62 });
-      const hMat = new THREE.MeshStandardMaterial({ color: hair, roughness: 0.7 });
+      const shirtMat = new THREE.MeshStandardMaterial({ color: shirt, roughness: 0.65 });
+      const pMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.82 });
+      const sMat = new THREE.MeshStandardMaterial({ color: skin, roughness: 0.58 });
+      const hMat = new THREE.MeshStandardMaterial({ color: hair, roughness: 0.68 });
+      const shoeMat = new THREE.MeshStandardMaterial({ color: '#09090b', roughness: 0.45 });
+      const eyeMat = new THREE.MeshBasicMaterial({ color: '#0f172a' });
 
       if (seated) {
-        // Office swivel chair
-        const cBase = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.24, 0.42, 10), legMat);
+        const cBase = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.24, 0.42, 12), legMat);
         cBase.position.set(0, 0.21, 0);
         group.add(cBase);
         const cSeat = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.08, 0.46), chairMat);
@@ -2101,72 +2104,112 @@
         cBack.position.set(0, 0.78, 0.24);
         group.add(cBack);
 
-        // Seated legs
         [-0.1, 0.1].forEach((lx) => {
-          const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.06, 0.38, 10), pMat);
+          const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.06, 0.38, 12), pMat);
           thigh.rotation.x = Math.PI / 2;
           thigh.position.set(lx, 0.53, -0.15);
           group.add(thigh);
-          const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.048, 0.44, 10), pMat);
+          const knee = new THREE.Mesh(new THREE.SphereGeometry(0.058, 10, 10), pMat);
+          knee.position.set(lx, 0.53, -0.32);
+          group.add(knee);
+          const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.046, 0.44, 12), pMat);
           shin.position.set(lx, 0.28, -0.32);
           group.add(shin);
+          const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.06, 0.17), shoeMat);
+          shoe.position.set(lx, 0.04, -0.36);
+          group.add(shoe);
         });
       } else {
-        // Standing legs
         [-0.1, 0.1].forEach((lx) => {
-          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.054, 0.86, 10), pMat);
-          leg.position.set(lx, 0.43, 0);
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.052, 0.84, 12), pMat);
+          leg.position.set(lx, 0.45, 0);
           group.add(leg);
+          const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.06, 0.18), shoeMat);
+          shoe.position.set(lx, 0.03, -0.04);
+          group.add(shoe);
         });
       }
 
       const hipY = seated ? 0.58 : 0.9;
-      // Torso + Shoulders
-      const torso = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.48, 0.2), shirtMat);
+      // Sculpted oval torso + crisp collar
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.145, 0.48, 16), shirtMat);
+      torso.scale.set(1.18, 1, 0.72);
       torso.position.set(0, hipY + 0.24, 0.04);
       if (typing && seated) torso.rotation.x = -0.1;
+      torso.castShadow = true;
       group.add(torso);
 
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.1, 10), sMat);
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.065, 0.016, 8, 16), shirtMat);
+      collar.rotation.x = Math.PI / 2;
+      collar.position.set(0, hipY + 0.48, 0.02);
+      group.add(collar);
+
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.05, 0.1, 12), sMat);
       neck.position.set(0, hipY + 0.52, 0.02);
       group.add(neck);
 
-      // Rounded Head + Hair
+      // Sculpted oval Head + Ears + Eyes + Layered Hair
       const headGroup = new THREE.Group();
       headGroup.position.set(0, hipY + 0.66, 0.02);
       group.add(headGroup);
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.125, 16, 14), sMat);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.125, 20, 18), sMat);
+      head.scale.set(0.92, 1.06, 0.96);
+      head.castShadow = true;
       headGroup.add(head);
-      const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.58), hMat);
-      hairCap.position.y = 0.015;
-      headGroup.add(hairCap);
 
-      // Articulated Arms
-      const armL = new THREE.Group();
-      armL.position.set(-0.22, hipY + 0.42, 0.02);
-      group.add(armL);
-      const uArmL = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.26, 8), shirtMat);
-      uArmL.position.set(0, -0.11, -0.06);
-      uArmL.rotation.x = typing ? 0.75 : 0.25;
-      armL.add(uArmL);
-      const fArmL = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.032, 0.24, 8), sMat);
-      fArmL.position.set(0, -0.18, -0.24);
-      fArmL.rotation.x = typing ? 1.35 : 0.8;
-      armL.add(fArmL);
+      const hairCrown = new THREE.Mesh(new THREE.SphereGeometry(0.13, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.58), hMat);
+      hairCrown.scale.set(0.94, 1.05, 0.98);
+      hairCrown.position.y = 0.015;
+      headGroup.add(hairCrown);
 
-      const armR = new THREE.Group();
-      armR.position.set(0.22, hipY + 0.42, 0.02);
-      group.add(armR);
-      const uArmR = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.26, 8), shirtMat);
-      uArmR.position.set(0, -0.11, -0.06);
-      uArmR.rotation.x = typing ? 0.75 : 0.25;
-      armR.add(uArmR);
-      const fArmR = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.032, 0.24, 8), sMat);
-      fArmR.position.set(0, -0.18, -0.24);
-      fArmR.rotation.x = typing ? 1.35 : 0.8;
-      armR.add(fArmR);
+      const hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.118, 14, 12), hMat);
+      hairBack.position.set(0, 0.01, 0.025);
+      headGroup.add(hairBack);
 
-      return { group, headGroup, armL, armR, typing };
+      [-0.115, 0.115].forEach((ex) => {
+        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 8), sMat);
+        ear.position.set(ex, 0, 0);
+        headGroup.add(ear);
+      });
+      [-0.04, 0.04].forEach((ex) => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.012, 8, 8), eyeMat);
+        eye.position.set(ex, 0.012, -0.114);
+        headGroup.add(eye);
+      });
+
+      // Articulated Arms with Shoulders, Elbows & Hands
+      [-1, 1].forEach((side) => {
+        const arm = new THREE.Group();
+        arm.position.set(side * 0.21, hipY + 0.43, 0.03);
+        group.add(arm);
+
+        const shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.052, 10, 10), shirtMat);
+        arm.add(shoulder);
+
+        const uArm = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.04, 0.25, 10), shirtMat);
+        uArm.position.set(0, -0.1, -0.07);
+        uArm.rotation.x = typing ? 0.72 : 0.28;
+        arm.add(uArm);
+
+        const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 10), shirtMat);
+        elbow.position.set(0, -0.2, -0.14);
+        arm.add(elbow);
+
+        const fArm = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.03, 0.23, 10), sMat);
+        fArm.position.set(0, -0.2, -0.26);
+        fArm.rotation.x = typing ? 1.45 : 0.95;
+        arm.add(fArm);
+
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.034, 10, 10), sMat);
+        hand.position.set(0, -0.2, -0.37);
+        arm.add(hand);
+
+        if (side === -1) group.userData.armL = arm;
+        else group.userData.armR = arm;
+      });
+
+      return { group, headGroup, armL: group.userData.armL, armR: group.userData.armR, typing };
     }
 
     // Shared Live IDE Screen Texture for Team Laptops & External Monitors
