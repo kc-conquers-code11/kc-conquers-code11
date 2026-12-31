@@ -23,7 +23,7 @@
 | **Live Products** | **[FarmSeva](https://farmsevaindia.vercel.app)** · **[Zener Lab](https://zenersim.netlify.app)** · **AgroSeva** | SIH '25 Grand Finale · `550+` &amp; `360+` active learners · Quasar 4.0 Winner |
 
 <p align="center">
-  <img src="./assets/live-terminal.svg" alt="Mumbai Node — Live Terminal" width="100%" />
+  <img src="https://skillicons.dev/icons?i=ts,java,python,nodejs,spring,react,nextjs,postgres,redis,docker,git,linux&theme=dark" alt="Tech Stack" />
 </p>
 
 <p align="center">
