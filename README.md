@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://kc-conquers-code11.github.io/kc-conquers-code11/">
-    <img src="./assets/workspace-preview.svg" alt="Krishna Choudhary — Interactive 3D Studio & Server Room" width="100%" />
+    <img src="./assets/workspace-preview.svg" alt="Krishna Choudhary — 3D Studio & Server Room" width="100%" />
   </a>
 </p>
 
@@ -16,15 +16,27 @@
   </a>
 </p>
 
-| Domain | Shipped Systems | Impact &amp; Stack |
-| :--- | :--- | :--- |
-| **AI &amp; Async Infra** | **Hybrid Creative Engine** *(Clever Studio)* | 5-stage AI orchestration, **BullMQ + Redis**, RBAC, Docker, `56` Jest tests |
-| **Scale &amp; Security** | **[Otherwise Learning](https://otherwiselearning.com)** *(ex-AcadFlow)* | `2,500+` users · `60,000+` submissions · Hybrid Secure IDE &amp; **PostgreSQL RLS** |
-| **Live Products** | **[FarmSeva](https://farmsevaindia.vercel.app)** · **[Zener Lab](https://zenersim.netlify.app)** · **AgroSeva** | SIH '25 Grand Finale · `550+` &amp; `360+` active learners · Quasar 4.0 Winner |
+---
+
+### Shipped Systems
+
+| System | Impact &amp; Stack |
+| :--- | :--- |
+| **Hybrid Creative Engine** *(Clever Studio)* | 5-stage AI orchestration · **BullMQ &amp; Redis** · Docker · `56` Jest tests |
+| **[Otherwise Learning](https://otherwiselearning.com)** *(ex-AcadFlow)* | `2,500+` users · `60,000+` submissions · Secure IDE &amp; **PostgreSQL RLS** |
+| **[FarmSeva](https://farmsevaindia.vercel.app)** · **[Zener Lab](https://zenersim.netlify.app)** · **AgroSeva** | SIH '25 Grand Finale · `550+` &amp; `360+` learners · Quasar 4.0 Winner |
+
+---
+
+### Stack
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=ts,java,python,nodejs,spring,react,nextjs,postgres,redis,docker,git,linux&theme=dark" alt="Tech Stack" />
 </p>
+
+---
+
+### GitHub Activity
 
 <p align="center">
   <img height="165" src="https://github-readme-stats-krishna.vercel.app/api?username=kc-conquers-code11&show_icons=true&bg_color=080c12&border_color=1e293b&title_color=10b981&icon_color=10b981&text_color=cbd5e1&count_private=true" alt="GitHub Stats" />
@@ -32,5 +44,5 @@
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=kc-conquers-code11&background=080c12&border=1e293b&ring=10b981&fire=10b981&currStreakLabel=10b981&sideLabels=94a3b8&currStreakNum=f8fafc&sideNums=f8fafc&dates=64748b" alt="GitHub Streak" />
+  <img src="https://streak-stats.demolab.com?user=kc-conquers-code11&background=080c12&border_color=1e293b&ring=10b981&fire=10b981&currStreakLabel=10b981&sideLabels=94a3b8&currStreakNum=f8fafc&sideNums=f8fafc&dates=64748b" alt="GitHub Streak" />
 </p>
