@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Krishna Choudhary · Server Room</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23070a0f'/><circle cx='16' cy='16' r='6' fill='%2310b981'/></svg>" />
   <style>
@@ -19,7 +19,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--sans); }
-    #canvas-wrap { position: fixed; inset: 0; cursor: grab; }
+    #canvas-wrap { position: fixed; inset: 0; cursor: grab; touch-action: none; }
     #canvas-wrap.hovering { cursor: pointer; }
     #canvas-wrap:active { cursor: grabbing; }
 
@@ -66,9 +66,32 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%; max-width: 580px; background: #0c121a;
+      width: 100%; max-width: 580px; max-height: 86vh; overflow-y: auto; background: #0c121a;
       border: 1px solid var(--border); border-radius: 16px; padding: 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); animation: pop 0.18s ease-out;
+    }
+
+    @media (max-width: 768px) {
+      .hud-top {
+        top: 10px; left: 10px; right: 10px;
+        flex-direction: column; align-items: stretch; gap: 8px;
+      }
+      .hud-card { padding: 8px 12px; border-radius: 10px; }
+      .hud-links {
+        justify-content: flex-start; flex-wrap: nowrap;
+        overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .hud-links::-webkit-scrollbar, .shelf-bar::-webkit-scrollbar { display: none; }
+      .pill-btn { white-space: nowrap; font-size: 11px; padding: 6px 9px; flex-shrink: 0; }
+      .hud-bottom { bottom: 10px; max-width: calc(100vw - 20px); width: calc(100vw - 20px); }
+      .shelf-bar {
+        width: 100%; justify-content: flex-start; flex-wrap: nowrap;
+        overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        padding: 6px 8px; border-radius: 10px;
+      }
+      .hint { font-size: 10px; text-align: center; }
+      .modal { padding: 18px; border-radius: 14px; }
+      .modal h2 { font-size: 18px; }
     }
     @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
     .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
@@ -328,7 +351,8 @@
     scene.background = new THREE.Color('#070a0f');
     scene.fog = new THREE.FogExp2('#070a0f', 0.042);
 
-    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 50);
+    const aspect = window.innerWidth / window.innerHeight;
+    const camera = new THREE.PerspectiveCamera(aspect < 1 ? 60 : 45, aspect, 0.1, 50);
     camera.position.set(0.3, 3.0, 7.2);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -1724,7 +1748,9 @@
     });
 
     window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
+      const a = window.innerWidth / window.innerHeight;
+      camera.aspect = a;
+      camera.fov = a < 1 ? 60 : 45;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
