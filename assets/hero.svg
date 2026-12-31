@@ -1,14 +1,57 @@
-<svg width="840" height="168" viewBox="0 0 840 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="840" height="236" viewBox="0 0 840 236" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <pattern id="subtleGrid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#111923" stroke-width="0.8"/>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="840" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080c12"/>
+      <stop offset="100%" stop-color="#0b141a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.3" r="0.5">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#111a24" stroke-width="0.7"/>
     </pattern>
   </defs>
 
-  <rect x="1" y="1" width="838" height="166" rx="12" fill="#080c11" stroke="#1e293b" stroke-width="1"/>
-  <rect x="1" y="1" width="838" height="166" rx="12" fill="url(#subtleGrid)"/>
+  <rect x="1" y="1" width="838" height="234" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.2"/>
+  <rect x="1" y="1" width="838" height="234" rx="14" fill="url(#grid)"/>
+  <rect x="1" y="1" width="838" height="234" rx="14" fill="url(#glow)"/>
 
-  <text x="32" y="42" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">kc-conquers-code11 · mumbai, in</text>
-  <text x="32" y="88" fill="#f8fafc" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="34" font-weight="800" letter-spacing="-0.8">Krishna Choudhary</text>
-  <text x="32" y="122" fill="#94a3b8" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15">Backend &amp; product engineer. I care about systems that hold up under real users.</text>
+  <!-- Left: Who I Am & What I Do -->
+  <circle cx="30" cy="30" r="4" fill="#10b981">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="42" y="34" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">~/kc-conquers-code11 · mumbai, india</text>
+
+  <text x="30" y="80" fill="#f8fafc" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="34" font-weight="800" letter-spacing="-0.8">Krishna Choudhary</text>
+  <text x="30" y="108" fill="#10b981" font-family="'JetBrains Mono', Consolas, monospace" font-size="13.5" font-weight="600">Product &amp; Backend Engineer · AI Systems</text>
+
+  <text x="30" y="142" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="13.5">I architect AI orchestration pipelines, async backends,</text>
+  <text x="30" y="162" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="13.5">and multi-tenant products built to hold up in production.</text>
+
+  <rect x="30" y="184" width="236" height="26" rx="6" fill="#0f172a" stroke="#1e293b"/>
+  <text x="42" y="201" fill="#e2e8f0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">Backend Intern @ Clever Studio</text>
+
+  <!-- Right: 2x2 Impact Bento -->
+  <g transform="translate(492, 24)">
+    <rect x="0" y="0" width="156" height="88" rx="10" fill="#0a1017" stroke="#1e293b"/>
+    <text x="16" y="36" fill="#10b981" font-family="'JetBrains Mono', Consolas, monospace" font-size="24" font-weight="800">60K+</text>
+    <text x="16" y="56" fill="#e2e8f0" font-family="'Inter', sans-serif" font-size="11.5" font-weight="600">Submissions</text>
+    <text x="16" y="72" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="10">AcadFlow IDE</text>
+
+    <rect x="168" y="0" width="156" height="88" rx="10" fill="#0a1017" stroke="#1e293b"/>
+    <text x="184" y="36" fill="#38bdf8" font-family="'JetBrains Mono', Consolas, monospace" font-size="24" font-weight="800">2.5K+</text>
+    <text x="184" y="56" fill="#e2e8f0" font-family="'Inter', sans-serif" font-size="11.5" font-weight="600">Prod Users</text>
+    <text x="184" y="72" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="10">Campus + Labs</text>
+
+    <rect x="0" y="100" width="156" height="88" rx="10" fill="#0a1017" stroke="#1e293b"/>
+    <text x="16" y="136" fill="#a78bfa" font-family="'JetBrains Mono', Consolas, monospace" font-size="22" font-weight="800">5-STAGE</text>
+    <text x="16" y="156" fill="#e2e8f0" font-family="'Inter', sans-serif" font-size="11.5" font-weight="600">AI Engine (HCE)</text>
+    <text x="16" y="172" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="10">BullMQ · 56 tests</text>
+
+    <rect x="168" y="100" width="156" height="88" rx="10" fill="#0a1017" stroke="#1e293b"/>
+    <text x="184" y="136" fill="#fbbf24" font-family="'JetBrains Mono', Consolas, monospace" font-size="22" font-weight="800">SIH '25</text>
+    <text x="184" y="156" fill="#e2e8f0" font-family="'Inter', sans-serif" font-size="11.5" font-weight="600">Grand Finalist</text>
+    <text x="184" y="172" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="10">+ Quasar Winner</text>
+  </g>
 </svg>

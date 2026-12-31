@@ -1,0 +1,44 @@
+<svg width="840" height="196" viewBox="0 0 840 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="838" height="194" rx="14" fill="#080c12" stroke="#1e293b" stroke-width="1.2"/>
+
+  <text x="24" y="28" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">HOW I BUILD · INTERACTIVE ARCHITECTURE SANDBOX (CLICK TO PLAY ↗)</text>
+  <line x1="1" y1="42" x2="839" y2="42" stroke="#1e293b"/>
+
+  <!-- Animated Signal Line -->
+  <line x1="110" y1="108" x2="730" y2="108" stroke="#1e293b" stroke-width="2"/>
+  <circle cy="108" r="4" fill="#10b981">
+    <animate attributeName="cx" values="110;730" dur="3s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- 4 Engineering Loop Nodes -->
+  <g transform="translate(24, 64)">
+    <rect width="180" height="92" rx="10" fill="#0b121a" stroke="#38bdf8" stroke-width="1"/>
+    <text x="16" y="24" fill="#38bdf8" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700">01 · INGEST &amp; GUARD</text>
+    <text x="16" y="48" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="13" font-weight="700">RBAC + Rate Limits</text>
+    <text x="16" y="68" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="10">TypeScript · Node · Spring</text>
+  </g>
+
+  <g transform="translate(226, 64)">
+    <rect width="180" height="92" rx="10" fill="#0b121a" stroke="#10b981" stroke-width="1"/>
+    <text x="16" y="24" fill="#10b981" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700">02 · ASYNC &amp; AI</text>
+    <text x="16" y="48" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="13" font-weight="700">Queues + Retries</text>
+    <text x="16" y="68" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="10">BullMQ · Redis · Multi-LLM</text>
+  </g>
+
+  <g transform="translate(428, 64)">
+    <rect width="180" height="92" rx="10" fill="#0b121a" stroke="#a78bfa" stroke-width="1"/>
+    <text x="16" y="24" fill="#a78bfa" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700">03 · DATA ISOLATION</text>
+    <text x="16" y="48" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="13" font-weight="700">DB-Layer Invariants</text>
+    <text x="16" y="68" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="10">PostgreSQL RLS · Docker</text>
+  </g>
+
+  <g transform="translate(630, 64)">
+    <rect width="186" height="92" rx="10" fill="#0a1814" stroke="#10b981" stroke-width="1.2"/>
+    <text x="16" y="24" fill="#10b981" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700">04 · REAL ADOPTION</text>
+    <text x="16" y="48" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="13" font-weight="700">Ship &amp; Measure</text>
+    <text x="16" y="68" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace" font-size="10">2.5k+ users · 56 Jest tests</text>
+  </g>
+
+  <text x="816" y="180" text-anchor="end" fill="#10b981" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700">[ ▶ TEST PIPELINE &amp; RLS SANDBOX LIVE ↗ ]</text>
+</svg>
+
