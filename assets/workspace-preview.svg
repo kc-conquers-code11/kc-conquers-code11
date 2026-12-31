@@ -5,7 +5,7 @@
       <stop offset="100%" stop-color="#0b131d"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.78" cy="0.5" r="0.45">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0.14"/>
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
     </radialGradient>
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -17,45 +17,43 @@
   <rect x="1" y="1" width="838" height="234" rx="14" fill="url(#grid)"/>
   <rect x="1" y="1" width="838" height="234" rx="14" fill="url(#glow)"/>
 
-  <!-- Left: Impact-Driven Intro (zero "I/my") -->
+  <!-- Left: Calm, grounded positioning (zero bragging) -->
   <circle cx="30" cy="30" r="4" fill="#10b981">
     <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
   </circle>
   <text x="42" y="34" fill="#10b981" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700">KRISHNA'S SERVER ROOM · INTERACTIVE 3D ↗</text>
 
   <text x="30" y="78" fill="#f8fafc" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="32" font-weight="800" letter-spacing="-0.8">Krishna Choudhary</text>
-  <text x="30" y="106" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="14">Product &amp; Backend Engineer · AI Systems · Mumbai, IN</text>
+  <text x="30" y="106" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="14">Product &amp; Backend Engineer · Mumbai, IN</text>
 
-  <text x="30" y="142" fill="#cbd5e1" font-family="'Inter', sans-serif" font-size="13.5">Engineering AI pipelines, async backends, and multi-tenant systems</text>
-  <text x="30" y="160" fill="#cbd5e1" font-family="'Inter', sans-serif" font-size="13.5">built for real traffic — 60,000+ runs, 2,500+ users &amp; client delivery.</text>
+  <text x="30" y="142" fill="#cbd5e1" font-family="'Inter', sans-serif" font-size="13.5">Turning complex workflows into reliable software — from</text>
+  <text x="30" y="160" fill="#cbd5e1" font-family="'Inter', sans-serif" font-size="13.5">multi-model AI pipelines to campus-scale production systems.</text>
 
   <rect x="30" y="182" width="248" height="30" rx="7" fill="#0b1d17" stroke="#10b981" stroke-width="1"/>
   <text x="154" y="201" text-anchor="middle" fill="#10b981" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700">▶ ENTER 3D SERVER ROOM ↗</text>
 
-  <!-- Right: Compact Impact & Architecture Bento (non-redundant) -->
+  <!-- Right: Clean System Spec Panel (zero brag numbers) -->
   <g transform="translate(500, 20)">
     <rect x="0" y="0" width="314" height="196" rx="12" fill="#090e15" stroke="#1e293b"/>
 
-    <!-- Top 2x2 Impact Tiles -->
-    <rect x="14" y="14" width="138" height="58" rx="8" fill="#0d141d" stroke="#1e293b"/>
-    <text x="26" y="38" fill="#10b981" font-family="'JetBrains Mono', Consolas, monospace" font-size="19" font-weight="800">60K+</text>
-    <text x="26" y="56" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace" font-size="10">graded runs</text>
+    <text x="18" y="26" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">SYSTEM SPEC · MUMBAI NODE</text>
+    <line x1="18" y1="36" x2="296" y2="36" stroke="#16202e"/>
 
-    <rect x="162" y="14" width="138" height="58" rx="8" fill="#0d141d" stroke="#1e293b"/>
-    <text x="174" y="38" fill="#38bdf8" font-family="'JetBrains Mono', Consolas, monospace" font-size="19" font-weight="800">2.5K+</text>
-    <text x="174" y="56" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace" font-size="10">active users</text>
+    <text x="18" y="58" fill="#10b981" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">FOCUS</text>
+    <text x="92" y="58" fill="#e2e8f0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">AI Pipelines · Async Systems</text>
 
-    <rect x="14" y="82" width="138" height="58" rx="8" fill="#0d141d" stroke="#1e293b"/>
-    <text x="26" y="106" fill="#a78bfa" font-family="'JetBrains Mono', Consolas, monospace" font-size="19" font-weight="800">5-STAGE</text>
-    <text x="26" y="124" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace" font-size="10">AI + BullMQ</text>
+    <text x="18" y="82" fill="#38bdf8" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">CORE</text>
+    <text x="92" y="82" fill="#e2e8f0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">TypeScript · Java · Python</text>
 
-    <rect x="162" y="82" width="138" height="58" rx="8" fill="#0d141d" stroke="#1e293b"/>
-    <text x="174" y="106" fill="#fbbf24" font-family="'JetBrains Mono', Consolas, monospace" font-size="19" font-weight="800">SIH '25</text>
-    <text x="174" y="124" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace" font-size="10">+ Quasar Win</text>
+    <text x="18" y="106" fill="#a78bfa" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">DATA</text>
+    <text x="92" y="106" fill="#e2e8f0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">PostgreSQL RLS · Redis</text>
+
+    <text x="18" y="130" fill="#fbbf24" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">INFRA</text>
+    <text x="92" y="130" fill="#e2e8f0" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">BullMQ · Docker · Next.js</text>
 
     <!-- Bottom Strip: 3D Room Teaser -->
-    <rect x="14" y="150" width="286" height="32" rx="7" fill="#0b1118" stroke="#1e293b"/>
-    <circle cx="28" cy="166" r="3.5" fill="#10b981"/>
-    <text x="40" y="170" fill="#cbd5e1" font-family="'JetBrains Mono', Consolas, monospace" font-size="10">7 rack nodes · laptop · capybara 🍊</text>
+    <rect x="16" y="150" width="282" height="32" rx="7" fill="#0b1118" stroke="#1e293b"/>
+    <circle cx="30" cy="166" r="3.5" fill="#10b981"/>
+    <text x="42" y="170" fill="#cbd5e1" font-family="'JetBrains Mono', Consolas, monospace" font-size="10">7 rack nodes · laptop · capybara 🍊</text>
   </g>
 </svg>

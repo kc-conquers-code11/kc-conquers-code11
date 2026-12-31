@@ -113,6 +113,7 @@
       </div>
     </div>
     <div class="hud-card hud-links">
+      <button class="pill-btn" id="lightsBtn">💡 Lights: Dark</button>
       <a class="pill-btn" href="https://github.com/kc-conquers-code11">GitHub ↗</a>
       <a class="pill-btn" href="https://www.linkedin.com/in/kc-thedev/" target="_blank">LinkedIn ↗</a>
       <a class="pill-btn" href="mailto:krishnachoudhar11568@gmail.com">Email</a>
@@ -121,7 +122,7 @@
 
   <div class="hud-bottom">
     <div class="shelf-bar" id="quickBar"></div>
-    <div class="hint">Drag to orbit · Scroll to zoom · Click any server node, monitor, laptop, or the capybara</div>
+    <div class="hint">Drag to orbit · Scroll to zoom · Click server nodes, LHS books, monitor, or capybara</div>
   </div>
 
   <div class="modal-backdrop" id="modalBackdrop">
@@ -308,7 +309,11 @@
       document.getElementById('mPoints').innerHTML = item.points.map((pt) => `<li>${pt}</li>`).join('');
       document.getElementById('mStack').innerHTML = item.stack.map((s) => `<span class="stack-chip">${s}</span>`).join('');
       document.getElementById('mActions').innerHTML = item.links
-        .map((l) => `<a class="pill-btn" style="border-color:${item.color};color:${item.color}" href="${l.url}" target="_blank">${l.label}</a>`)
+        .map((l) =>
+          l.url === '#close'
+            ? `<button class="pill-btn" style="border-color:${item.color};color:${item.color}" onclick="document.getElementById('modalBackdrop').classList.remove('open')">${l.label}</button>`
+            : `<a class="pill-btn" style="border-color:${item.color};color:${item.color}" href="${l.url}" target="_blank">${l.label}</a>`
+        )
         .join('');
       backdrop.classList.add('open');
     }
@@ -322,7 +327,7 @@
     scene.fog = new THREE.FogExp2('#070a0f', 0.042);
 
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 50);
-    camera.position.set(3.2, 2.85, 6.2);
+    camera.position.set(0.3, 3.0, 7.2);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -333,13 +338,18 @@
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.target.set(0.85, 1.3, -0.35);
+    controls.target.set(0.1, 1.35, -0.35);
     controls.minDistance = 2.8;
-    controls.maxDistance = 10;
+    controls.maxDistance = 11.5;
     controls.maxPolarAngle = Math.PI / 2 - 0.05;
 
     // Lights
-    scene.add(new THREE.AmbientLight('#94a3b8', 0.6));
+    const ambientLight = new THREE.AmbientLight('#94a3b8', 0.6);
+    scene.add(ambientLight);
+    const studioLight = new THREE.DirectionalLight('#fff5e6', 0);
+    studioLight.position.set(-2, 6, 5);
+    scene.add(studioLight);
+
     const lampLight = new THREE.PointLight('#fbbf24', 2.6, 8);
     lampLight.position.set(-1.75, 2.25, 0.4);
     lampLight.castShadow = true;
@@ -353,26 +363,36 @@
     rackLight.position.set(3.15, 2.0, 0.9);
     scene.add(rackLight);
 
+    const rgbLightL = new THREE.PointLight('#a78bfa', 0, 7);
+    rgbLightL.position.set(-2.4, 1.8, -1.0);
+    scene.add(rgbLightL);
+
+    const rgbLightR = new THREE.PointLight('#38bdf8', 0, 7);
+    rgbLightR.position.set(2.4, 1.8, -1.0);
+    scene.add(rgbLightR);
+
     const rimLight = new THREE.DirectionalLight('#38bdf8', 0.85);
     rimLight.position.set(4, 5, 3);
     scene.add(rimLight);
 
     // Floor & Back Wall
-    const floor = new THREE.Mesh(
-      new THREE.PlaneGeometry(26, 26),
-      new THREE.MeshStandardMaterial({ color: '#090d14', roughness: 0.9 })
-    );
+    const floorMat = new THREE.MeshStandardMaterial({ color: '#090d14', roughness: 0.9 });
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(28, 28), floorMat);
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     scene.add(floor);
 
-    const backWall = new THREE.Mesh(
-      new THREE.BoxGeometry(12, 5.8, 0.2),
-      new THREE.MeshStandardMaterial({ color: '#0c121b', roughness: 0.92 })
-    );
-    backWall.position.set(0.8, 2.9, -1.65);
+    const wallMat = new THREE.MeshStandardMaterial({ color: '#0c121b', roughness: 0.92 });
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(13, 6.0, 0.2), wallMat);
+    backWall.position.set(0.1, 3.0, -1.65);
     backWall.receiveShadow = true;
     scene.add(backWall);
+
+    // Aesthetic RGB LED Strip along the back wall / desk edge (lights up when Lights ON)
+    const rgbStripMat = new THREE.MeshBasicMaterial({ color: '#10b981', transparent: true, opacity: 0.15 });
+    const rgbStrip = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.04, 0.04), rgbStripMat);
+    rgbStrip.position.set(0, 1.05, -1.52);
+    scene.add(rgbStrip);
 
     // Desk (shifted slightly left so rack has full clearance)
     const deskGroup = new THREE.Group();
@@ -647,6 +667,91 @@
 
     const interactiveObjects = [scrMesh, lapScreen, capyHit];
     const nodeMeshes = [];
+    const shelfBookMeshes = [];
+
+    // LHS Bookshelf (Backend, DevOps, Cyber, DB, Programming, Business, Success)
+    const BOOKS = [
+      { spine: 'DDIA · DB', color: '#38bdf8', tag: 'Databases & Distributed Systems', title: 'Designing Data-Intensive Applications', desc: 'Core reference for replication, partitioning, consistency models, and storage engine tradeoffs.' },
+      { spine: 'SYS DESIGN', color: '#10b981', tag: 'Backend Architecture', title: 'System Design & Async Queues', desc: 'Designing backpressure, idempotent retries, rate limiting, and horizontal scaling for real traffic.' },
+      { spine: 'DOCKER & CI', color: '#a78bfa', tag: 'DevOps & Containers', title: 'Containers, Compose & CI/CD', desc: 'Reproducible environments, multi-stage builds, automated test suites, and zero-downtime deploys.' },
+      { spine: 'APPSEC & RLS', color: '#ef4444', tag: 'Cybersecurity', title: 'Network & Database Security', desc: 'RBAC, PostgreSQL Row Level Security (RLS), pentesting fundamentals, and defense-in-depth.' },
+      { spine: 'CLEAN ARCH', color: '#fbbf24', tag: 'Programming Craft', title: 'Clean Architecture & Type Safety', desc: 'Modular boundaries, strict TypeScript/Java contracts, and maintainable domain modeling.' },
+      { spine: 'ZERO TO ONE', color: '#f472b6', tag: 'Business & Product', title: 'Zero to One · Product Thinking', desc: 'Building products with defensible distribution and solving real user bottlenecks.' },
+      { spine: 'ATOMIC HABITS', color: '#fb923c', tag: 'Success & Execution', title: 'Atomic Habits · Compounding', desc: 'Small daily engineering & shipping loops that compound into production-grade execution.' }
+    ];
+
+    const bookshelfGroup = new THREE.Group();
+    bookshelfGroup.position.set(-3.05, 0, -0.45);
+    bookshelfGroup.rotation.y = 0.35;
+    scene.add(bookshelfGroup);
+
+    const woodMat = new THREE.MeshStandardMaterial({ color: '#2b211a', roughness: 0.75 });
+    const shelfBack = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.75, 0.08), woodMat);
+    shelfBack.position.set(0, 1.375, -0.22);
+    bookshelfGroup.add(shelfBack);
+
+    [-0.72, 0.72].forEach((sx) => {
+      const side = new THREE.Mesh(new THREE.BoxGeometry(0.07, 2.75, 0.5), woodMat);
+      side.position.set(sx, 1.375, 0);
+      bookshelfGroup.add(side);
+    });
+
+    [0.12, 1.0, 1.88, 2.72].forEach((sy) => {
+      const plank = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.06, 0.5), woodMat);
+      plank.position.set(0, sy, 0);
+      bookshelfGroup.add(plank);
+    });
+
+    function makeBookSpine(label, color) {
+      const c = document.createElement('canvas');
+      c.width = 96;
+      c.height = 384;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#111827';
+      ctx.fillRect(0, 0, 96, 384);
+      ctx.fillStyle = color;
+      ctx.fillRect(0, 0, 96, 22);
+      ctx.fillRect(0, 362, 96, 22);
+      ctx.save();
+      ctx.translate(48, 192);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 26px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, 0, 0);
+      ctx.restore();
+      return new THREE.CanvasTexture(c);
+    }
+
+    BOOKS.forEach((b, i) => {
+      const row = i < 4 ? 1.91 : 1.03;
+      const colIdx = i < 4 ? i : i - 4;
+      const bH = 0.68 + (i % 2) * 0.06;
+      const bGeo = new THREE.BoxGeometry(0.18, bH, 0.36);
+      const bCover = new THREE.MeshStandardMaterial({ color: '#18181b', roughness: 0.7 });
+      const bSpine = new THREE.MeshStandardMaterial({ map: makeBookSpine(b.spine, b.color), roughness: 0.5 });
+      const book = new THREE.Mesh(bGeo, [bCover, bCover, bCover, bCover, bSpine, bCover]);
+      const baseZ = 0.04;
+      book.position.set(-0.46 + colIdx * 0.30, row + bH / 2, baseZ);
+      book.castShadow = true;
+      book.userData = {
+        clickable: true,
+        baseZ,
+        data: {
+          tag: b.tag,
+          color: b.color,
+          title: b.title,
+          desc: b.desc,
+          points: [`<b>Shelf Category:</b> ${b.tag}`, '<b>Why it matters:</b> Shapes real-world architecture, security, and product decisions.'],
+          stack: [b.spine, 'Reading Shelf'],
+          links: [{ label: 'Back to Server Room', url: '#close' }]
+        }
+      };
+      bookshelfGroup.add(book);
+      interactiveObjects.push(book);
+      shelfBookMeshes.push(book);
+    });
 
     PROJECTS.forEach((proj, idx) => {
       const nodeH = 0.33;
@@ -717,6 +822,40 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
+    // Lights ON / OFF (Dark Mode <-> Premium Beige + Aesthetic RGB)
+    let lightsOn = false;
+    const lightsBtn = document.getElementById('lightsBtn');
+    lightsBtn.onclick = () => {
+      lightsOn = !lightsOn;
+      if (lightsOn) {
+        scene.background.set('#e8dfd1');
+        scene.fog.color.set('#e8dfd1');
+        scene.fog.density = 0.022;
+        wallMat.color.set('#efe7da');
+        floorMat.color.set('#d8ccb8');
+        deskMat.color.set('#c7b299');
+        ambientLight.intensity = 1.15;
+        studioLight.intensity = 1.35;
+        rgbLightL.intensity = 2.4;
+        rgbLightR.intensity = 2.4;
+        rgbStripMat.opacity = 0.95;
+        lightsBtn.textContent = '☀️ Lights: Beige + RGB';
+      } else {
+        scene.background.set('#070a0f');
+        scene.fog.color.set('#070a0f');
+        scene.fog.density = 0.042;
+        wallMat.color.set('#0c121b');
+        floorMat.color.set('#090d14');
+        deskMat.color.set('#1b222d');
+        ambientLight.intensity = 0.6;
+        studioLight.intensity = 0;
+        rgbLightL.intensity = 0;
+        rgbLightR.intensity = 0;
+        rgbStripMat.opacity = 0.15;
+        lightsBtn.textContent = '💡 Lights: Dark';
+      }
+    };
+
     let tClock = 0;
     function animate() {
       requestAnimationFrame(animate);
@@ -724,9 +863,21 @@
       // Subtle capybara breathing/bobbing
       capyGroup.position.y = 0.95 + Math.sin(tClock) * 0.008;
 
+      // Smooth aesthetic RGB cycle when lights are ON
+      if (lightsOn) {
+        const hue = (tClock * 0.05) % 1;
+        rgbStripMat.color.setHSL(hue, 0.85, 0.62);
+        rgbLightL.color.setHSL(hue, 0.85, 0.6);
+        rgbLightR.color.setHSL((hue + 0.35) % 1, 0.85, 0.6);
+      }
+
       nodeMeshes.forEach((n) => {
         const targetZ = hovered === n ? n.userData.baseZ + 0.24 : n.userData.baseZ;
         n.position.z += (targetZ - n.position.z) * 0.14;
+      });
+      shelfBookMeshes.forEach((b) => {
+        const targetZ = hovered === b ? b.userData.baseZ + 0.16 : b.userData.baseZ;
+        b.position.z += (targetZ - b.position.z) * 0.14;
       });
       controls.update();
       renderer.render(scene, camera);
