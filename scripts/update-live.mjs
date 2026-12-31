@@ -96,7 +96,7 @@ const previewSvg = `<svg width="840" height="236" viewBox="0 0 840 236" fill="no
   <text x="30" y="158" fill="#cbd5e1" font-family="'Inter', sans-serif" font-size="13.5">systems designed for real users and steady scale.</text>
 
   <rect x="30" y="180" width="268" height="32" rx="7" fill="#10b981"/>
-  <text x="164" y="200" text-anchor="middle" fill="#070a0f" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="800">▶ WALK INSIDE MY 3D OFFICE ↗</text>
+  <text x="164" y="200" text-anchor="middle" fill="#070a0f" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="800">▶ WALK INSIDE MY 3D STUDIO ↗</text>
 
   <!-- Right: Live GitHub Actions CI/CD Pipeline (real git telemetry) -->
   <g transform="translate(494, 20)">
