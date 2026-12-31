@@ -1,34 +1,34 @@
-# Krishna Choudhary
+<p align="center">
+  <img src="./assets/hero.svg" alt="Krishna Choudhary — Control Plane" width="100%" />
+</p>
 
-**Product & Backend Engineer · AI Systems** · Mumbai, India
+<p align="center">
+  <a href="https://kc-conquers-code11.github.io/kc-conquers-code11/">
+    <img src="https://img.shields.io/badge/%E2%96%B6%20Open%20Live%20Dev%20Playground-10b981?style=for-the-badge&logo=terminal&logoColor=070b10" alt="Open Live Dev Playground" />
+  </a>
+  <a href="https://www.linkedin.com/in/kc-thedev/">
+    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+  <a href="mailto:krishnachoudhar11568@gmail.com">
+    <img src="https://img.shields.io/badge/Email-18181B?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  </a>
+  <a href="https://github.com/kc-conquers-code11?tab=repositories">
+    <img src="https://img.shields.io/badge/GitHub-18181B?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+</p>
 
-I build backend infrastructure, AI orchestration pipelines, and full-stack products that survive real users — not just `localhost` demos.
+| Status | Service | What it does | Stack |
+| :--- | :--- | :--- | :--- |
+| `● prod` | **AcadFlow** | Secure IDE & RLS SQL sandbox (`2.5k+` users · `60k+` runs) | `React` `TypeScript` `PostgreSQL` `Redis` |
+| `● ai` | **Hybrid Creative Engine** | 5-stage AI orchestration, retries & BullMQ worker pipeline | `TypeScript` `BullMQ` `Redis` `Docker` |
+| `● live` | **[FarmSeva](https://farmsevaindia.vercel.app)** | Biosecurity & farm risk portal · *SIH '25 Grand Finalist* | `Next.js` `PostgreSQL` `Supabase` |
+| `● live` | **[Zener Lab](https://zenersim.netlify.app)** | Real-time circuit waveform simulator (`550+` students) | `JavaScript` `p5.js` `Firebase` |
 
-```ts
-const krishna = {
-  focus: ["AI Pipelines", "Async Backends", "Multi-Tenant Security", "Product Engineering"],
-  stack: ["TypeScript", "Java", "Python", "Node.js", "Spring Boot", "React", "Next.js"],
-  infra: ["PostgreSQL (RLS)", "Redis", "BullMQ", "Docker", "Supabase"],
-  interactiveSandbox: "https://kc-conquers-code11.github.io/kc-conquers-code11/",
-};
-```
+<p align="center">
+  <img src="./assets/live-terminal.svg" alt="Mumbai Node — Live Terminal" width="100%" />
+</p>
 
-### What I've Shipped & Impact
-
-- **Hybrid Creative Engine (HCE) — Clever Studio** *(Backend Intern)*
-  Built an end-to-end AI creative platform from scratch: 5-stage pipeline (`Understand → Intelligence → Generate → Render → Evaluate`), multi-model orchestration with intelligent retries, **BullMQ + Redis** job queues, RBAC, rate limiting, and **Docker Compose** services validated by **17 Jest suites (56 tests)**.
-- **AcadFlow** — `2,500+ students · 100+ faculty · 60,000+ submissions`
-  Scaled from a single department to college-wide production. Built a Hybrid Secure IDE (AI auto-grading, viva verification, anti-paste/tab-switch enforcement) and an isolated SQL playground backed by **PostgreSQL Row Level Security (RLS)**.
-- **[FarmSeva](https://farmsevaindia.vercel.app)** — `SIH 2025 Grand Finale Finalist`
-  Digital farm management & biosecurity risk portal built for the Ministry of Fisheries, Animal Husbandry & Dairying (`Next.js`, `PostgreSQL`, `Supabase`, `n8n`).
-- **[Zener Virtual Lab](https://zenersim.netlify.app) & Educods** — `900+ active learners`
-  Real-time circuit waveform simulator (`550+` students, `p5.js`, `Chart.js`) and department peer-learning platform (`360+` active users, `React`, `Firebase`).
-- **AgroSeva** — `Winner, Best UI/UX Track · Quasar 4.0 National Hackathon` (`React Native`, `Expo`, `IoT`).
-
-### Interactive Playground
-
-Want to poke at the architecture? **[Launch the Live Dev Sandbox ↗](https://kc-conquers-code11.github.io/kc-conquers-code11/)** — test the 5-stage AI retry pipeline, BullMQ worker queue, and PostgreSQL RLS policies in your browser.
-
----
-
-[LinkedIn](https://www.linkedin.com/in/kc-thedev/) · [Email](mailto:krishnachoudhar11568@gmail.com) · [Repositories](https://github.com/kc-conquers-code11?tab=repositories) · [Discord](https://discord.com/users/kc16450)
+<p align="center">
+  <img height="160" src="https://github-readme-stats-krishna.vercel.app/api?username=kc-conquers-code11&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" alt="GitHub Stats" />
+  <img height="160" src="https://github-readme-stats-krishna.vercel.app/api/top-langs/?username=kc-conquers-code11&layout=compact&theme=tokyonight&hide_border=true&count_private=true" alt="Top Languages" />
+</p>
