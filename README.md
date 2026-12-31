@@ -17,13 +17,9 @@
   </a>
 </p>
 
----
-
 <p align="center">
   <img src="./assets/story-loop.svg" alt="Git Log Storytelling — How I Ship" width="100%" />
 </p>
-
-### Shipped Systems
 
 <p align="center">
   <a href="https://github.com/kc-conquers-code11?tab=repositories">
@@ -41,35 +37,20 @@
   </a>
 </p>
 
-<details>
-<summary><code>+ more shipped</code> — AgroSeva (Quasar 4.0 Winner), AdmitFlow, Notice Pro AI, Algo_Visual</summary>
+### `> play_me` · Live Interactive Arena
 
-<br/>
-
-| Project | Impact / What it does | Stack |
-| :--- | :--- | :--- |
-| **AgroSeva** | Autonomous smart irrigation & farm intelligence (**Best UI/UX Winner, Quasar 4.0**) | `React Native` · `Expo` · `IoT` |
-| **AdmitFlow** | Admission queue management system | `React (TanStack)` · `PostgreSQL` |
-| **Notice Pro AI** | Smart notice generator for institutes | `React` · `Tailwind CSS` |
-| **[Algo_Visual](https://github.com/kc-conquers-code11/Algo_Visual)** | Grid-based Dijkstra's shortest-path visualizer | `React` · `JavaScript` |
-
-</details>
-
----
-
-### Live Signal
+<!-- TTT:START -->
+<div align="center">
+<table>
+  <tr><td><a href="https://github.com/kc-conquers-code11/kc-conquers-code11/issues/new?title=ttt%3Amove%3A0&body=Click%20%22Submit%20new%20issue%22%20to%20play%20tile%20%230%20(auto-updates%20in%20~10s)."><img src="./assets/ttt-empty.svg" width="56" height="56" alt="Play 0" /></a></td><td><a href="https://github.com/kc-conquers-code11/kc-conquers-code11/issues/new?title=ttt%3Amove%3A1&body=Click%20%22Submit%20new%20issue%22%20to%20play%20tile%20%231%20(auto-updates%20in%20~10s)."><img src="./assets/ttt-empty.svg" width="56" height="56" alt="Play 1" /></a></td><td><a href="https://github.com/kc-conquers-code11/kc-conquers-code11/issues/new?title=ttt%3Amove%3A2&body=Click%20%22Submit%20new%20issue%22%20to%20play%20tile%20%232%20(auto-updates%20in%20~10s)."><img src="./assets/ttt-empty.svg" width="56" height="56" alt="Play 2" /></a></td></tr>
+  <tr><td><a href="https://github.com/kc-conquers-code11/kc-conquers-code11/issues/new?title=ttt%3Amove%3A3&body=Click%20%22Submit%20new%20issue%22%20to%20play%20tile%20%233%20(auto-updates%20in%20~10s)."><img src="./assets/ttt-empty.svg" width="56" height="56" alt="Play 3" /></a></td><td><a href="https://github.com/kc-conquers-code11/kc-conquers-code11/issues/new?title=ttt%3Amove%3A4&body=Click%20%22Submit%20new%20issue%22%20to%20play%20tile%20%234%20(auto-updates%20in%20~10s)."><img src="./assets/ttt-empty.svg" width="56" height="56" alt="Play 4" /></a></td><td><a href="https://github.com/kc-conquers-code11/kc-conquers-code11/issues/new?title=ttt%3Amove%3A5&body=Click%20%22Submit%20new%20issue%22%20to%20play%20tile%20%235%20(auto-updates%20in%20~10s)."><img src="./assets/ttt-empty.svg" width="56" height="56" alt="Play 5" /></a></td></tr>
+  <tr><td><a href="https://github.com/kc-conquers-code11/kc-conquers-code11/issues/new?title=ttt%3Amove%3A6&body=Click%20%22Submit%20new%20issue%22%20to%20play%20tile%20%236%20(auto-updates%20in%20~10s)."><img src="./assets/ttt-empty.svg" width="56" height="56" alt="Play 6" /></a></td><td><a href="https://github.com/kc-conquers-code11/kc-conquers-code11/issues/new?title=ttt%3Amove%3A7&body=Click%20%22Submit%20new%20issue%22%20to%20play%20tile%20%237%20(auto-updates%20in%20~10s)."><img src="./assets/ttt-empty.svg" width="56" height="56" alt="Play 7" /></a></td><td><a href="https://github.com/kc-conquers-code11/kc-conquers-code11/issues/new?title=ttt%3Amove%3A8&body=Click%20%22Submit%20new%20issue%22%20to%20play%20tile%20%238%20(auto-updates%20in%20~10s)."><img src="./assets/ttt-empty.svg" width="56" height="56" alt="Play 8" /></a></td></tr>
+</table>
+<p><sub><b>Your turn (X) — click any tile to play</b> · games: <code>0</code> · <a href="https://github.com/kc-conquers-code11/kc-conquers-code11/issues/new?title=ttt%3Areset&body=Click%20%22Submit%20new%20issue%22%20to%20start%20a%20fresh%20game.">↻ New Game</a></sub></p>
+</div>
+<!-- TTT:END -->
 
 <p align="center">
   <img height="165" src="https://github-readme-stats-krishna.vercel.app/api?username=kc-conquers-code11&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" alt="GitHub Stats" />
   <img height="165" src="https://github-readme-stats-krishna.vercel.app/api/top-langs/?username=kc-conquers-code11&layout=compact&theme=tokyonight&hide_border=true&count_private=true" alt="Top Languages" />
-</p>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=kc-conquers-code11&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
-</p>
-
----
-
-<p align="center">
-  <sub><code>Java · TypeScript · Python · Node.js · Spring Boot · React · Next.js · PostgreSQL (RLS) · Redis · BullMQ · Docker</code></sub>
 </p>

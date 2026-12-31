@@ -1,0 +1,7 @@
+{
+  "board": [null, null, null, null, null, null, null, null, null],
+  "status": "Your turn (X) — click any tile to play",
+  "lastPlayer": null,
+  "gamesPlayed": 0
+}
+
