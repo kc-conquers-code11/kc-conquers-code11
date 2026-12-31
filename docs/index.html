@@ -3,291 +3,543 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Krishna Choudhary · Interactive Dev Playground</title>
+  <title>Krishna Choudhary · Live 3D Workspace</title>
   <style>
     :root {
-      --bg: #070b10;
-      --panel: #0c1219;
-      --border: #1e293b;
-      --text: #e2e8f0;
-      --muted: #64748b;
+      --bg: #070a0f;
+      --panel: rgba(11, 16, 23, 0.88);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
       --green: #10b981;
       --cyan: #38bdf8;
-      --violet: #a78bfa;
-      --amber: #fbbf24;
-      --red: #ef4444;
       --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
       --sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: radial-gradient(circle at 80% 10%, rgba(16,185,129,0.08), transparent 40%),
-                  radial-gradient(circle at 15% 85%, rgba(56,189,248,0.07), transparent 40%),
-                  var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      min-height: 100vh;
-      padding: 24px;
+    html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--sans); }
+    #canvas-wrap { position: fixed; inset: 0; cursor: grab; }
+    #canvas-wrap.hovering { cursor: pointer; }
+    #canvas-wrap:active { cursor: grabbing; }
+
+    /* Top HUD */
+    .hud-top {
+      position: fixed; top: 18px; left: 18px; right: 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      pointer-events: none; z-index: 10;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 16px; }
-    header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 16px 20px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    .hud-card {
+      pointer-events: auto;
+      background: var(--panel); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 16px; display: flex; align-items: center; gap: 12px;
     }
-    .brand { font-family: var(--mono); font-size: 14px; }
-    .brand b { color: var(--green); }
-    .links { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn {
-      font-family: var(--mono); font-size: 12px; padding: 8px 12px; border-radius: 8px;
-      border: 1px solid var(--border); background: #0f172a; color: var(--text);
-      cursor: pointer; text-decoration: none; transition: 0.15s ease;
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+    .title { font-family: var(--mono); font-size: 13px; font-weight: 700; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .hud-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      font-family: var(--mono); font-size: 11.5px; color: var(--text); text-decoration: none;
+      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.7); transition: 0.15s; cursor: pointer;
     }
-    .btn:hover { border-color: var(--green); color: var(--green); }
-    .btn.primary { background: rgba(16,185,129,0.14); border-color: var(--green); color: var(--green); }
-    .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
-    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-      padding: 18px; display: flex; flex-direction: column; gap: 14px;
+    .pill-btn:hover { border-color: var(--green); color: var(--green); }
+
+    /* Bottom Shelf Quick-Nav & Hint */
+    .hud-bottom {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      z-index: 10; width: max-content; max-width: calc(100vw - 24px);
     }
-    .card-head {
-      display: flex; justify-content: space-between; align-items: center;
-      font-family: var(--mono); font-size: 12px; color: var(--muted);
+    .shelf-bar {
+      background: var(--panel); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px 10px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
     }
-    .stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-    @media (max-width: 640px) { .stages { grid-template-columns: 1fr 1fr; } }
-    .stage {
-      border: 1px solid var(--border); border-radius: 8px; padding: 10px 8px;
-      background: #090e14; text-align: center; transition: 0.2s;
+    .hint {
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+      background: rgba(7, 10, 15, 0.75); padding: 4px 10px; border-radius: 999px;
     }
-    .stage.active { border-color: var(--cyan); box-shadow: 0 0 14px rgba(56,189,248,0.2); }
-    .stage.done { border-color: var(--green); background: rgba(16,185,129,0.08); }
-    .stage.retry { border-color: var(--amber); background: rgba(251,191,36,0.08); }
-    .stage .name { font-family: var(--mono); font-size: 11px; font-weight: 700; }
-    .stage .ms { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 4px; }
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .metric {
-      background: #090e14; border: 1px solid var(--border); border-radius: 8px; padding: 10px;
-      font-family: var(--mono);
+
+    /* Book / Monitor Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(4, 7, 11, 0.72); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 30;
     }
-    .metric .label { font-size: 10px; color: var(--muted); }
-    .metric .val { font-size: 16px; font-weight: 700; color: var(--cyan); margin-top: 3px; }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .term {
-      background: #05080c; border: 1px solid var(--border); border-radius: 8px; padding: 12px;
-      font-family: var(--mono); font-size: 12px; line-height: 1.55; height: 260px; overflow-y: auto;
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 560px; background: #0c121a;
+      border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); animation: pop 0.18s ease-out;
     }
-    .term-input-row {
-      display: flex; gap: 8px; align-items: center; font-family: var(--mono); font-size: 12px;
-      background: #05080c; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px;
+    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+    .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .tag { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+    .modal h2 { font-size: 22px; margin-top: 4px; }
+    .close-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 16px;
     }
-    .term-input-row input {
-      flex: 1; background: transparent; border: none; outline: none; color: var(--text);
-      font-family: var(--mono); font-size: 12px;
+    .close-btn:hover { color: var(--text); border-color: var(--text); }
+    .modal p { color: #cbd5e1; font-size: 14px; line-height: 1.6; margin-bottom: 14px; }
+    .highlights { list-style: none; display: grid; gap: 8px; margin-bottom: 16px; }
+    .highlights li {
+      font-size: 13px; color: #94a3b8; padding: 8px 12px; border-radius: 8px;
+      background: #080d13; border: 1px solid rgba(148,163,184,0.12);
     }
-    .rls-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11.5px; }
-    .rls-table th, .rls-table td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
-    .pill { padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; }
-    .allow { background: rgba(16,185,129,0.15); color: var(--green); }
-    .deny { background: rgba(239,68,68,0.15); color: var(--red); }
+    .highlights li b { color: var(--text); }
+    .stack-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .stack-chip {
+      font-family: var(--mono); font-size: 11px; padding: 4px 8px; border-radius: 6px;
+      background: #111827; border: 1px solid #1f2937; color: #cbd5e1;
+    }
+    .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
   </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand"><b>kc@mumbai-node</b>:~/dev-playground $ <span style="color:var(--muted)">interactive systems sandbox</span></div>
-      <div class="links">
-        <a class="btn" href="https://github.com/kc-conquers-code11">GitHub ↗</a>
-        <a class="btn" href="https://farmsevaindia.vercel.app" target="_blank">FarmSeva Live ↗</a>
-        <a class="btn" href="https://zenersim.netlify.app" target="_blank">Zener Lab Live ↗</a>
-        <a class="btn" href="https://www.linkedin.com/in/kc-thedev/" target="_blank">LinkedIn ↗</a>
+  <div id="canvas-wrap"></div>
+
+  <div class="hud-top">
+    <div class="hud-card">
+      <div class="dot"></div>
+      <div>
+        <div class="title">krishna's 3d workspace</div>
+        <div class="sub" id="clockLabel">Mumbai, IN · loading...</div>
       </div>
-    </header>
-
-    <div class="grid">
-      <!-- Left: AI Pipeline + BullMQ DevOps Simulator -->
-      <div class="card">
-        <div class="card-head">
-          <span>[01] HYBRID CREATIVE ENGINE · AI &amp; BULLMQ SIMULATOR</span>
-          <span id="pipeStatus" style="color:var(--green)">IDLE</span>
-        </div>
-
-        <div class="stages" id="stages">
-          <div class="stage" data-i="0"><div class="name">UNDERSTAND</div><div class="ms">-- ms</div></div>
-          <div class="stage" data-i="1"><div class="name">INTELLIGENCE</div><div class="ms">-- ms</div></div>
-          <div class="stage" data-i="2"><div class="name">GENERATE</div><div class="ms">-- ms</div></div>
-          <div class="stage" data-i="3"><div class="name">RENDER</div><div class="ms">-- ms</div></div>
-          <div class="stage" data-i="4"><div class="name">EVALUATE</div><div class="ms">-- ms</div></div>
-        </div>
-
-        <div class="metrics">
-          <div class="metric"><div class="label">BULLMQ QUEUE</div><div class="val" id="qDepth">0 jobs</div></div>
-          <div class="metric"><div class="label">REDIS WORKERS</div><div class="val" id="workers">4 / 4 ready</div></div>
-          <div class="metric"><div class="label">TOTAL LATENCY</div><div class="val" id="latency">0 ms</div></div>
-        </div>
-
-        <div class="controls">
-          <button class="btn primary" onclick="runPipeline(false)">▶ Run 5-Stage Pipeline</button>
-          <button class="btn" onclick="runPipeline(true)">⚡ Inject Timeout &amp; Retry</button>
-        </div>
-
-        <!-- RLS Sandbox -->
-        <div class="card-head" style="margin-top:6px;">
-          <span>[02] ACADFLOW · POSTGRESQL ROW LEVEL SECURITY (RLS)</span>
-          <span style="color:var(--cyan)">60k+ submissions</span>
-        </div>
-        <div class="controls">
-          <span style="font-family:var(--mono);font-size:11px;color:var(--muted)">Query as role:</span>
-          <button class="btn primary" onclick="setRole('student')">student_104</button>
-          <button class="btn" onclick="setRole('faculty')">faculty_cs</button>
-          <button class="btn" onclick="setRole('anon')">anonymous</button>
-        </div>
-        <table class="rls-table">
-          <thead><tr><th>submission_id</th><th>owner</th><th>score</th><th>rls_policy</th></tr></thead>
-          <tbody id="rlsBody"></tbody>
-        </table>
-      </div>
-
-      <!-- Right: Interactive Terminal -->
-      <div class="card">
-        <div class="card-head">
-          <span>[03] INTERACTIVE TERMINAL</span>
-          <span>type <code>help</code></span>
-        </div>
-        <div class="term" id="term"></div>
-        <div class="term-input-row">
-          <span style="color:var(--green)">$</span>
-          <input id="cmd" type="text" placeholder="try: help | inspect hce | inspect acadflow | run | contact" autofocus />
-        </div>
-        <div class="controls">
-          <button class="btn" onclick="execCmd('inspect hce')">inspect hce</button>
-          <button class="btn" onclick="execCmd('inspect acadflow')">inspect acadflow</button>
-          <button class="btn" onclick="execCmd('inspect farmseva')">inspect farmseva</button>
-          <button class="btn" onclick="execCmd('clear')">clear</button>
-        </div>
-      </div>
+    </div>
+    <div class="hud-card hud-links">
+      <a class="pill-btn" href="https://github.com/kc-conquers-code11">GitHub ↗</a>
+      <a class="pill-btn" href="https://www.linkedin.com/in/kc-thedev/" target="_blank">LinkedIn ↗</a>
+      <a class="pill-btn" href="mailto:krishnachoudhar11568@gmail.com">Email</a>
     </div>
   </div>
 
-  <script>
-    const stageEls = [...document.querySelectorAll('.stage')];
-    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-    let running = false;
+  <div class="hud-bottom">
+    <div class="shelf-bar" id="quickBar"></div>
+    <div class="hint">Drag to orbit · Scroll to zoom · Click any book on the shelf or the monitor</div>
+  </div>
 
-    async function runPipeline(injectFault) {
-      if (running) return;
-      running = true;
-      document.getElementById('pipeStatus').textContent = 'RUNNING';
-      document.getElementById('pipeStatus').style.color = 'var(--cyan)';
-      document.getElementById('qDepth').textContent = '12 jobs';
-      document.getElementById('workers').textContent = '4 / 4 busy';
-      stageEls.forEach((s) => { s.className = 'stage'; s.querySelector('.ms').textContent = '-- ms'; });
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modalBox">
+      <div class="modal-top">
+        <div>
+          <div class="tag" id="mTag"></div>
+          <h2 id="mTitle"></h2>
+        </div>
+        <button class="close-btn" id="closeModal">✕</button>
+      </div>
+      <p id="mDesc"></p>
+      <ul class="highlights" id="mPoints"></ul>
+      <div class="stack-row" id="mStack"></div>
+      <div class="modal-actions" id="mActions"></div>
+    </div>
+  </div>
 
-      let total = 0;
-      for (let i = 0; i < stageEls.length; i++) {
-        const el = stageEls[i];
-        el.classList.add('active');
-        let ms = 140 + Math.floor(Math.random() * 180);
-        await sleep(ms);
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-        if (injectFault && i === 2) {
-          el.className = 'stage retry';
-          el.querySelector('.ms').textContent = 'timeout → retry';
-          logTerm(`[bullmq] stage=GENERATE timeout; intelligent retry #1 with fallback model...`, 'var(--amber)');
-          await sleep(320);
-          ms += 320;
-        }
-        total += ms;
-        el.className = 'stage done';
-        el.querySelector('.ms').textContent = `${ms} ms`;
-        document.getElementById('latency').textContent = `${total} ms`;
-        document.getElementById('qDepth').textContent = `${Math.max(0, 10 - i * 2)} jobs`;
+    const PROJECTS = [
+      {
+        id: 'hce',
+        spine: 'HCE ENGINE',
+        color: '#10b981',
+        tag: 'Clever Studio · AI Systems',
+        title: 'Hybrid Creative Engine (HCE)',
+        desc: 'End-to-end AI creative engineering platform built from scratch—turning design briefs into evaluated, production-ready outputs.',
+        points: [
+          '<b>5-Stage Pipeline:</b> Design Understanding → Creative Intelligence → Generation → Rendering → Quality Evaluation.',
+          '<b>Resilient Orchestration:</b> Multi-model routing, contextual prompting, intelligent retries, and automated refinement.',
+          '<b>Production Infra:</b> Auth, RBAC, rate limiting, BullMQ + Redis async queues, Docker Compose, 17 Jest suites (56 tests).'
+        ],
+        stack: ['TypeScript', 'BullMQ', 'Redis', 'Supabase', 'Docker', 'Jest'],
+        links: [{ label: 'GitHub Profile ↗', url: 'https://github.com/kc-conquers-code11' }]
+      },
+      {
+        id: 'acadflow',
+        spine: 'ACADFLOW',
+        color: '#38bdf8',
+        tag: 'Production · 2,500+ Users',
+        title: 'AcadFlow — AI Academic Platform',
+        desc: 'Scaled from a single department to college-wide production, powering coding assessments and SQL labs at scale.',
+        points: [
+          '<b>Real Scale:</b> 2,500+ students, 100+ faculty, and 60,000+ graded submissions.',
+          '<b>Hybrid Secure IDE:</b> Fullscreen enforcement, tab-switch telemetry, anti-paste protection, AI auto-grading & viva verification.',
+          '<b>PostgreSQL RLS:</b> Isolated SQL playground enforced directly at the database layer via Row Level Security.'
+        ],
+        stack: ['React', 'TypeScript', 'PostgreSQL (RLS)', 'Redis'],
+        links: [{ label: 'GitHub Profile ↗', url: 'https://github.com/kc-conquers-code11' }]
+      },
+      {
+        id: 'farmseva',
+        spine: 'FARMSEVA',
+        color: '#a78bfa',
+        tag: 'SIH 2025 Grand Finale Finalist',
+        title: 'FarmSeva — Biosecurity Portal',
+        desc: 'Digital farm management and disease risk portal built for the Ministry of Fisheries, Animal Husbandry & Dairying (Govt. of India).',
+        points: [
+          '<b>Biosecurity Modeling:</b> Disease risk tracking, early alerts, and decision support for farmers and officials.',
+          '<b>Full-Stack Delivery:</b> Auth, workflow automation, and modular data pipelines shipped under national finale constraints.'
+        ],
+        stack: ['Next.js', 'PostgreSQL', 'Supabase', 'n8n'],
+        links: [{ label: 'Open Live App ↗', url: 'https://farmsevaindia.vercel.app' }]
+      },
+      {
+        id: 'zener',
+        spine: 'ZENER LAB',
+        color: '#fbbf24',
+        tag: 'Adopted · 550+ Students',
+        title: 'Zener Diode Virtual Simulation Lab',
+        desc: 'Interactive browser-based electronics lab enabling students to experiment with Zener diode circuits and real-time waveforms.',
+        points: [
+          '<b>550+ Students:</b> Adopted for virtual circuit experimentation with interactive parameters.',
+          '<b>Real-Time Rendering:</b> Live waveform plotting and responsive simulation loop.'
+        ],
+        stack: ['JavaScript', 'p5.js', 'Chart.js', 'Firebase'],
+        links: [{ label: 'Launch Simulator ↗', url: 'https://zenersim.netlify.app' }]
+      },
+      {
+        id: 'educods',
+        spine: 'EDUCODS',
+        color: '#f472b6',
+        tag: 'Department Platform · 360+ Users',
+        title: 'Educods — Peer Learning Platform',
+        desc: 'Department-level peer learning platform built for fast collaboration, resource sharing, and real-time updates.',
+        points: [
+          '<b>360+ Active Users:</b> Real-time synchronization and optimized database read patterns.'
+        ],
+        stack: ['React', 'Firebase', 'Tailwind CSS'],
+        links: [{ label: 'GitHub Profile ↗', url: 'https://github.com/kc-conquers-code11' }]
+      },
+      {
+        id: 'agroseva',
+        spine: 'AGROSEVA',
+        color: '#34d399',
+        tag: 'Winner · Quasar 4.0 National Hackathon',
+        title: 'AgroSeva — Smart Irrigation & IoT',
+        desc: 'Autonomous smart irrigation and farm intelligence mobile system that won Best UI/UX Track at Quasar 4.0.',
+        points: [
+          '<b>Hackathon Winner:</b> Best UI/UX Track at Quasar 4.0 National Hackathon.',
+          '<b>IoT + Mobile:</b> Real-time field telemetry and automated irrigation triggers.'
+        ],
+        stack: ['React Native', 'Expo', 'IoT'],
+        links: [{ label: 'GitHub Profile ↗', url: 'https://github.com/kc-conquers-code11' }]
       }
-      document.getElementById('pipeStatus').textContent = 'PASSED (56/56 tests)';
-      document.getElementById('pipeStatus').style.color = 'var(--green)';
-      document.getElementById('workers').textContent = '4 / 4 ready';
-      logTerm(`[hce] pipeline complete in ${total}ms · quality_eval=PASS`, 'var(--green)');
-      running = false;
-    }
-
-    const ROWS = [
-      { id: 'sub_9821', owner: 'student_104', score: '94/100' },
-      { id: 'sub_9822', owner: 'student_209', score: '88/100' },
-      { id: 'sub_9823', owner: 'student_104', score: '97/100' },
     ];
-    function setRole(role) {
-      const tbody = document.getElementById('rlsBody');
-      tbody.innerHTML = ROWS.map((r) => {
-        const ok = role === 'faculty' || (role === 'student' && r.owner === 'student_104');
-        return `<tr>
-          <td>${r.id}</td>
-          <td>${r.owner}</td>
-          <td>${ok ? r.score : '***'}</td>
-          <td><span class="pill ${ok ? 'allow' : 'deny'}">${ok ? 'ALLOW' : 'RLS BLOCK'}</span></td>
-        </tr>`;
-      }).join('');
-    }
-    setRole('student');
 
-    const term = document.getElementById('term');
-    function logTerm(text, color = 'var(--text)') {
-      const line = document.createElement('div');
-      line.style.color = color;
-      line.textContent = text;
-      term.appendChild(line);
-      term.scrollTop = term.scrollHeight;
-    }
-
-    const COMMANDS = {
-      help: () => [
-        'Available commands:',
-        '  whoami            - engineer profile',
-        '  inspect hce       - Clever Studio 5-stage AI engine',
-        '  inspect acadflow  - 2,500+ user academic platform & RLS IDE',
-        '  inspect farmseva  - SIH 2025 Grand Finale biosecurity portal',
-        '  run               - trigger live 5-stage AI pipeline simulation',
-        '  contact           - email, LinkedIn, GitHub',
+    const WORKSPACE_INFO = {
+      id: 'monitor',
+      color: '#10b981',
+      tag: 'Krishna Choudhary · Mumbai, IN',
+      title: 'How I Engineer Systems',
+      desc: 'I build backend infrastructure, AI orchestration pipelines, and full-stack products that survive real users.',
+      points: [
+        '<b>Queues over hope:</b> Slow/flaky work (multi-model AI, rendering) runs in BullMQ + Redis with idempotent retries.',
+        '<b>Invariants at the DB layer:</b> Multi-tenant isolation lives in PostgreSQL RLS, not just frontend guards.',
+        '<b>Measure adoption:</b> 60,000+ AcadFlow submissions, 550+ virtual lab students, 360+ Educods users.'
       ],
-      whoami: () => ['Krishna Choudhary · Product & Backend Engineer · AI Systems · Mumbai, IN'],
-      'inspect hce': () => [
-        'Hybrid Creative Engine (Clever Studio · Jun–Nov 2026)',
-        '  Pipeline : Design Understanding -> Intelligence -> Gen -> Render -> Eval',
-        '  Infra    : TypeScript, BullMQ, Redis, Docker Compose, Supabase',
-        '  Quality  : 17 Jest suites, 56 passing tests, RBAC + rate limiting',
-      ],
-      'inspect acadflow': () => [
-        'AcadFlow — AI-Powered Academic Platform',
-        '  Scale    : 2,500+ students, 100+ faculty, 60,000+ submissions',
-        '  Security : Hybrid Secure IDE + PostgreSQL Row Level Security (RLS)',
-      ],
-      'inspect farmseva': () => [
-        'FarmSeva — SIH 2025 Grand Finale Finalist',
-        '  Client   : Ministry of Fisheries, Animal Husbandry & Dairying',
-        '  Live     : https://farmsevaindia.vercel.app',
-      ],
-      contact: () => [
-        'Email    : krishnachoudhar11568@gmail.com',
-        'LinkedIn : https://www.linkedin.com/in/kc-thedev/',
-        'GitHub   : https://github.com/kc-conquers-code11',
-      ],
+      stack: ['TypeScript', 'Java', 'Python', 'Node.js', 'Spring Boot', 'PostgreSQL', 'Redis', 'Docker'],
+      links: [
+        { label: 'LinkedIn ↗', url: 'https://www.linkedin.com/in/kc-thedev/' },
+        { label: 'GitHub ↗', url: 'https://github.com/kc-conquers-code11' }
+      ]
     };
 
-    function execCmd(raw) {
-      const c = raw.trim().toLowerCase();
-      if (!c) return;
-      logTerm(`$ ${c}`, 'var(--green)');
-      if (c === 'clear') { term.innerHTML = ''; return; }
-      if (c === 'run') { runPipeline(false); return; }
-      const fn = COMMANDS[c];
-      if (fn) fn().forEach((l) => logTerm(l));
-      else logTerm(`command not found: ${c} (type 'help')`, 'var(--red)');
+    // Clock
+    function updateClock() {
+      const t = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', timeStyle: 'short', dateStyle: 'medium' }).format(new Date());
+      document.getElementById('clockLabel').textContent = `Mumbai, IN · ${t} IST`;
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // Quick-bar buttons
+    const quickBar = document.getElementById('quickBar');
+    PROJECTS.forEach((p) => {
+      const b = document.createElement('button');
+      b.className = 'pill-btn';
+      b.textContent = p.spine;
+      b.style.borderColor = p.color + '55';
+      b.onclick = () => openModal(p);
+      quickBar.appendChild(b);
+    });
+
+    // Modal logic
+    const backdrop = document.getElementById('modalBackdrop');
+    function openModal(item) {
+      document.getElementById('mTag').textContent = item.tag;
+      document.getElementById('mTag').style.color = item.color;
+      document.getElementById('mTitle').textContent = item.title;
+      document.getElementById('mDesc').textContent = item.desc;
+      document.getElementById('mPoints').innerHTML = item.points.map((pt) => `<li>${pt}</li>`).join('');
+      document.getElementById('mStack').innerHTML = item.stack.map((s) => `<span class="stack-chip">${s}</span>`).join('');
+      document.getElementById('mActions').innerHTML = item.links
+        .map((l) => `<a class="pill-btn" style="border-color:${item.color};color:${item.color}" href="${l.url}" target="_blank">${l.label}</a>`)
+        .join('');
+      backdrop.classList.add('open');
+    }
+    document.getElementById('closeModal').onclick = () => backdrop.classList.remove('open');
+    backdrop.onclick = (e) => { if (e.target === backdrop) backdrop.classList.remove('open'); };
+
+    // Three.js Scene
+    const wrap = document.getElementById('canvas-wrap');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#070a0f');
+    scene.fog = new THREE.FogExp2('#070a0f', 0.045);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 50);
+    camera.position.set(3.8, 2.9, 5.4);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    wrap.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, 1.15, -0.3);
+    controls.minDistance = 2.6;
+    controls.maxDistance = 9.5;
+    controls.maxPolarAngle = Math.PI / 2 - 0.05;
+
+    // Lights
+    scene.add(new THREE.AmbientLight('#94a3b8', 0.55));
+    const lampLight = new THREE.PointLight('#fbbf24', 2.4, 8);
+    lampLight.position.set(-1.7, 2.2, 0.4);
+    lampLight.castShadow = true;
+    scene.add(lampLight);
+
+    const screenLight = new THREE.PointLight('#10b981', 1.8, 6);
+    screenLight.position.set(0, 1.5, 0.6);
+    scene.add(screenLight);
+
+    const rimLight = new THREE.DirectionalLight('#38bdf8', 0.9);
+    rimLight.position.set(4, 5, 3);
+    scene.add(rimLight);
+
+    // Floor & Walls
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(24, 24),
+      new THREE.MeshStandardMaterial({ color: '#090d14', roughness: 0.9 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const backWall = new THREE.Mesh(
+      new THREE.BoxGeometry(10, 5.5, 0.2),
+      new THREE.MeshStandardMaterial({ color: '#0c121b', roughness: 0.92 })
+    );
+    backWall.position.set(0, 2.75, -1.6);
+    backWall.receiveShadow = true;
+    scene.add(backWall);
+
+    // Desk
+    const deskMat = new THREE.MeshStandardMaterial({ color: '#1e2530', roughness: 0.6, metalness: 0.1 });
+    const deskTop = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.1, 2.0), deskMat);
+    deskTop.position.set(0, 0.9, -0.2);
+    deskTop.castShadow = true;
+    deskTop.receiveShadow = true;
+    scene.add(deskTop);
+
+    const legGeo = new THREE.BoxGeometry(0.09, 0.9, 0.09);
+    const legMat = new THREE.MeshStandardMaterial({ color: '#0f172a', metalness: 0.5, roughness: 0.4 });
+    [[-2.0, -1.0], [2.0, -1.0], [-2.0, 0.6], [2.0, 0.6]].forEach(([x, z]) => {
+      const leg = new THREE.Mesh(legGeo, legMat);
+      leg.position.set(x, 0.45, z);
+      scene.add(leg);
+    });
+
+    // Monitor + Live Canvas Texture
+    const monStand = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.42, 0.12), legMat);
+    monStand.position.set(0, 1.15, -0.78);
+    scene.add(monStand);
+
+    const monFrame = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.18, 0.07), legMat);
+    monFrame.position.set(0, 1.62, -0.75);
+    monFrame.castShadow = true;
+    scene.add(monFrame);
+
+    const scrCanvas = document.createElement('canvas');
+    scrCanvas.width = 512;
+    scrCanvas.height = 288;
+    const sctx = scrCanvas.getContext('2d');
+    const scrTex = new THREE.CanvasTexture(scrCanvas);
+    const scrMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.96, 1.04),
+      new THREE.MeshBasicMaterial({ map: scrTex })
+    );
+    scrMesh.position.set(0, 1.62, -0.71);
+    scrMesh.userData = { clickable: true, data: WORKSPACE_INFO };
+    scene.add(scrMesh);
+
+    let tick = 0;
+    function drawScreen() {
+      tick += 1;
+      sctx.fillStyle = '#070b10';
+      sctx.fillRect(0, 0, 512, 288);
+      sctx.strokeStyle = '#1e293b';
+      sctx.strokeRect(8, 8, 496, 272);
+
+      sctx.fillStyle = '#10b981';
+      sctx.font = 'bold 16px monospace';
+      sctx.fillText('kc@mumbai-node:~$ ./workspace --live', 22, 38);
+
+      sctx.fillStyle = '#94a3b8';
+      sctx.font = '14px monospace';
+      sctx.fillText('> HCE 5-Stage Pipeline   [BullMQ: active]', 22, 74);
+      sctx.fillText('> AcadFlow IDE           [2,500+ users]', 22, 100);
+      sctx.fillText('> PostgreSQL RLS         [enforced]', 22, 126);
+      sctx.fillText('> FarmSeva · Zener Lab   [online]', 22, 152);
+
+      // Animated progress bar
+      sctx.fillStyle = '#0f172a';
+      sctx.fillRect(22, 184, 468, 18);
+      const w = ((tick * 6) % 468);
+      sctx.fillStyle = '#10b981';
+      sctx.fillRect(22, 184, w, 18);
+
+      sctx.fillStyle = '#38bdf8';
+      sctx.font = '13px monospace';
+      sctx.fillText('[Click monitor for engineering notes · Click books on shelf]', 22, 246);
+      scrTex.needsUpdate = true;
+    }
+    drawScreen();
+    setInterval(drawScreen, 120);
+
+    // Keyboard & Coffee Mug
+    const kb = new THREE.Mesh(
+      new THREE.BoxGeometry(0.95, 0.04, 0.34),
+      new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.5 })
+    );
+    kb.position.set(0, 0.97, -0.1);
+    scene.add(kb);
+
+    const mug = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.08, 0.075, 0.17, 20),
+      new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.3 })
+    );
+    mug.position.set(0.85, 1.03, -0.15);
+    scene.add(mug);
+
+    // Desk Lamp
+    const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.04, 20), legMat);
+    lampBase.position.set(-1.7, 0.97, -0.4);
+    scene.add(lampBase);
+    const lampArm = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.95, 12), legMat);
+    lampArm.position.set(-1.7, 1.44, -0.4);
+    scene.add(lampArm);
+    const lampShade = new THREE.Mesh(
+      new THREE.ConeGeometry(0.22, 0.25, 20, 1, true),
+      new THREE.MeshStandardMaterial({ color: '#fbbf24', side: THREE.DoubleSide, emissive: '#78350f', emissiveIntensity: 0.4 })
+    );
+    lampShade.position.set(-1.55, 1.92, -0.3);
+    lampShade.rotation.z = -0.4;
+    scene.add(lampShade);
+
+    // Wall Bookshelf + Interactive 3D Project Books!
+    const shelfBoard = new THREE.Mesh(
+      new THREE.BoxGeometry(3.2, 0.08, 0.52),
+      new THREE.MeshStandardMaterial({ color: '#27303f', roughness: 0.7 })
+    );
+    shelfBoard.position.set(0, 2.55, -1.25);
+    shelfBoard.castShadow = true;
+    scene.add(shelfBoard);
+
+    function makeSpineTexture(text, color) {
+      const c = document.createElement('canvas');
+      c.width = 128;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 128, 512);
+      ctx.fillStyle = color;
+      ctx.fillRect(0, 0, 128, 28);
+      ctx.fillRect(0, 484, 128, 28);
+      ctx.save();
+      ctx.translate(64, 256);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 34px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 0, 0);
+      ctx.restore();
+      return new THREE.CanvasTexture(c);
     }
 
-    document.getElementById('cmd').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') { execCmd(e.target.value); e.target.value = ''; }
+    const interactiveObjects = [scrMesh];
+    const bookMeshes = [];
+
+    PROJECTS.forEach((proj, idx) => {
+      const height = 0.62 + (idx % 2) * 0.07;
+      const geo = new THREE.BoxGeometry(0.16, height, 0.38);
+      const coverMat = new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.6 });
+      const spineMat = new THREE.MeshStandardMaterial({
+        map: makeSpineTexture(proj.spine, proj.color),
+        roughness: 0.45
+      });
+      // BoxGeometry faces: +x, -x, +y, -y, +z (front spine), -z
+      const book = new THREE.Mesh(geo, [coverMat, coverMat, coverMat, coverMat, spineMat, coverMat]);
+      const baseZ = -1.24;
+      book.position.set(-1.1 + idx * 0.42, 2.59 + height / 2, baseZ);
+      book.castShadow = true;
+      book.userData = { clickable: true, isBook: true, baseZ, data: proj };
+      scene.add(book);
+      interactiveObjects.push(book);
+      bookMeshes.push(book);
     });
-    logTerm('kc-conquers-code11 interactive playground ready. Type "help" or click controls.', 'var(--muted)');
+
+    // Raycasting (Hover + Click)
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let hovered = null;
+    let downPos = { x: 0, y: 0 };
+
+    window.addEventListener('pointermove', (e) => {
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(interactiveObjects, false);
+      hovered = hits.length > 0 ? hits[0].object : null;
+      wrap.classList.toggle('hovering', Boolean(hovered));
+    });
+
+    window.addEventListener('pointerdown', (e) => { downPos = { x: e.clientX, y: e.clientY }; });
+    window.addEventListener('pointerup', (e) => {
+      const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+      if (dist > 6) return;
+      if (hovered && hovered.userData?.data) {
+        openModal(hovered.userData.data);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      bookMeshes.forEach((b) => {
+        const targetZ = hovered === b ? b.userData.baseZ + 0.16 : b.userData.baseZ;
+        b.position.z += (targetZ - b.position.z) * 0.14;
+      });
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
   </script>
 </body>
 </html>
-

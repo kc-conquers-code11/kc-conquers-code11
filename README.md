@@ -1,10 +1,12 @@
 <p align="center">
-  <img src="./assets/hero.svg" alt="Krishna Choudhary — Control Plane" width="100%" />
+  <a href="https://kc-conquers-code11.github.io/kc-conquers-code11/">
+    <img src="./assets/workspace-preview.svg" alt="Krishna Choudhary — Interactive 3D Workspace" width="100%" />
+  </a>
 </p>
 
 <p align="center">
   <a href="https://kc-conquers-code11.github.io/kc-conquers-code11/">
-    <img src="https://img.shields.io/badge/%E2%96%B6%20Open%20Live%20Dev%20Playground-10b981?style=for-the-badge&logo=terminal&logoColor=070b10" alt="Open Live Dev Playground" />
+    <img src="https://img.shields.io/badge/%E2%96%B6%20Enter%20Live%203D%20Workspace-10b981?style=for-the-badge&logo=three.js&logoColor=070a0f" alt="Enter Live 3D Workspace" />
   </a>
   <a href="https://www.linkedin.com/in/kc-thedev/">
     <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
@@ -17,18 +19,55 @@
   </a>
 </p>
 
-| Status | Service | What it does | Stack |
-| :--- | :--- | :--- | :--- |
-| `● prod` | **AcadFlow** | Secure IDE & RLS SQL sandbox (`2.5k+` users · `60k+` runs) | `React` `TypeScript` `PostgreSQL` `Redis` |
-| `● ai` | **Hybrid Creative Engine** | 5-stage AI orchestration, retries & BullMQ worker pipeline | `TypeScript` `BullMQ` `Redis` `Docker` |
-| `● live` | **[FarmSeva](https://farmsevaindia.vercel.app)** | Biosecurity & farm risk portal · *SIH '25 Grand Finalist* | `Next.js` `PostgreSQL` `Supabase` |
-| `● live` | **[Zener Lab](https://zenersim.netlify.app)** | Real-time circuit waveform simulator (`550+` students) | `JavaScript` `p5.js` `Firebase` |
+### 📚 Project Bookshelf *(click any book to open)*
+
+<details>
+<summary><b>📕 Hybrid Creative Engine (HCE)</b> — <code>Clever Studio · AI Systems</code></summary>
+<br/>
+
+- **What it is:** End-to-end AI creative engineering platform built from scratch.
+- **How it works:** 5-stage pipeline (`Design Understanding → Creative Intelligence → Generation → Rendering → Quality Evaluation`), multi-model routing, contextual prompting, and intelligent retries.
+- **Infra:** Auth, RBAC, rate limiting, **BullMQ + Redis** async job queues, **Docker Compose**, validated across **17 Jest suites (56 tests)**.
+
+</details>
+
+<details>
+<summary><b>📘 AcadFlow</b> — <code>2,500+ students · 100+ faculty · 60,000+ submissions</code></summary>
+<br/>
+
+- **What it is:** AI-powered academic platform scaled from departmental use to college-wide production.
+- **How it works:** Hybrid Secure IDE (fullscreen enforcement, tab-switch telemetry, anti-paste protection, AI auto-grading & viva verification) + isolated SQL playground using **PostgreSQL Row Level Security (RLS)**.
+
+</details>
+
+<details>
+<summary><b>📗 FarmSeva</b> — <code>SIH 2025 Grand Finale Finalist</code></summary>
+<br/>
+
+- **What it is:** Digital farm management & biosecurity risk portal built for the Ministry of Fisheries, Animal Husbandry & Dairying (Govt. of India).
+- **Stack:** `Next.js` · `PostgreSQL` · `Supabase` · `n8n` · **[Live ↗](https://farmsevaindia.vercel.app)**
+
+</details>
+
+<details>
+<summary><b>📙 Zener Diode Virtual Lab & Educods</b> — <code>900+ active learners</code></summary>
+<br/>
+
+- **Zener Virtual Lab:** Interactive circuit waveform simulator used by `550+` students (`JavaScript`, `p5.js`, `Chart.js`, `Firebase`) · **[Live ↗](https://zenersim.netlify.app)**
+- **Educods:** Department peer-learning platform scaled to `360+` active users (`React`, `Firebase`).
+
+</details>
+
+<details>
+<summary><b>📓 AgroSeva</b> — <code>Winner, Best UI/UX Track · Quasar 4.0 National Hackathon</code></summary>
+<br/>
+
+- **What it is:** Autonomous smart irrigation & farm intelligence mobile system (`React Native`, `Expo`, `IoT`).
+
+</details>
+
+---
 
 <p align="center">
   <img src="./assets/live-terminal.svg" alt="Mumbai Node — Live Terminal" width="100%" />
-</p>
-
-<p align="center">
-  <img height="160" src="https://github-readme-stats-krishna.vercel.app/api?username=kc-conquers-code11&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" alt="GitHub Stats" />
-  <img height="160" src="https://github-readme-stats-krishna.vercel.app/api/top-langs/?username=kc-conquers-code11&layout=compact&theme=tokyonight&hide_border=true&count_private=true" alt="Top Languages" />
 </p>
