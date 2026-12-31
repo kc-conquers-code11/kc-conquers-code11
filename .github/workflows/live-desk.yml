@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths-ignore:
       - 'assets/live-terminal.svg'
+      - 'assets/workspace-preview.svg'
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
@@ -27,7 +28,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/live-terminal.svg
+          git add assets/live-terminal.svg assets/workspace-preview.svg
           git diff --staged --quiet || git commit -m "chore(live): sync terminal telemetry"
           git push
 
