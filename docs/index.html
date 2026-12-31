@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishna Choudhary · Interactive Dev Playground</title>
+  <style>
+    :root {
+      --bg: #070b10;
+      --panel: #0c1219;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --green: #10b981;
+      --cyan: #38bdf8;
+      --violet: #a78bfa;
+      --amber: #fbbf24;
+      --red: #ef4444;
+      --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 80% 10%, rgba(16,185,129,0.08), transparent 40%),
+                  radial-gradient(circle at 15% 85%, rgba(56,189,248,0.07), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 16px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 16px 20px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    }
+    .brand { font-family: var(--mono); font-size: 14px; }
+    .brand b { color: var(--green); }
+    .links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      font-family: var(--mono); font-size: 12px; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: #0f172a; color: var(--text);
+      cursor: pointer; text-decoration: none; transition: 0.15s ease;
+    }
+    .btn:hover { border-color: var(--green); color: var(--green); }
+    .btn.primary { background: rgba(16,185,129,0.14); border-color: var(--green); color: var(--green); }
+    .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono); font-size: 12px; color: var(--muted);
+    }
+    .stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    @media (max-width: 640px) { .stages { grid-template-columns: 1fr 1fr; } }
+    .stage {
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px 8px;
+      background: #090e14; text-align: center; transition: 0.2s;
+    }
+    .stage.active { border-color: var(--cyan); box-shadow: 0 0 14px rgba(56,189,248,0.2); }
+    .stage.done { border-color: var(--green); background: rgba(16,185,129,0.08); }
+    .stage.retry { border-color: var(--amber); background: rgba(251,191,36,0.08); }
+    .stage .name { font-family: var(--mono); font-size: 11px; font-weight: 700; }
+    .stage .ms { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 4px; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .metric {
+      background: #090e14; border: 1px solid var(--border); border-radius: 8px; padding: 10px;
+      font-family: var(--mono);
+    }
+    .metric .label { font-size: 10px; color: var(--muted); }
+    .metric .val { font-size: 16px; font-weight: 700; color: var(--cyan); margin-top: 3px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .term {
+      background: #05080c; border: 1px solid var(--border); border-radius: 8px; padding: 12px;
+      font-family: var(--mono); font-size: 12px; line-height: 1.55; height: 260px; overflow-y: auto;
+    }
+    .term-input-row {
+      display: flex; gap: 8px; align-items: center; font-family: var(--mono); font-size: 12px;
+      background: #05080c; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px;
+    }
+    .term-input-row input {
+      flex: 1; background: transparent; border: none; outline: none; color: var(--text);
+      font-family: var(--mono); font-size: 12px;
+    }
+    .rls-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11.5px; }
+    .rls-table th, .rls-table td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    .pill { padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+    .allow { background: rgba(16,185,129,0.15); color: var(--green); }
+    .deny { background: rgba(239,68,68,0.15); color: var(--red); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><b>kc@mumbai-node</b>:~/dev-playground $ <span style="color:var(--muted)">interactive systems sandbox</span></div>
+      <div class="links">
+        <a class="btn" href="https://github.com/kc-conquers-code11">GitHub ↗</a>
+        <a class="btn" href="https://farmsevaindia.vercel.app" target="_blank">FarmSeva Live ↗</a>
+        <a class="btn" href="https://zenersim.netlify.app" target="_blank">Zener Lab Live ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/kc-thedev/" target="_blank">LinkedIn ↗</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Left: AI Pipeline + BullMQ DevOps Simulator -->
+      <div class="card">
+        <div class="card-head">
+          <span>[01] HYBRID CREATIVE ENGINE · AI &amp; BULLMQ SIMULATOR</span>
+          <span id="pipeStatus" style="color:var(--green)">IDLE</span>
+        </div>
+
+        <div class="stages" id="stages">
+          <div class="stage" data-i="0"><div class="name">UNDERSTAND</div><div class="ms">-- ms</div></div>
+          <div class="stage" data-i="1"><div class="name">INTELLIGENCE</div><div class="ms">-- ms</div></div>
+          <div class="stage" data-i="2"><div class="name">GENERATE</div><div class="ms">-- ms</div></div>
+          <div class="stage" data-i="3"><div class="name">RENDER</div><div class="ms">-- ms</div></div>
+          <div class="stage" data-i="4"><div class="name">EVALUATE</div><div class="ms">-- ms</div></div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><div class="label">BULLMQ QUEUE</div><div class="val" id="qDepth">0 jobs</div></div>
+          <div class="metric"><div class="label">REDIS WORKERS</div><div class="val" id="workers">4 / 4 ready</div></div>
+          <div class="metric"><div class="label">TOTAL LATENCY</div><div class="val" id="latency">0 ms</div></div>
+        </div>
+
+        <div class="controls">
+          <button class="btn primary" onclick="runPipeline(false)">▶ Run 5-Stage Pipeline</button>
+          <button class="btn" onclick="runPipeline(true)">⚡ Inject Timeout &amp; Retry</button>
+        </div>
+
+        <!-- RLS Sandbox -->
+        <div class="card-head" style="margin-top:6px;">
+          <span>[02] ACADFLOW · POSTGRESQL ROW LEVEL SECURITY (RLS)</span>
+          <span style="color:var(--cyan)">60k+ submissions</span>
+        </div>
+        <div class="controls">
+          <span style="font-family:var(--mono);font-size:11px;color:var(--muted)">Query as role:</span>
+          <button class="btn primary" onclick="setRole('student')">student_104</button>
+          <button class="btn" onclick="setRole('faculty')">faculty_cs</button>
+          <button class="btn" onclick="setRole('anon')">anonymous</button>
+        </div>
+        <table class="rls-table">
+          <thead><tr><th>submission_id</th><th>owner</th><th>score</th><th>rls_policy</th></tr></thead>
+          <tbody id="rlsBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Right: Interactive Terminal -->
+      <div class="card">
+        <div class="card-head">
+          <span>[03] INTERACTIVE TERMINAL</span>
+          <span>type <code>help</code></span>
+        </div>
+        <div class="term" id="term"></div>
+        <div class="term-input-row">
+          <span style="color:var(--green)">$</span>
+          <input id="cmd" type="text" placeholder="try: help | inspect hce | inspect acadflow | run | contact" autofocus />
+        </div>
+        <div class="controls">
+          <button class="btn" onclick="execCmd('inspect hce')">inspect hce</button>
+          <button class="btn" onclick="execCmd('inspect acadflow')">inspect acadflow</button>
+          <button class="btn" onclick="execCmd('inspect farmseva')">inspect farmseva</button>
+          <button class="btn" onclick="execCmd('clear')">clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const stageEls = [...document.querySelectorAll('.stage')];
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    let running = false;
+
+    async function runPipeline(injectFault) {
+      if (running) return;
+      running = true;
+      document.getElementById('pipeStatus').textContent = 'RUNNING';
+      document.getElementById('pipeStatus').style.color = 'var(--cyan)';
+      document.getElementById('qDepth').textContent = '12 jobs';
+      document.getElementById('workers').textContent = '4 / 4 busy';
+      stageEls.forEach((s) => { s.className = 'stage'; s.querySelector('.ms').textContent = '-- ms'; });
+
+      let total = 0;
+      for (let i = 0; i < stageEls.length; i++) {
+        const el = stageEls[i];
+        el.classList.add('active');
+        let ms = 140 + Math.floor(Math.random() * 180);
+        await sleep(ms);
+
+        if (injectFault && i === 2) {
+          el.className = 'stage retry';
+          el.querySelector('.ms').textContent = 'timeout → retry';
+          logTerm(`[bullmq] stage=GENERATE timeout; intelligent retry #1 with fallback model...`, 'var(--amber)');
+          await sleep(320);
+          ms += 320;
+        }
+        total += ms;
+        el.className = 'stage done';
+        el.querySelector('.ms').textContent = `${ms} ms`;
+        document.getElementById('latency').textContent = `${total} ms`;
+        document.getElementById('qDepth').textContent = `${Math.max(0, 10 - i * 2)} jobs`;
+      }
+      document.getElementById('pipeStatus').textContent = 'PASSED (56/56 tests)';
+      document.getElementById('pipeStatus').style.color = 'var(--green)';
+      document.getElementById('workers').textContent = '4 / 4 ready';
+      logTerm(`[hce] pipeline complete in ${total}ms · quality_eval=PASS`, 'var(--green)');
+      running = false;
+    }
+
+    const ROWS = [
+      { id: 'sub_9821', owner: 'student_104', score: '94/100' },
+      { id: 'sub_9822', owner: 'student_209', score: '88/100' },
+      { id: 'sub_9823', owner: 'student_104', score: '97/100' },
+    ];
+    function setRole(role) {
+      const tbody = document.getElementById('rlsBody');
+      tbody.innerHTML = ROWS.map((r) => {
+        const ok = role === 'faculty' || (role === 'student' && r.owner === 'student_104');
+        return `<tr>
+          <td>${r.id}</td>
+          <td>${r.owner}</td>
+          <td>${ok ? r.score : '***'}</td>
+          <td><span class="pill ${ok ? 'allow' : 'deny'}">${ok ? 'ALLOW' : 'RLS BLOCK'}</span></td>
+        </tr>`;
+      }).join('');
+    }
+    setRole('student');
+
+    const term = document.getElementById('term');
+    function logTerm(text, color = 'var(--text)') {
+      const line = document.createElement('div');
+      line.style.color = color;
+      line.textContent = text;
+      term.appendChild(line);
+      term.scrollTop = term.scrollHeight;
+    }
+
+    const COMMANDS = {
+      help: () => [
+        'Available commands:',
+        '  whoami            - engineer profile',
+        '  inspect hce       - Clever Studio 5-stage AI engine',
+        '  inspect acadflow  - 2,500+ user academic platform & RLS IDE',
+        '  inspect farmseva  - SIH 2025 Grand Finale biosecurity portal',
+        '  run               - trigger live 5-stage AI pipeline simulation',
+        '  contact           - email, LinkedIn, GitHub',
+      ],
+      whoami: () => ['Krishna Choudhary · Product & Backend Engineer · AI Systems · Mumbai, IN'],
+      'inspect hce': () => [
+        'Hybrid Creative Engine (Clever Studio · Jun–Nov 2026)',
+        '  Pipeline : Design Understanding -> Intelligence -> Gen -> Render -> Eval',
+        '  Infra    : TypeScript, BullMQ, Redis, Docker Compose, Supabase',
+        '  Quality  : 17 Jest suites, 56 passing tests, RBAC + rate limiting',
+      ],
+      'inspect acadflow': () => [
+        'AcadFlow — AI-Powered Academic Platform',
+        '  Scale    : 2,500+ students, 100+ faculty, 60,000+ submissions',
+        '  Security : Hybrid Secure IDE + PostgreSQL Row Level Security (RLS)',
+      ],
+      'inspect farmseva': () => [
+        'FarmSeva — SIH 2025 Grand Finale Finalist',
+        '  Client   : Ministry of Fisheries, Animal Husbandry & Dairying',
+        '  Live     : https://farmsevaindia.vercel.app',
+      ],
+      contact: () => [
+        'Email    : krishnachoudhar11568@gmail.com',
+        'LinkedIn : https://www.linkedin.com/in/kc-thedev/',
+        'GitHub   : https://github.com/kc-conquers-code11',
+      ],
+    };
+
+    function execCmd(raw) {
+      const c = raw.trim().toLowerCase();
+      if (!c) return;
+      logTerm(`$ ${c}`, 'var(--green)');
+      if (c === 'clear') { term.innerHTML = ''; return; }
+      if (c === 'run') { runPipeline(false); return; }
+      const fn = COMMANDS[c];
+      if (fn) fn().forEach((l) => logTerm(l));
+      else logTerm(`command not found: ${c} (type 'help')`, 'var(--red)');
+    }
+
+    document.getElementById('cmd').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { execCmd(e.target.value); e.target.value = ''; }
+    });
+    logTerm('kc-conquers-code11 interactive playground ready. Type "help" or click controls.', 'var(--muted)');
+  </script>
+</body>
+</html>
+
