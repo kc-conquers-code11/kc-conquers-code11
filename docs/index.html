@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Krishna Choudhary · Server Room</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23070a0f'/><circle cx='16' cy='16' r='6' fill='%2310b981'/></svg>" />
   <style>
     :root {
       --bg: #070a0f;
@@ -113,7 +114,8 @@
       </div>
     </div>
     <div class="hud-card hud-links">
-      <button class="pill-btn" id="lightsBtn">💡 Lights: Dark</button>
+      <button class="pill-btn" id="deskBtn">↕ Desk: Sit</button>
+      <button class="pill-btn" id="lightsBtn">Lights On</button>
       <a class="pill-btn" href="https://github.com/kc-conquers-code11">GitHub ↗</a>
       <a class="pill-btn" href="https://www.linkedin.com/in/kc-thedev/" target="_blank">LinkedIn ↗</a>
       <a class="pill-btn" href="mailto:krishnachoudhar11568@gmail.com">Email</a>
@@ -121,8 +123,14 @@
   </div>
 
   <div class="hud-bottom">
-    <div class="shelf-bar" id="quickBar"></div>
-    <div class="hint">Drag to orbit · Scroll to zoom · Click server nodes, LHS books, monitor, or capybara</div>
+    <div class="shelf-bar" id="quickBar">
+      <button class="pill-btn" id="zoneTable" style="border-color:#10b981;color:#10b981"> Krishna's Workspace</button>
+      <button class="pill-btn" id="zoneCoffee" style="border-color:#fbbf24"> Coffee &amp; Jamming Spot</button>
+      <button class="pill-btn" id="zoneTeam" style="border-color:#38bdf8"> Krishna's Team</button>
+      <button class="pill-btn" id="zoneMeeting" style="border-color:#a78bfa"> Meeting Room</button>
+      <button class="pill-btn" id="zoneServer" style="border-color:#ef4444"> Server Room</button>
+    </div>
+    <div class="hint">Drag to orbit · Scroll to zoom · WASD/Arrows to walk · Click server nodes, books &amp; monitors</div>
   </div>
 
   <div class="modal-backdrop" id="modalBackdrop">
@@ -290,15 +298,7 @@
     updateClock();
     setInterval(updateClock, 30000);
 
-    const quickBar = document.getElementById('quickBar');
-    PROJECTS.forEach((p) => {
-      const b = document.createElement('button');
-      b.className = 'pill-btn';
-      b.textContent = p.spine;
-      b.style.borderColor = p.color + '55';
-      b.onclick = () => openModal(p);
-      quickBar.appendChild(b);
-    });
+    // Zone buttons wired after camera setup below
 
     const backdrop = document.getElementById('modalBackdrop');
     function openModal(item) {
@@ -333,6 +333,8 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
     wrap.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -375,18 +377,244 @@
     rimLight.position.set(4, 5, 3);
     scene.add(rimLight);
 
-    // Floor & Back Wall
-    const floorMat = new THREE.MeshStandardMaterial({ color: '#090d14', roughness: 0.9 });
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(28, 28), floorMat);
+    // Polished Studio Floor, Ceiling & Enclosed SaaS Office Perimeter
+    const floorMat = new THREE.MeshStandardMaterial({ color: '#0b1017', roughness: 0.28, metalness: 0.22 });
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(44, 14), floorMat);
+    floor.position.set(7.2, 0, 2.8);
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     scene.add(floor);
 
-    const wallMat = new THREE.MeshStandardMaterial({ color: '#0c121b', roughness: 0.92 });
-    const backWall = new THREE.Mesh(new THREE.BoxGeometry(13, 6.0, 0.2), wallMat);
-    backWall.position.set(0.1, 3.0, -1.65);
+    const wallMat = new THREE.MeshStandardMaterial({ color: '#0c121b', roughness: 0.85 });
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(44, 5.2, 0.2), wallMat);
+    backWall.position.set(7.2, 2.6, -1.65);
     backWall.receiveShadow = true;
     scene.add(backWall);
+
+    // Architectural Ceiling with Recessed Baffles
+    const ceilingMat = new THREE.MeshStandardMaterial({ color: '#080c12', roughness: 0.9 });
+    const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(44, 14), ceilingMat);
+    ceiling.position.set(7.2, 4.75, 2.8);
+    ceiling.rotation.x = Math.PI / 2;
+    scene.add(ceiling);
+
+    // Front & Side Floor-to-Ceiling Panoramic Glass Curtain Walls
+    const curtainGlass = new THREE.MeshPhysicalMaterial({
+      color: '#93c5fd',
+      transparent: true,
+      opacity: 0.08,
+      roughness: 0.06,
+      metalness: 0.1
+    });
+    const frontGlass = new THREE.Mesh(new THREE.BoxGeometry(44, 4.75, 0.06), curtainGlass);
+    frontGlass.position.set(7.2, 2.375, 8.2);
+    scene.add(frontGlass);
+    for (let mx = -14; mx <= 28; mx += 4.25) {
+      const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.08, 4.75, 0.12), new THREE.MeshStandardMaterial({ color: '#1e293b', metalness: 0.8 }));
+      mullion.position.set(mx, 2.375, 8.2);
+      scene.add(mullion);
+    }
+
+    // Tall Architectural Planters & Warm Area Rugs filling the office floor
+    function addPlanter(px, pz, scale = 1) {
+      const pot = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.28 * scale, 0.22 * scale, 0.55 * scale, 16),
+        new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.6 })
+      );
+      pot.position.set(px, 0.275 * scale, pz);
+      scene.add(pot);
+      const foliageMat = new THREE.MeshStandardMaterial({ color: '#10b981', roughness: 0.75 });
+      [[0, 0.78, 0], [-0.14, 0.68, 0.1], [0.14, 0.72, -0.08]].forEach(([fx, fy, fz]) => {
+        const bush = new THREE.Mesh(new THREE.SphereGeometry(0.24 * scale, 10, 10), foliageMat);
+        bush.position.set(px + fx * scale, fy * scale, pz + fz * scale);
+        scene.add(bush);
+      });
+    }
+    [[-4.2, 6.8, 1.15], [4.4, 6.8, 1.15], [12.2, 6.8, 1.15], [-12.0, 6.8, 1.1], [19.2, 6.8, 1.1]].forEach(([x, z, s]) => addPlanter(x, z, s));
+
+    // Foreground Zone A (x = 0, z = 5.2): Executive Reception & Visitor Lounge
+    const loungeRug = new THREE.Mesh(
+      new THREE.BoxGeometry(5.2, 0.02, 3.4),
+      new THREE.MeshStandardMaterial({ color: '#161e2b', roughness: 0.95 })
+    );
+    loungeRug.position.set(0, 0.01, 5.2);
+    scene.add(loungeRug);
+
+    const recepDesk = new THREE.Mesh(
+      new THREE.BoxGeometry(2.8, 1.05, 0.8),
+      new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.4, metalness: 0.2 })
+    );
+    recepDesk.position.set(-1.1, 0.525, 4.4);
+    scene.add(recepDesk);
+
+    const signCanvas = document.createElement('canvas');
+    signCanvas.width = 512;
+    signCanvas.height = 128;
+    const sgCtx = signCanvas.getContext('2d');
+    sgCtx.fillStyle = '#090e14';
+    sgCtx.fillRect(0, 0, 512, 128);
+    sgCtx.strokeStyle = '#10b981';
+    sgCtx.lineWidth = 4;
+    sgCtx.strokeRect(4, 4, 504, 120);
+    sgCtx.fillStyle = '#f8fafc';
+    sgCtx.font = 'bold 34px monospace';
+    sgCtx.fillText('KC · PRODUCT LABS', 72, 76);
+    const recepSign = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.4, 0.6),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(signCanvas) })
+    );
+    recepSign.position.set(-1.1, 0.58, 4.81);
+    scene.add(recepSign);
+
+    // Lounge Armchairs + Glass Coffee Table
+    [1.2, 2.2].forEach((ax) => {
+      const armSeat = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.42, 0.72), new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.8 }));
+      armSeat.position.set(ax, 0.21, 5.8);
+      scene.add(armSeat);
+      const armBack = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.46, 0.14), new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.8 }));
+      armBack.position.set(ax, 0.52, 6.1);
+      scene.add(armBack);
+    });
+    const glassCoffee = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.05, 0.75), curtainGlass);
+    glassCoffee.position.set(1.7, 0.42, 4.75);
+    scene.add(glassCoffee);
+
+    // Foreground Zone B (x = -9.5, z = 4.9): Ping-Pong Break Area
+    const ppTable = new THREE.Mesh(
+      new THREE.BoxGeometry(2.74, 0.07, 1.52),
+      new THREE.MeshStandardMaterial({ color: '#0f2922', roughness: 0.45 })
+    );
+    ppTable.position.set(-9.5, 0.76, 4.9);
+    scene.add(ppTable);
+    const ppNet = new THREE.Mesh(
+      new THREE.BoxGeometry(0.03, 0.16, 1.56),
+      new THREE.MeshStandardMaterial({ color: '#e2e8f0', transparent: true, opacity: 0.7 })
+    );
+    ppNet.position.set(-9.5, 0.86, 4.9);
+    scene.add(ppNet);
+    [[-10.4, 4.3], [-8.6, 4.3], [-10.4, 5.5], [-8.6, 5.5]].forEach(([px, pz]) => {
+      const pLeg = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.74, 0.07), new THREE.MeshStandardMaterial({ color: '#1e293b' }));
+      pLeg.position.set(px, 0.37, pz);
+      scene.add(pLeg);
+    });
+
+    // Foreground Zone C (x = +8.8, z = 4.8): Bustling SaaS Co-Working Island
+    const islandTop = new THREE.Mesh(
+      new THREE.BoxGeometry(4.2, 0.08, 1.6),
+      new THREE.MeshStandardMaterial({ color: '#1b222d', roughness: 0.5 })
+    );
+    islandTop.position.set(8.8, 0.86, 4.8);
+    scene.add(islandTop);
+    [[7.0, 4.2], [10.6, 4.2], [7.0, 5.4], [10.6, 5.4]].forEach(([ix, iz]) => {
+      const iLeg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.86, 0.08), new THREE.MeshStandardMaterial({ color: '#0f172a' }));
+      iLeg.position.set(ix, 0.43, iz);
+      scene.add(iLeg);
+    });
+    [-1.2, 0, 1.2].forEach((ox) => {
+      const mon = new THREE.Mesh(
+        new THREE.BoxGeometry(0.75, 0.46, 0.04),
+        new THREE.MeshStandardMaterial({ color: '#0f172a', emissive: '#38bdf8', emissiveIntensity: 0.15 })
+      );
+      mon.position.set(8.8 + ox, 1.2, 4.8);
+      scene.add(mon);
+    });
+
+    // Architectural Glass & Champagne-Gold Trim Materials
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: '#93c5fd',
+      transparent: true,
+      opacity: 0.14,
+      roughness: 0.08,
+      metalness: 0.1
+    });
+    const frameMat = new THREE.MeshStandardMaterial({ color: '#c4a46c', metalness: 0.8, roughness: 0.28 });
+
+    // Private Boss Cabin Front Glass Wall & Executive Door (z = 2.65)
+    const cabinFrontL = new THREE.Mesh(new THREE.BoxGeometry(7.3, 4.2, 0.05), glassMat);
+    cabinFrontL.position.set(-0.95, 2.1, 2.65);
+    scene.add(cabinFrontL);
+    const cabinTopRail = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.08, 0.1), frameMat);
+    cabinTopRail.position.set(0.1, 4.2, 2.65);
+    scene.add(cabinTopRail);
+    const cabinDoorFrame = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.9, 0.12), frameMat);
+    cabinDoorFrame.position.set(2.7, 1.45, 2.65);
+    scene.add(cabinDoorFrame);
+    const cabinDoorFrame2 = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.9, 0.12), frameMat);
+    cabinDoorFrame2.position.set(4.1, 1.45, 2.65);
+    scene.add(cabinDoorFrame2);
+
+    const cabinSignCanvas = document.createElement('canvas');
+    cabinSignCanvas.width = 384;
+    cabinSignCanvas.height = 72;
+    const csCtx = cabinSignCanvas.getContext('2d');
+    csCtx.fillStyle = '#090e14';
+    csCtx.fillRect(0, 0, 384, 72);
+    csCtx.strokeStyle = '#c4a46c';
+    csCtx.lineWidth = 4;
+    csCtx.strokeRect(3, 3, 378, 66);
+    csCtx.fillStyle = '#c4a46c';
+    csCtx.font = 'bold 20px monospace';
+    csCtx.fillText("FOUNDER'S CABIN · KRISHNA", 38, 44);
+    const cabinSign = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.4, 0.28),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cabinSignCanvas) })
+    );
+    cabinSign.position.set(3.4, 2.55, 2.71);
+    scene.add(cabinSign);
+
+    // Architectural Glass Partitions across studio zones
+    [-4.6, 4.8, 12.6].forEach((gx) => {
+      const glassPane = new THREE.Mesh(new THREE.BoxGeometry(0.05, 4.2, 4.2), glassMat);
+      glassPane.position.set(gx, 2.1, 0.45);
+      scene.add(glassPane);
+      const topRail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.08, 4.3), frameMat);
+      topRail.position.set(gx, 4.2, 0.45);
+      scene.add(topRail);
+      const botRail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.06, 4.3), frameMat);
+      botRail.position.set(gx, 0.03, 0.45);
+      scene.add(botRail);
+    });
+
+    // Recessed Linear Ceiling Light Bars across all 4 zones
+    [-9.5, 0, 9.0, 16.0].forEach((cx, idx) => {
+      const barColor = idx === 1 ? '#10b981' : idx === 0 ? '#fbbf24' : idx === 2 ? '#38bdf8' : '#a78bfa';
+      const ceilBar = new THREE.Mesh(
+        new THREE.BoxGeometry(4.2, 0.06, 0.14),
+        new THREE.MeshBasicMaterial({ color: barColor })
+      );
+      ceilBar.position.set(cx, 4.6, 0.1);
+      scene.add(ceilBar);
+    });
+
+    // Panoramic Night Skyline Window on far left wall (Coffee Lounge)
+    const skyCanvas = document.createElement('canvas');
+    skyCanvas.width = 512;
+    skyCanvas.height = 256;
+    const skCtx = skyCanvas.getContext('2d');
+    const skGrad = skCtx.createLinearGradient(0, 0, 0, 256);
+    skGrad.addColorStop(0, '#040914');
+    skGrad.addColorStop(1, '#0f1f38');
+    skCtx.fillStyle = skGrad;
+    skCtx.fillRect(0, 0, 512, 256);
+    // Skyline silhouettes + lit windows
+    for (let b = 0; b < 18; b++) {
+      const bh = 60 + ((b * 37) % 130);
+      const bx = b * 29;
+      skCtx.fillStyle = '#070c16';
+      skCtx.fillRect(bx, 256 - bh, 24, bh);
+      skCtx.fillStyle = b % 2 === 0 ? '#fbbf24' : '#38bdf8';
+      for (let wy = 256 - bh + 10; wy < 245; wy += 16) {
+        if ((b + wy) % 3 !== 0) skCtx.fillRect(bx + 6, wy, 4, 6);
+        if ((b + wy) % 2 === 0) skCtx.fillRect(bx + 14, wy, 4, 6);
+      }
+    }
+    const skylineWin = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.6, 2.1),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(skyCanvas) })
+    );
+    skylineWin.position.set(-12.2, 2.35, 0.4);
+    skylineWin.rotation.y = Math.PI / 2;
+    scene.add(skylineWin);
 
     // Aesthetic RGB LED Strip along the back wall / desk edge (lights up when Lights ON)
     const rgbStripMat = new THREE.MeshBasicMaterial({ color: '#10b981', transparent: true, opacity: 0.15 });
@@ -394,25 +622,351 @@
     rgbStrip.position.set(0, 1.05, -1.52);
     scene.add(rgbStrip);
 
-    // Desk (shifted slightly left so rack has full clearance)
+    // Full Acoustic Wood Slat Backdrop behind Krishna's Founder Suite
+    const slatMat = new THREE.MeshStandardMaterial({ color: '#1a1512', roughness: 0.72 });
+    for (let sx = -2.2; sx <= 2.0; sx += 0.16) {
+      const slat = new THREE.Mesh(new THREE.BoxGeometry(0.06, 3.6, 0.04), slatMat);
+      slat.position.set(sx, 2.0, -1.52);
+      scene.add(slat);
+    }
+
+    // =========================================================================
+    // ZONE 5 (Far RHS x = +23.8): Dedicated Data-Center Server Room + Door next to Meeting Room
+    // =========================================================================
+    const dcGroup = new THREE.Group();
+    dcGroup.position.set(23.8, 0, 2.6);
+    scene.add(dcGroup);
+
+    // Glass Wall & Server Room Door at x = +19.6 (right next to Meeting Room)
+    const dcPartGlass = new THREE.Mesh(new THREE.BoxGeometry(0.05, 4.2, 5.2), glassMat);
+    dcPartGlass.position.set(-4.2, 2.1, -0.4);
+    dcGroup.add(dcPartGlass);
+
+    const dcDoorFrame = new THREE.Mesh(
+      new THREE.BoxGeometry(0.14, 2.8, 1.3),
+      new THREE.MeshStandardMaterial({ color: '#1e293b', metalness: 0.8 })
+    );
+    dcDoorFrame.position.set(-4.2, 1.4, 1.3);
+    dcGroup.add(dcDoorFrame);
+
+    const doorSignCanvas = document.createElement('canvas');
+    doorSignCanvas.width = 256;
+    doorSignCanvas.height = 64;
+    const dsCtx = doorSignCanvas.getContext('2d');
+    dsCtx.fillStyle = '#090e14';
+    dsCtx.fillRect(0, 0, 256, 64);
+    dsCtx.strokeStyle = '#ef4444';
+    dsCtx.lineWidth = 4;
+    dsCtx.strokeRect(3, 3, 250, 58);
+    dsCtx.fillStyle = '#ef4444';
+    dsCtx.font = 'bold 18px monospace';
+    dsCtx.fillText('SERVER ROOM · NO ENTRY', 16, 40);
+    const doorSign = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.9, 0.24),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(doorSignCanvas) })
+    );
+    doorSign.position.set(-4.28, 2.35, 1.3);
+    doorSign.rotation.y = -Math.PI / 2;
+    dcGroup.add(doorSign);
+
+    const dcFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(7.8, 6.2),
+      new THREE.MeshStandardMaterial({ color: '#060a10', roughness: 0.35, metalness: 0.3 })
+    );
+    dcFloor.rotation.x = -Math.PI / 2;
+    dcFloor.position.set(0, 0.01, -0.4);
+    dcGroup.add(dcFloor);
+
+    const dcLight1 = new THREE.PointLight('#10b981', 2.4, 9);
+    dcLight1.position.set(-1.5, 3.6, -0.5);
+    dcGroup.add(dcLight1);
+    const dcLight2 = new THREE.PointLight('#38bdf8', 2.4, 9);
+    dcLight2.position.set(1.5, 3.6, -0.5);
+    dcGroup.add(dcLight2);
+
+    // Overhead Cable Ladder Tray spanning the server room
+    const trayMat = new THREE.MeshStandardMaterial({ color: '#1e293b', metalness: 0.8, roughness: 0.3 });
+    [-2.4, -0.4].forEach((tz) => {
+      const tray = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.06, 0.45), trayMat);
+      tray.position.set(0, 3.55, tz);
+      dcGroup.add(tray);
+    });
+
+    // Dynamic Server Cabinet Faceplate Texture (blinking blades + switches)
+    const dcLedPanels = [];
+    function makeCabinetTex(seed) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#070b10';
+      ctx.fillRect(0, 0, 256, 512);
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(2, 2, 252, 508);
+
+      // Top Core Switch
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(10, 12, 236, 44);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 14px monospace';
+      ctx.fillText(`CORE-SW-0${seed + 1}`, 18, 30);
+      for (let p = 0; p < 10; p++) {
+        ctx.fillStyle = (p + seed) % 2 === 0 ? '#10b981' : '#fbbf24';
+        ctx.fillRect(18 + p * 21, 40, 12, 8);
+      }
+
+      // 10 Server Blades
+      for (let b = 0; b < 10; b++) {
+        const y = 68 + b * 42;
+        ctx.fillStyle = '#0d131c';
+        ctx.fillRect(10, y, 236, 34);
+        ctx.fillStyle = (b + seed) % 3 === 0 ? '#10b981' : (b + seed) % 3 === 1 ? '#38bdf8' : '#a78bfa';
+        ctx.fillRect(16, y + 10, 10, 14);
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(34, y + 14, 140, 6);
+        for (let d = 0; d < 4; d++) {
+          ctx.fillStyle = (d + b + seed) % 2 === 0 ? '#10b981' : '#1e293b';
+          ctx.fillRect(186 + d * 14, y + 12, 8, 10);
+        }
+      }
+      return c;
+    }
+
+    // 6 Multi-Rack Server Cabinets in 2 rows inside dedicated Server Room
+    [
+      { x: -2.1, z: -0.4, rot: 0.1 },
+      { x: -0.7, z: -0.4, rot: 0.03 },
+      { x: 0.7, z: -0.4, rot: -0.03 },
+      { x: 2.1, z: -0.4, rot: -0.1 },
+      { x: -1.1, z: -2.4, rot: 0 },
+      { x: 1.1, z: -2.4, rot: 0 }
+    ].forEach((cab, idx) => {
+      const cabCanvas = makeCabinetTex(idx);
+      const cabTex = new THREE.CanvasTexture(cabCanvas);
+      const cabMat = new THREE.MeshStandardMaterial({ color: '#0b1017', metalness: 0.65, roughness: 0.35 });
+      const cabMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(1.18, 3.25, 0.9),
+        [cabMat, cabMat, cabMat, cabMat, new THREE.MeshBasicMaterial({ map: cabTex }), cabMat]
+      );
+      cabMesh.position.set(cab.x, 1.625, cab.z);
+      cabMesh.rotation.y = cab.rot;
+      dcGroup.add(cabMesh);
+      dcLedPanels.push({ canvas: cabCanvas, tex: cabTex, seed: idx });
+
+      // Fiber-optic / Cat6 bundle rising from each cabinet into overhead cable tray
+      const bundleColor = idx % 3 === 0 ? '#10b981' : idx % 3 === 1 ? '#38bdf8' : '#a78bfa';
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(cab.x, 3.2, cab.z),
+        new THREE.Vector3(cab.x * 0.95, 3.5, cab.z - 0.15),
+        new THREE.Vector3(0, 3.55, cab.z < -1.5 ? -2.4 : -0.4)
+      ]);
+      const bundle = new THREE.Mesh(
+        new THREE.TubeGeometry(curve, 16, 0.025, 8, false),
+        new THREE.MeshStandardMaterial({ color: bundleColor, roughness: 0.35 })
+      );
+      dcGroup.add(bundle);
+    });
+
+    // Blink Data-Center Server Cabinets live
+    let dcPhase = 0;
+    setInterval(() => {
+      dcPhase += 1;
+      dcLedPanels.forEach((p) => {
+        const updated = makeCabinetTex(p.seed + dcPhase);
+        p.canvas.getContext('2d').drawImage(updated, 0, 0);
+        p.tex.needsUpdate = true;
+      });
+    }, 650);
+
+    // Executive Founder Rug under Krishna's Desk & Chair
+    const founderRug = new THREE.Mesh(
+      new THREE.BoxGeometry(5.4, 0.02, 3.8),
+      new THREE.MeshStandardMaterial({ color: '#171311', roughness: 0.95 })
+    );
+    founderRug.position.set(-0.1, 0.01, 0.45);
+    scene.add(founderRug);
+
+    // Architectural Halo Ring Light above Founder Desk
+    const haloRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.15, 0.028, 12, 48),
+      new THREE.MeshBasicMaterial({ color: '#fde68a' })
+    );
+    haloRing.rotation.x = Math.PI / 2;
+    haloRing.position.set(-0.15, 4.35, -0.1);
+    scene.add(haloRing);
+
+    // Wall-Mounted Split AC Unit (upper wall)
+    const acGroup = new THREE.Group();
+    acGroup.position.set(-0.2, 3.9, -1.42);
+    scene.add(acGroup);
+    const acBody = new THREE.Mesh(
+      new THREE.BoxGeometry(1.75, 0.42, 0.32),
+      new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.3, metalness: 0.1 })
+    );
+    acGroup.add(acBody);
+    const acVent = new THREE.Mesh(
+      new THREE.BoxGeometry(1.55, 0.07, 0.06),
+      new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.5 })
+    );
+    acVent.position.set(0, -0.14, 0.15);
+    acGroup.add(acVent);
+    const acLed = new THREE.Mesh(
+      new THREE.SphereGeometry(0.02, 8, 8),
+      new THREE.MeshBasicMaterial({ color: '#38bdf8' })
+    );
+    acLed.position.set(0.72, -0.05, 0.165);
+    acGroup.add(acLed);
+
+    // Motorized Sit/Stand Height-Adjusting Desk
+    const deskBaseGroup = new THREE.Group();
+    deskBaseGroup.position.set(-0.15, 0, -0.2);
+    scene.add(deskBaseGroup);
+
+    const legMat = new THREE.MeshStandardMaterial({ color: '#0f172a', metalness: 0.65, roughness: 0.35 });
+    const outerLegGeo = new THREE.BoxGeometry(0.11, 0.62, 0.11);
+    const innerLegGeo = new THREE.BoxGeometry(0.08, 0.72, 0.08);
+    const footGeo = new THREE.BoxGeometry(0.14, 0.04, 1.25);
+
+    [-1.75, 1.75].forEach((lx) => {
+      const foot = new THREE.Mesh(footGeo, legMat);
+      foot.position.set(lx, 0.02, 0);
+      deskBaseGroup.add(foot);
+
+      const outer = new THREE.Mesh(outerLegGeo, legMat);
+      outer.position.set(lx, 0.33, 0);
+      deskBaseGroup.add(outer);
+    });
+
+    // Moving top assembly (tabletop + telescoping inner legs + all desk gear)
     const deskGroup = new THREE.Group();
     deskGroup.position.set(-0.15, 0, -0.2);
     scene.add(deskGroup);
 
-    const deskMat = new THREE.MeshStandardMaterial({ color: '#1b222d', roughness: 0.6, metalness: 0.12 });
+    [-1.75, 1.75].forEach((lx) => {
+      const inner = new THREE.Mesh(innerLegGeo, legMat);
+      inner.position.set(lx, 0.54, 0);
+      deskGroup.add(inner);
+    });
+
+    const deskMat = new THREE.MeshStandardMaterial({ color: '#241a14', roughness: 0.42, metalness: 0.16 });
     const deskTop = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.1, 1.9), deskMat);
     deskTop.position.set(0, 0.9, 0);
     deskTop.castShadow = true;
     deskTop.receiveShadow = true;
     deskGroup.add(deskTop);
+    // Champagne-gold executive desk edge trim
+    const deskGoldTrim = new THREE.Mesh(
+      new THREE.BoxGeometry(4.22, 0.022, 1.92),
+      new THREE.MeshStandardMaterial({ color: '#c4a46c', metalness: 0.85, roughness: 0.25 })
+    );
+    deskGoldTrim.position.set(0, 0.85, 0);
+    deskGroup.add(deskGoldTrim);
 
-    const legGeo = new THREE.BoxGeometry(0.09, 0.9, 0.09);
-    const legMat = new THREE.MeshStandardMaterial({ color: '#0f172a', metalness: 0.5, roughness: 0.4 });
-    [[-1.9, -0.8], [1.9, -0.8], [-1.9, 0.8], [1.9, 0.8]].forEach(([x, z]) => {
-      const leg = new THREE.Mesh(legGeo, legMat);
-      leg.position.set(x, 0.45, z);
-      deskGroup.add(leg);
+    // Under-desk height controller display
+    const ctrlBox = new THREE.Mesh(
+      new THREE.BoxGeometry(0.24, 0.05, 0.1),
+      new THREE.MeshStandardMaterial({ color: '#090e14', roughness: 0.4 })
+    );
+    ctrlBox.position.set(1.45, 0.84, 0.92);
+    deskGroup.add(ctrlBox);
+
+    // Ergonomic Comfort Studio Chair (in front of desk)
+    const chairGroup = new THREE.Group();
+    chairGroup.position.set(-0.1, 0, 1.25);
+    chairGroup.rotation.y = 0.25;
+    scene.add(chairGroup);
+
+    const chairMat = new THREE.MeshStandardMaterial({ color: '#161210', roughness: 0.6 });
+    const accentChairMat = new THREE.MeshStandardMaterial({ color: '#c4a46c', metalness: 0.75, roughness: 0.3 });
+    // 5-star base
+    for (let a = 0; a < 5; a++) {
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.04, 0.42), legMat);
+      arm.rotation.y = (a * Math.PI * 2) / 5;
+      arm.position.set(Math.sin(arm.rotation.y) * 0.2, 0.04, Math.cos(arm.rotation.y) * 0.2);
+      chairGroup.add(arm);
+    }
+    const piston = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.42, 12), legMat);
+    piston.position.set(0, 0.25, 0);
+    chairGroup.add(piston);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.11, 0.64), chairMat);
+    seat.position.set(0, 0.5, 0);
+    seat.castShadow = true;
+    chairGroup.add(seat);
+    const backrest = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.86, 0.1), chairMat);
+    backrest.position.set(0, 0.96, 0.3);
+    backrest.rotation.x = 0.08;
+    backrest.castShadow = true;
+    chairGroup.add(backrest);
+    const headrest = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.16, 0.09), accentChairMat);
+    headrest.position.set(0, 1.44, 0.32);
+    chairGroup.add(headrest);
+    [-0.36, 0.36].forEach((ax) => {
+      const armPost = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.22, 0.06), legMat);
+      armPost.position.set(ax, 0.62, 0.04);
+      chairGroup.add(armPost);
+      const armPad = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.04, 0.34), chairMat);
+      armPad.position.set(ax, 0.74, 0.02);
+      chairGroup.add(armPad);
     });
+
+    // Stylized 3D Developer (Krishna) seated in the chair, typing & monitoring
+    const devGroup = new THREE.Group();
+    chairGroup.add(devGroup);
+
+    const skinMat = new THREE.MeshStandardMaterial({ color: '#d4956a', roughness: 0.65 });
+    const hoodieMat = new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.8 });
+    const jeansMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.85 });
+    const hairMat = new THREE.MeshStandardMaterial({ color: '#09090b', roughness: 0.7 });
+
+    // Torso (dark hoodie)
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.52, 0.24), hoodieMat);
+    torso.position.set(0, 0.82, 0.06);
+    torso.rotation.x = -0.08;
+    torso.castShadow = true;
+    devGroup.add(torso);
+
+    // Seated thighs + lower legs
+    [-0.11, 0.11].forEach((lx) => {
+      const thigh = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.14, 0.42), jeansMat);
+      thigh.position.set(lx, 0.58, -0.14);
+      devGroup.add(thigh);
+      const shin = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.44, 0.14), jeansMat);
+      shin.position.set(lx, 0.3, -0.32);
+      devGroup.add(shin);
+    });
+
+    // Head + Hair + Glasses
+    const devHeadGroup = new THREE.Group();
+    devHeadGroup.position.set(0, 1.22, 0.02);
+    devGroup.add(devHeadGroup);
+
+    const devHead = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.25, 0.24), skinMat);
+    devHead.castShadow = true;
+    devHeadGroup.add(devHead);
+
+    const devHair = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.1, 0.26), hairMat);
+    devHair.position.set(0, 0.11, 0.01);
+    devHeadGroup.add(devHair);
+
+    // Glasses facing the monitor (-z)
+    const glasses = new THREE.Mesh(
+      new THREE.BoxGeometry(0.21, 0.055, 0.03),
+      new THREE.MeshStandardMaterial({ color: '#38bdf8', metalness: 0.6, roughness: 0.2 })
+    );
+    glasses.position.set(0, 0.02, -0.125);
+    devHeadGroup.add(glasses);
+
+    // Left & Right Arms resting calmly on armrests while monitoring screens
+    const leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.36), hoodieMat);
+    leftArm.position.set(-0.28, 0.78, 0.02);
+    leftArm.rotation.x = 0.05;
+    devGroup.add(leftArm);
+
+    const rightArm = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.36), hoodieMat);
+    rightArm.position.set(0.28, 0.78, 0.02);
+    rightArm.rotation.x = 0.05;
+    devGroup.add(rightArm);
 
     // Main Ultrawide Monitor
     const monStand = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.42, 0.12), legMat);
@@ -438,6 +992,25 @@
     deskGroup.add(scrMesh);
 
     let tick = 0;
+    const CODE_LINES = [
+      'export async function runPipeline(job: Job) {',
+      '  const ctx = await understandBrief(job.data);',
+      '  const draft = await orchestrateModels(ctx, { retries: 3 });',
+      '  await bullmqQueue.add("render", draft);',
+      '  return await evaluateQuality(draft); // 56/56 tests pass',
+      '}'
+    ];
+    const FULL_CODE = CODE_LINES.join('\n');
+
+    const DEPLOY_LOGS = [
+      '$ git push origin main',
+      '-> [CI] building docker image (hce-api:v2.4)...',
+      '-> [Jest] 17 suites, 56 tests PASSED',
+      '-> [Postgres] RLS policies verified (0 leaks)',
+      '-> [BullMQ] 4 Redis workers online · 0 failed',
+      '-> [Deploy] production rollout complete ✔'
+    ];
+
     function drawScreen() {
       tick += 1;
       sctx.fillStyle = '#070b10';
@@ -445,30 +1018,47 @@
       sctx.strokeStyle = '#1e293b';
       sctx.strokeRect(8, 8, 496, 272);
 
+      // Top bar
+      sctx.fillStyle = '#0d141d';
+      sctx.fillRect(9, 9, 494, 24);
       sctx.fillStyle = '#10b981';
-      sctx.font = 'bold 16px monospace';
-      sctx.fillText('kc@mumbai-node:~$ ./workspace --live', 22, 38);
+      sctx.font = 'bold 12px monospace';
+      sctx.fillText('hce-worker.ts  ·  ~/kc-conquers-code11', 18, 25);
 
-      sctx.fillStyle = '#94a3b8';
-      sctx.font = '13.5px monospace';
-      sctx.fillText('> HCE 5-Stage Pipeline   [BullMQ: active]', 22, 74);
-      sctx.fillText('> Otherwise Learning     [2,500+ users · 60k+]', 22, 100);
-      sctx.fillText('> PostgreSQL RLS         [enforced]', 22, 126);
-      sctx.fillText('> Client & SIH Systems   [online]', 22, 152);
+      // Typing code section
+      const charCount = (tick * 2) % (FULL_CODE.length + 30);
+      const typed = FULL_CODE.slice(0, Math.min(charCount, FULL_CODE.length)).split('\n');
+      typed.forEach((line, idx) => {
+        sctx.fillStyle = idx === 0 || idx === 5 ? '#a78bfa' : line.includes('//') ? '#64748b' : '#e2e8f0';
+        sctx.font = '12px monospace';
+        const cursor = idx === typed.length - 1 && tick % 4 < 2 ? '_' : '';
+        sctx.fillText(line + cursor, 18, 54 + idx * 18);
+      });
 
-      sctx.fillStyle = '#0f172a';
-      sctx.fillRect(22, 184, 468, 16);
-      const w = ((tick * 7) % 468);
-      sctx.fillStyle = '#10b981';
-      sctx.fillRect(22, 184, w, 16);
+      // Divider
+      sctx.strokeStyle = '#1e293b';
+      sctx.beginPath();
+      sctx.moveTo(14, 166);
+      sctx.lineTo(498, 166);
+      sctx.stroke();
 
+      // Scrolling terminal / deployment logs
       sctx.fillStyle = '#38bdf8';
-      sctx.font = '12.5px monospace';
-      sctx.fillText('[Click monitor for architecture · Click rack nodes]', 22, 246);
+      sctx.font = 'bold 11px monospace';
+      sctx.fillText('TERMINAL · LIVE DEPLOY STREAM', 18, 184);
+
+      const logOffset = Math.floor(tick / 10);
+      for (let i = 0; i < 4; i++) {
+        const msg = DEPLOY_LOGS[(logOffset + i) % DEPLOY_LOGS.length];
+        sctx.fillStyle = msg.startsWith('$') ? '#10b981' : msg.includes('✔') || msg.includes('PASSED') ? '#34d399' : '#94a3b8';
+        sctx.font = '11.5px monospace';
+        sctx.fillText(msg, 18, 206 + i * 18);
+      }
+
       scrTex.needsUpdate = true;
     }
     drawScreen();
-    setInterval(drawScreen, 120);
+    setInterval(drawScreen, 110);
 
     // Secondary Laptop on left side of desk
     const laptopGroup = new THREE.Group();
@@ -487,25 +1077,53 @@
     lapCanvas.width = 256;
     lapCanvas.height = 160;
     const lctx = lapCanvas.getContext('2d');
-    lctx.fillStyle = '#0b1220';
-    lctx.fillRect(0, 0, 256, 160);
-    lctx.fillStyle = '#38bdf8';
-    lctx.font = 'bold 14px monospace';
-    lctx.fillText('docker compose up', 16, 32);
-    lctx.fillStyle = '#10b981';
-    lctx.font = '12px monospace';
-    lctx.fillText('✔ redis      healthy', 16, 60);
-    lctx.fillText('✔ postgres   RLS on', 16, 82);
-    lctx.fillText('✔ bullmq     4 workers', 16, 104);
-    lctx.fillText('✔ jest       56/56 pass', 16, 126);
+    const lapTex = new THREE.CanvasTexture(lapCanvas);
     const lapScreen = new THREE.Mesh(
       new THREE.PlaneGeometry(0.78, 0.46),
-      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(lapCanvas) })
+      new THREE.MeshBasicMaterial({ map: lapTex })
     );
     lapScreen.position.set(0, 0.27, -0.265);
     lapScreen.rotation.x = -0.18;
     lapScreen.userData = { clickable: true, data: WORKSPACE_INFO };
     laptopGroup.add(lapScreen);
+
+    const LAP_CMDS = [
+      '$ docker compose up -d',
+      '✔ redis      healthy',
+      '✔ postgres   RLS active',
+      '✔ bullmq     4 workers',
+      '$ ssh prod "deploy hce"',
+      '✔ live in ap-south-1'
+    ];
+    let lapTick = 0;
+    function drawLaptop() {
+      lapTick += 1;
+      lctx.fillStyle = '#090f1a';
+      lctx.fillRect(0, 0, 256, 160);
+      lctx.strokeStyle = '#1e293b';
+      lctx.strokeRect(4, 4, 248, 152);
+
+      lctx.fillStyle = '#38bdf8';
+      lctx.font = 'bold 12px monospace';
+      lctx.fillText('DEVOPS · CONTAINER STREAM', 12, 24);
+
+      const start = Math.floor(lapTick / 8);
+      for (let i = 0; i < 4; i++) {
+        const line = LAP_CMDS[(start + i) % LAP_CMDS.length];
+        lctx.fillStyle = line.startsWith('$') ? '#fbbf24' : '#10b981';
+        lctx.font = '11.5px monospace';
+        lctx.fillText(line, 12, 48 + i * 20);
+      }
+
+      // Live CPU/Deploy pulse bar
+      lctx.fillStyle = '#1e293b';
+      lctx.fillRect(12, 134, 232, 8);
+      lctx.fillStyle = '#38bdf8';
+      lctx.fillRect(12, 134, (lapTick * 10) % 232, 8);
+      lapTex.needsUpdate = true;
+    }
+    drawLaptop();
+    setInterval(drawLaptop, 140);
 
     // Deskpad, Mechanical Keyboard, Mouse, Mug, Plant
     const pad = new THREE.Mesh(
@@ -618,16 +1236,16 @@
     scene.add(rackGroup);
 
     const rackMat = new THREE.MeshStandardMaterial({ color: '#0c1118', metalness: 0.7, roughness: 0.35 });
-    const rackFrame = new THREE.Mesh(new THREE.BoxGeometry(1.56, 3.05, 0.92), rackMat);
-    rackFrame.position.set(0, 1.525, 0);
+    const rackFrame = new THREE.Mesh(new THREE.BoxGeometry(1.56, 3.32, 0.92), rackMat);
+    rackFrame.position.set(0, 1.66, 0);
     rackFrame.castShadow = true;
     rackFrame.receiveShadow = true;
     rackGroup.add(rackFrame);
 
     const railMat = new THREE.MeshStandardMaterial({ color: '#1e293b', metalness: 0.8, roughness: 0.3 });
     [-0.74, 0.74].forEach((x) => {
-      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.98, 0.04), railMat);
-      rail.position.set(x, 1.525, 0.46);
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 3.24, 0.04), railMat);
+      rail.position.set(x, 1.66, 0.46);
       rackGroup.add(rail);
     });
 
@@ -665,11 +1283,57 @@
       return c;
     }
 
+    // 1U Network Switch / LAN Patch Panel at top of rack + Curved Cat6 Cables
+    const switchCanvas = document.createElement('canvas');
+    switchCanvas.width = 512;
+    switchCanvas.height = 64;
+    const swCtx = switchCanvas.getContext('2d');
+    swCtx.fillStyle = '#070b10';
+    swCtx.fillRect(0, 0, 512, 64);
+    swCtx.strokeStyle = '#38bdf8';
+    swCtx.lineWidth = 3;
+    swCtx.strokeRect(2, 2, 508, 60);
+    swCtx.fillStyle = '#38bdf8';
+    swCtx.font = 'bold 16px monospace';
+    swCtx.fillText('10GbE LAN SWITCH', 14, 38);
+    for (let p = 0; p < 12; p++) {
+      swCtx.fillStyle = '#1e293b';
+      swCtx.fillRect(195 + p * 24, 18, 16, 28);
+      swCtx.fillStyle = p % 2 === 0 ? '#10b981' : '#fbbf24';
+      swCtx.fillRect(198 + p * 24, 12, 10, 4);
+    }
+    const switchMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(1.4, 0.18, 0.86),
+      [
+        new THREE.MeshStandardMaterial({ color: '#0f172a' }),
+        new THREE.MeshStandardMaterial({ color: '#0f172a' }),
+        new THREE.MeshStandardMaterial({ color: '#0f172a' }),
+        new THREE.MeshStandardMaterial({ color: '#0f172a' }),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(switchCanvas) }),
+        new THREE.MeshStandardMaterial({ color: '#0f172a' })
+      ]
+    );
+    switchMesh.position.set(0, 3.12, 0.05);
+    rackGroup.add(switchMesh);
+
+    // Curved Cat6 LAN Patch Cables connecting Rack -> Desk
+    [
+      { color: '#38bdf8', pts: [new THREE.Vector3(2.35, 2.85, -0.45), new THREE.Vector3(2.0, 1.35, -1.1), new THREE.Vector3(1.5, 0.92, -0.85)] },
+      { color: '#10b981', pts: [new THREE.Vector3(2.45, 2.45, -0.48), new THREE.Vector3(2.05, 1.15, -1.15), new THREE.Vector3(1.35, 0.92, -0.9)] }
+    ].forEach(({ color, pts }) => {
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const cable = new THREE.Mesh(
+        new THREE.TubeGeometry(curve, 24, 0.016, 8, false),
+        new THREE.MeshStandardMaterial({ color, roughness: 0.4 })
+      );
+      scene.add(cable);
+    });
+
     const interactiveObjects = [scrMesh, lapScreen, capyHit];
     const nodeMeshes = [];
     const shelfBookMeshes = [];
 
-    // LHS Bookshelf (Backend, DevOps, Cyber, DB, Programming, Business, Success)
+    // LHS Bookshelf (12 Books across 3 shelves: Backend, DevOps, Cyber, DB, Programming, Business, Success)
     const BOOKS = [
       { spine: 'DDIA · DB', color: '#38bdf8', tag: 'Databases & Distributed Systems', title: 'Designing Data-Intensive Applications', desc: 'Core reference for replication, partitioning, consistency models, and storage engine tradeoffs.' },
       { spine: 'SYS DESIGN', color: '#10b981', tag: 'Backend Architecture', title: 'System Design & Async Queues', desc: 'Designing backpressure, idempotent retries, rate limiting, and horizontal scaling for real traffic.' },
@@ -677,7 +1341,12 @@
       { spine: 'APPSEC & RLS', color: '#ef4444', tag: 'Cybersecurity', title: 'Network & Database Security', desc: 'RBAC, PostgreSQL Row Level Security (RLS), pentesting fundamentals, and defense-in-depth.' },
       { spine: 'CLEAN ARCH', color: '#fbbf24', tag: 'Programming Craft', title: 'Clean Architecture & Type Safety', desc: 'Modular boundaries, strict TypeScript/Java contracts, and maintainable domain modeling.' },
       { spine: 'ZERO TO ONE', color: '#f472b6', tag: 'Business & Product', title: 'Zero to One · Product Thinking', desc: 'Building products with defensible distribution and solving real user bottlenecks.' },
-      { spine: 'ATOMIC HABITS', color: '#fb923c', tag: 'Success & Execution', title: 'Atomic Habits · Compounding', desc: 'Small daily engineering & shipping loops that compound into production-grade execution.' }
+      { spine: 'ATOMIC HABITS', color: '#fb923c', tag: 'Success & Execution', title: 'Atomic Habits · Compounding', desc: 'Small daily engineering & shipping loops that compound into production-grade execution.' },
+      { spine: 'KUBERNETES', color: '#38bdf8', tag: 'DevOps & Orchestration', title: 'Kubernetes & Cloud Native', desc: 'Pod autoscaling, service meshes, health probes, and resilient container orchestration.' },
+      { spine: 'PRAGMATIC', color: '#10b981', tag: 'Programming Craft', title: 'The Pragmatic Programmer', desc: 'Orthogonality, tracer bullets, and shipping maintainable software without over-engineering.' },
+      { spine: 'REWORK', color: '#a78bfa', tag: 'Business & SaaS', title: 'Rework · Lean Product Building', desc: 'Shipping fast, ignoring vanity metrics, and building real value for paying users.' },
+      { spine: 'SICP', color: '#fbbf24', tag: 'Computer Science', title: 'Structure & Interpretation', desc: 'Abstraction barriers, recursion, and thinking clearly about computation.' },
+      { spine: 'LEAN STARTUP', color: '#34d399', tag: 'Success & Product', title: 'The Lean Startup', desc: 'Validated learning loops, rapid iteration, and building what users actually adopt.' }
     ];
 
     const bookshelfGroup = new THREE.Group();
@@ -725,9 +1394,10 @@
     }
 
     BOOKS.forEach((b, i) => {
-      const row = i < 4 ? 1.91 : 1.03;
-      const colIdx = i < 4 ? i : i - 4;
-      const bH = 0.68 + (i % 2) * 0.06;
+      const shelfIdx = Math.floor(i / 4); // 0 = top, 1 = mid, 2 = bottom
+      const row = shelfIdx === 0 ? 1.91 : shelfIdx === 1 ? 1.03 : 0.15;
+      const colIdx = i % 4;
+      const bH = 0.66 + (i % 2) * 0.06;
       const bGeo = new THREE.BoxGeometry(0.18, bH, 0.36);
       const bCover = new THREE.MeshStandardMaterial({ color: '#18181b', roughness: 0.7 });
       const bSpine = new THREE.MeshStandardMaterial({ map: makeBookSpine(b.spine, b.color), roughness: 0.5 });
@@ -784,6 +1454,32 @@
     let ledPhase = 0;
     setInterval(() => {
       ledPhase += 1;
+      // Smooth camera glide when switching zones
+      if (glideTarget) {
+        camera.position.lerp(glideTarget.cam, 0.07);
+        controls.target.lerp(glideTarget.target, 0.07);
+        if (camera.position.distanceTo(glideTarget.cam) < 0.05) glideTarget = null;
+      }
+
+      // Rising coffee steam animation
+      steamPuffs.forEach((p) => {
+        const cycle = (tClock * 0.4 + p.offset) % 1;
+        p.mesh.position.y = 1.58 + cycle * 0.55;
+        p.mesh.scale.setScalar(0.8 + cycle * 0.8);
+      });
+
+      // Teammates typing & conference nodding/gesturing animation
+      teamMates.forEach(({ headGroup, armL, armR, typing, idx }) => {
+        headGroup.rotation.y = Math.sin(tClock * 0.8 + idx * 1.5) * 0.16;
+        headGroup.rotation.x = Math.sin(tClock * 1.1 + idx) * 0.06;
+        if (typing) {
+          armL.rotation.x = Math.sin(tClock * 7 + idx) * 0.08;
+          armR.rotation.x = Math.cos(tClock * 7 + idx) * 0.08;
+        } else {
+          armR.rotation.x = Math.sin(tClock * 1.8 + idx) * 0.22;
+        }
+      });
+
       nodeMeshes.forEach((n) => {
         const pulseOn = (ledPhase + n.userData.idx) % 4 !== 0;
         const updated = makeNodeFaceplate(n.userData.data, n.userData.idx, pulseOn);
@@ -822,6 +1518,497 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
+    // =========================================================================
+    // ZONE 2 (LHS x = -9.5): Coffee & Jamming Spot (Cafe, Vending Machine, Lounge)
+    // =========================================================================
+    const coffeeZone = new THREE.Group();
+    coffeeZone.position.set(-9.5, 0, 0);
+    scene.add(coffeeZone);
+
+    const cafeLight = new THREE.PointLight('#fbbf24', 2.2, 9);
+    cafeLight.position.set(0, 3.0, 0.6);
+    coffeeZone.add(cafeLight);
+
+    // Self-Service Vending Machine
+    const vendBody = new THREE.Mesh(
+      new THREE.BoxGeometry(1.3, 2.5, 0.95),
+      new THREE.MeshStandardMaterial({ color: '#111827', metalness: 0.4, roughness: 0.4 })
+    );
+    vendBody.position.set(-1.6, 1.25, -0.8);
+    coffeeZone.add(vendBody);
+
+    const vendCanvas = document.createElement('canvas');
+    vendCanvas.width = 256;
+    vendCanvas.height = 384;
+    const vctx = vendCanvas.getContext('2d');
+    vctx.fillStyle = '#090e14';
+    vctx.fillRect(0, 0, 256, 384);
+    vctx.strokeStyle = '#38bdf8';
+    vctx.lineWidth = 4;
+    vctx.strokeRect(4, 4, 248, 376);
+    vctx.fillStyle = '#10b981';
+    vctx.font = 'bold 18px monospace';
+    vctx.fillText('24/7 FUEL', 72, 34);
+    const canColors = ['#ef4444', '#38bdf8', '#10b981', '#fbbf24', '#a78bfa', '#f472b6'];
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        vctx.fillStyle = canColors[(r * 4 + c) % canColors.length];
+        vctx.fillRect(26 + c * 54, 58 + r * 66, 36, 46);
+      }
+    }
+    vctx.fillStyle = '#1e293b';
+    vctx.fillRect(26, 326, 204, 38);
+    const vendFront = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.12, 2.15),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(vendCanvas) })
+    );
+    vendFront.position.set(-1.6, 1.32, -0.31);
+    coffeeZone.add(vendFront);
+
+    // Espresso Counter + Coffee Machine
+    const barCounter = new THREE.Mesh(
+      new THREE.BoxGeometry(2.3, 1.05, 0.85),
+      new THREE.MeshStandardMaterial({ color: '#2b211a', roughness: 0.7 })
+    );
+    barCounter.position.set(0.55, 0.525, -0.8);
+    coffeeZone.add(barCounter);
+
+    const espresso = new THREE.Mesh(
+      new THREE.BoxGeometry(0.65, 0.5, 0.48),
+      new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.75, roughness: 0.25 })
+    );
+    espresso.position.set(0.25, 1.3, -0.85);
+    coffeeZone.add(espresso);
+
+    // Bar stools
+    [-0.1, 0.9].forEach((sx) => {
+      const stoolPost = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.68, 10), legMat);
+      stoolPost.position.set(sx, 0.34, 0.05);
+      coffeeZone.add(stoolPost);
+      const stoolTop = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.06, 16), chairMat);
+      stoolTop.position.set(sx, 0.68, 0.05);
+      coffeeZone.add(stoolTop);
+    });
+
+    // Jamming Lounge: Sofa, Coffee Table, Studio Speaker
+    const sofaBase = new THREE.Mesh(
+      new THREE.BoxGeometry(2.1, 0.42, 0.85),
+      new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.85 })
+    );
+    sofaBase.position.set(0.5, 0.21, 1.35);
+    coffeeZone.add(sofaBase);
+    const sofaBack = new THREE.Mesh(
+      new THREE.BoxGeometry(2.1, 0.55, 0.2),
+      new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.85 })
+    );
+    sofaBack.position.set(0.5, 0.62, 1.68);
+    coffeeZone.add(sofaBack);
+
+    const jamTable = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.55, 0.55, 0.06, 24),
+      new THREE.MeshStandardMaterial({ color: '#3b2d23', roughness: 0.6 })
+    );
+    jamTable.position.set(0.5, 0.45, 0.45);
+    coffeeZone.add(jamTable);
+
+    // Animated Coffee Steam Puffs above Espresso Machine
+    const steamPuffs = [];
+    const steamMat = new THREE.MeshBasicMaterial({ color: '#f8fafc', transparent: true, opacity: 0.35 });
+    for (let s = 0; s < 4; s++) {
+      const puff = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), steamMat);
+      puff.position.set(0.25 + (s - 1.5) * 0.05, 1.6 + s * 0.15, -0.85);
+      coffeeZone.add(puff);
+      steamPuffs.push({ mesh: puff, offset: s * 0.8 });
+    }
+
+    // Jamming Speaker with Live Animated EQ Spectrum Canvas
+    const eqCanvas = document.createElement('canvas');
+    eqCanvas.width = 128;
+    eqCanvas.height = 192;
+    const eqCtx = eqCanvas.getContext('2d');
+    const eqTex = new THREE.CanvasTexture(eqCanvas);
+    let eqTick = 0;
+    function drawEq() {
+      eqTick += 1;
+      eqCtx.fillStyle = '#090d14';
+      eqCtx.fillRect(0, 0, 128, 192);
+      eqCtx.strokeStyle = '#fbbf24';
+      eqCtx.lineWidth = 3;
+      eqCtx.strokeRect(3, 3, 122, 186);
+      for (let b = 0; b < 6; b++) {
+        const h = 30 + Math.abs(Math.sin(eqTick * 0.35 + b * 0.9)) * 120;
+        eqCtx.fillStyle = b % 2 === 0 ? '#fbbf24' : '#10b981';
+        eqCtx.fillRect(14 + b * 18, 174 - h, 12, h);
+      }
+      eqTex.needsUpdate = true;
+    }
+    drawEq();
+    setInterval(drawEq, 110);
+
+    const speaker = new THREE.Mesh(
+      new THREE.BoxGeometry(0.42, 0.72, 0.38),
+      [
+        new THREE.MeshStandardMaterial({ color: '#090d14' }),
+        new THREE.MeshStandardMaterial({ color: '#090d14' }),
+        new THREE.MeshStandardMaterial({ color: '#090d14' }),
+        new THREE.MeshStandardMaterial({ color: '#090d14' }),
+        new THREE.MeshBasicMaterial({ map: eqTex }),
+        new THREE.MeshStandardMaterial({ color: '#090d14' })
+      ]
+    );
+    speaker.position.set(2.05, 0.36, -0.7);
+    coffeeZone.add(speaker);
+
+    // Acoustic Guitar leaning beside the jamming speaker
+    const guitarBody = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.22, 0.26, 0.08, 20),
+      new THREE.MeshStandardMaterial({ color: '#9a5b2c', roughness: 0.45 })
+    );
+    guitarBody.position.set(2.55, 0.32, -0.65);
+    guitarBody.rotation.x = Math.PI / 2 - 0.22;
+    coffeeZone.add(guitarBody);
+    const guitarNeck = new THREE.Mesh(
+      new THREE.BoxGeometry(0.055, 0.62, 0.03),
+      new THREE.MeshStandardMaterial({ color: '#2b1b12', roughness: 0.6 })
+    );
+    guitarNeck.position.set(2.55, 0.76, -0.73);
+    guitarNeck.rotation.x = -0.22;
+    coffeeZone.add(guitarNeck);
+
+    // Warm Hanging Pendant Lamp over Espresso Counter
+    const pendCord = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 1.4, 8), legMat);
+    pendCord.position.set(0.55, 3.6, -0.75);
+    coffeeZone.add(pendCord);
+    const pendShade = new THREE.Mesh(
+      new THREE.ConeGeometry(0.24, 0.22, 20, 1, true),
+      new THREE.MeshStandardMaterial({ color: '#fbbf24', side: THREE.DoubleSide, emissive: '#92400e', emissiveIntensity: 0.5 })
+    );
+    pendShade.position.set(0.55, 2.85, -0.75);
+    coffeeZone.add(pendShade);
+
+    // =========================================================================
+    // ZONE 3 (RHS x = +8.8): Krishna's Team Pod (SaaS Office + Projector Screen)
+    // =========================================================================
+    const teamZone = new THREE.Group();
+    teamZone.position.set(8.8, 0, 0);
+    scene.add(teamZone);
+
+    const teamLight = new THREE.PointLight('#38bdf8', 2.0, 10);
+    teamLight.position.set(0, 3.0, 0.5);
+    teamZone.add(teamLight);
+
+    // Team Collaboration Table
+    const teamTable = new THREE.Mesh(
+      new THREE.BoxGeometry(4.4, 0.1, 1.65),
+      new THREE.MeshStandardMaterial({ color: '#1e2530', roughness: 0.5 })
+    );
+    teamTable.position.set(0, 0.9, 0.15);
+    teamZone.add(teamTable);
+    [[-1.9, -0.5], [1.9, -0.5], [-1.9, 0.8], [1.9, 0.8]].forEach(([tx, tz]) => {
+      const tLeg = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.9, 0.09), legMat);
+      tLeg.position.set(tx, 0.45, tz);
+      teamZone.add(tLeg);
+    });
+
+    // Giant SaaS Projector Screen + Ceiling Projector
+    const projCanvas = document.createElement('canvas');
+    projCanvas.width = 512;
+    projCanvas.height = 256;
+    const pctx = projCanvas.getContext('2d');
+    const projTex = new THREE.CanvasTexture(projCanvas);
+    let projTick = 0;
+    function drawProjector() {
+      projTick += 1;
+      pctx.fillStyle = '#070c14';
+      pctx.fillRect(0, 0, 512, 256);
+      pctx.strokeStyle = '#38bdf8';
+      pctx.lineWidth = 4;
+      pctx.strokeRect(6, 6, 500, 244);
+      pctx.fillStyle = '#10b981';
+      pctx.font = 'bold 18px monospace';
+      pctx.fillText('SAAS OPS · LIVE SPRINT & TELEMETRY', 24, 38);
+      pctx.fillStyle = '#94a3b8';
+      pctx.font = '13px monospace';
+      pctx.fillText('ACTIVE NODES: 7/7   ·   P99 LATENCY: 42ms   ·   UPTIME: 99.9%', 24, 66);
+
+      // Animated live bar chart
+      const bars = [120, 160, 140, 195, 175, 220, 205];
+      bars.forEach((bh, i) => {
+        const h = bh * (0.65 + 0.35 * Math.sin(projTick * 0.12 + i));
+        pctx.fillStyle = i % 2 === 0 ? '#10b981' : '#38bdf8';
+        pctx.fillRect(36 + i * 64, 224 - h * 0.6, 36, h * 0.6);
+      });
+      projTex.needsUpdate = true;
+    }
+    drawProjector();
+    setInterval(drawProjector, 180);
+
+    const projScreen = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.8, 1.9),
+      new THREE.MeshBasicMaterial({ map: projTex })
+    );
+    projScreen.position.set(0, 2.35, -1.52);
+    teamZone.add(projScreen);
+
+    // Ceiling-mounted 3D Projector
+    const projectorBox = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.18, 0.45), legMat);
+    projectorBox.position.set(0, 3.85, 1.2);
+    teamZone.add(projectorBox);
+    const projBeam = new THREE.Mesh(
+      new THREE.ConeGeometry(1.5, 2.9, 16, 1, true),
+      new THREE.MeshBasicMaterial({ color: '#38bdf8', transparent: true, opacity: 0.045, side: THREE.DoubleSide })
+    );
+    projBeam.position.set(0, 3.1, -0.15);
+    projBeam.rotation.x = Math.PI / 2 + 0.48;
+    teamZone.add(projBeam);
+
+    // Articulated 3D Human Builder (realistic proportions, swivel chair, typing/gesturing arms)
+    function createPerson({ shirt, hair = '#111827', skin = '#d4956a', seated = true, typing = true }) {
+      const group = new THREE.Group();
+      const shirtMat = new THREE.MeshStandardMaterial({ color: shirt, roughness: 0.72 });
+      const pMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.85 });
+      const sMat = new THREE.MeshStandardMaterial({ color: skin, roughness: 0.62 });
+      const hMat = new THREE.MeshStandardMaterial({ color: hair, roughness: 0.7 });
+
+      if (seated) {
+        // Office swivel chair
+        const cBase = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.24, 0.42, 10), legMat);
+        cBase.position.set(0, 0.21, 0);
+        group.add(cBase);
+        const cSeat = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.08, 0.46), chairMat);
+        cSeat.position.set(0, 0.46, 0.02);
+        group.add(cSeat);
+        const cBack = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.56, 0.07), chairMat);
+        cBack.position.set(0, 0.78, 0.24);
+        group.add(cBack);
+
+        // Seated legs
+        [-0.1, 0.1].forEach((lx) => {
+          const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.06, 0.38, 10), pMat);
+          thigh.rotation.x = Math.PI / 2;
+          thigh.position.set(lx, 0.53, -0.15);
+          group.add(thigh);
+          const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.048, 0.44, 10), pMat);
+          shin.position.set(lx, 0.28, -0.32);
+          group.add(shin);
+        });
+      } else {
+        // Standing legs
+        [-0.1, 0.1].forEach((lx) => {
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.054, 0.86, 10), pMat);
+          leg.position.set(lx, 0.43, 0);
+          group.add(leg);
+        });
+      }
+
+      const hipY = seated ? 0.58 : 0.9;
+      // Torso + Shoulders
+      const torso = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.48, 0.2), shirtMat);
+      torso.position.set(0, hipY + 0.24, 0.04);
+      if (typing && seated) torso.rotation.x = -0.1;
+      group.add(torso);
+
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.1, 10), sMat);
+      neck.position.set(0, hipY + 0.52, 0.02);
+      group.add(neck);
+
+      // Rounded Head + Hair
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, hipY + 0.66, 0.02);
+      group.add(headGroup);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.125, 16, 14), sMat);
+      headGroup.add(head);
+      const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.58), hMat);
+      hairCap.position.y = 0.015;
+      headGroup.add(hairCap);
+
+      // Articulated Arms
+      const armL = new THREE.Group();
+      armL.position.set(-0.22, hipY + 0.42, 0.02);
+      group.add(armL);
+      const uArmL = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.26, 8), shirtMat);
+      uArmL.position.set(0, -0.11, -0.06);
+      uArmL.rotation.x = typing ? 0.75 : 0.25;
+      armL.add(uArmL);
+      const fArmL = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.032, 0.24, 8), sMat);
+      fArmL.position.set(0, -0.18, -0.24);
+      fArmL.rotation.x = typing ? 1.35 : 0.8;
+      armL.add(fArmL);
+
+      const armR = new THREE.Group();
+      armR.position.set(0.22, hipY + 0.42, 0.02);
+      group.add(armR);
+      const uArmR = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.26, 8), shirtMat);
+      uArmR.position.set(0, -0.11, -0.06);
+      uArmR.rotation.x = typing ? 0.75 : 0.25;
+      armR.add(uArmR);
+      const fArmR = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.032, 0.24, 8), sMat);
+      fArmR.position.set(0, -0.18, -0.24);
+      fArmR.rotation.x = typing ? 1.35 : 0.8;
+      armR.add(fArmR);
+
+      return { group, headGroup, armL, armR, typing };
+    }
+
+    // 3 Teammates actively typing at laptops + 2 engineers at the Co-Working Island
+    const teamMates = [];
+    [
+      { x: -1.35, color: '#10b981', hair: '#09090b' },
+      { x: 0.0, color: '#38bdf8', hair: '#3b2416' },
+      { x: 1.35, color: '#a78bfa', hair: '#18181b' }
+    ].forEach((m, idx) => {
+      const mLap = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.03, 0.45), legMat);
+      mLap.position.set(m.x, 0.96, 0.0);
+      teamZone.add(mLap);
+      const mLid = new THREE.Mesh(
+        new THREE.BoxGeometry(0.65, 0.42, 0.02),
+        new THREE.MeshStandardMaterial({ color: m.color, emissive: m.color, emissiveIntensity: 0.28 })
+      );
+      mLid.position.set(m.x, 1.17, -0.21);
+      mLid.rotation.x = -0.15;
+      teamZone.add(mLid);
+
+      const p = createPerson({ shirt: m.color, hair: m.hair, seated: true, typing: true });
+      p.group.position.set(m.x, 0, 0.82);
+      teamZone.add(p.group);
+      teamMates.push({ ...p, idx });
+    });
+
+    // Add 2 engineers working at the Foreground Co-Working Island (x = +8.8, z = 4.8)
+    [7.6, 10.0].forEach((ix, idx) => {
+      const p = createPerson({ shirt: idx === 0 ? '#fbbf24' : '#34d399', seated: true, typing: true });
+      p.group.position.set(ix, 0, 5.55);
+      scene.add(p.group);
+      teamMates.push({ ...p, idx: idx + 10 });
+    });
+
+    // =========================================================================
+    // ZONE 4 (Far RHS x = +16.0): Luxury Glass Meeting Room (Active Conference)
+    // =========================================================================
+    const meetZone = new THREE.Group();
+    meetZone.position.set(16.0, 0, 0);
+    scene.add(meetZone);
+
+    const meetLight = new THREE.PointLight('#a78bfa', 2.0, 10);
+    meetLight.position.set(0, 3.2, 0.4);
+    meetZone.add(meetLight);
+
+    // Conference Table with champagne-gold trim
+    const confTable = new THREE.Mesh(
+      new THREE.BoxGeometry(3.8, 0.1, 1.8),
+      new THREE.MeshStandardMaterial({ color: '#141923', roughness: 0.3, metalness: 0.25 })
+    );
+    confTable.position.set(0, 0.86, 0.3);
+    meetZone.add(confTable);
+    const confTrim = new THREE.Mesh(new THREE.BoxGeometry(3.84, 0.03, 1.84), frameMat);
+    confTrim.position.set(0, 0.82, 0.3);
+    meetZone.add(confTrim);
+    [[-1.4, 0.3], [1.4, 0.3]].forEach(([cx]) => {
+      const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 0.8, 16), legMat);
+      ped.position.set(cx, 0.4, 0.3);
+      meetZone.add(ped);
+    });
+
+    // Animated Live Conference Call TV Screen on Wall
+    const tvCanvas = document.createElement('canvas');
+    tvCanvas.width = 512;
+    tvCanvas.height = 256;
+    const tctx = tvCanvas.getContext('2d');
+    const tvTex = new THREE.CanvasTexture(tvCanvas);
+    let tvTick = 0;
+    function drawTv() {
+      tvTick += 1;
+      tctx.fillStyle = '#090d16';
+      tctx.fillRect(0, 0, 512, 256);
+      tctx.strokeStyle = '#a78bfa';
+      tctx.lineWidth = 4;
+      tctx.strokeRect(6, 6, 500, 244);
+      tctx.fillStyle = tvTick % 2 === 0 ? '#ef4444' : '#7f1d1d';
+      tctx.beginPath();
+      tctx.arc(30, 30, 7, 0, Math.PI * 2);
+      tctx.fill();
+      tctx.fillStyle = '#f8fafc';
+      tctx.font = 'bold 17px monospace';
+      tctx.fillText('LIVE CONFERENCE · ARCHITECTURE REVIEW', 48, 36);
+
+      // 2 remote video tiles with live audio waveform
+      [24, 266].forEach((tx, idx) => {
+        tctx.fillStyle = '#111827';
+        tctx.fillRect(tx, 60, 222, 165);
+        tctx.fillStyle = idx === 0 ? '#10b981' : '#38bdf8';
+        tctx.font = 'bold 14px monospace';
+        tctx.fillText(idx === 0 ? 'CLIENT · PRODUCT' : 'LEAD · INFRA', tx + 42, 108);
+        for (let w = 0; w < 10; w++) {
+          const wh = 10 + Math.abs(Math.sin(tvTick * 0.4 + w + idx * 2)) * 36;
+          tctx.fillRect(tx + 36 + w * 15, 195 - wh, 9, wh);
+        }
+      });
+      tvTex.needsUpdate = true;
+    }
+    drawTv();
+    setInterval(drawTv, 160);
+
+    const tvScreen = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.2, 1.6),
+      new THREE.MeshBasicMaterial({ map: tvTex })
+    );
+    tvScreen.position.set(0, 2.25, -1.52);
+    meetZone.add(tvScreen);
+
+    // 4 Seated Conference Participants + 1 Standing Presenter near the Live TV
+    [
+      { x: -1.0, z: 1.38, rot: 0, color: '#10b981' },
+      { x: 1.0, z: 1.38, rot: 0, color: '#38bdf8' },
+      { x: -1.0, z: -0.68, rot: Math.PI, color: '#fbbf24' },
+      { x: 1.0, z: -0.68, rot: Math.PI, color: '#f472b6' }
+    ].forEach((c, idx) => {
+      const p = createPerson({ shirt: c.color, seated: true, typing: idx % 2 === 0 });
+      p.group.position.set(c.x, 0, c.z);
+      p.group.rotation.y = c.rot;
+      meetZone.add(p.group);
+      teamMates.push({ ...p, idx: idx + 3 });
+    });
+    const presenter = createPerson({ shirt: '#a78bfa', seated: false, typing: false });
+    presenter.group.position.set(-2.1, 0, -0.8);
+    presenter.group.rotation.y = -0.6;
+    meetZone.add(presenter.group);
+    teamMates.push({ ...presenter, idx: 8 });
+
+    // Zone Camera Presets & Smooth Glide
+    const ZONES = {
+      table: { cam: new THREE.Vector3(0.3, 3.0, 7.2), target: new THREE.Vector3(0.1, 1.35, -0.35), btn: 'zoneTable', color: '#10b981' },
+      coffee: { cam: new THREE.Vector3(-8.2, 2.7, 5.4), target: new THREE.Vector3(-9.5, 1.1, 0.1), btn: 'zoneCoffee', color: '#fbbf24' },
+      team: { cam: new THREE.Vector3(9.8, 2.9, 5.8), target: new THREE.Vector3(8.8, 1.35, -0.1), btn: 'zoneTeam', color: '#38bdf8' },
+      meeting: { cam: new THREE.Vector3(17.0, 2.8, 5.6), target: new THREE.Vector3(16.0, 1.25, 0.1), btn: 'zoneMeeting', color: '#a78bfa' },
+      server: { cam: new THREE.Vector3(24.6, 2.8, 7.4), target: new THREE.Vector3(23.8, 1.5, 1.6), btn: 'zoneServer', color: '#ef4444' }
+    };
+    let glideTarget = null;
+
+    function goToZone(key) {
+      glideTarget = ZONES[key];
+      Object.values(ZONES).forEach((z) => {
+        const el = document.getElementById(z.btn);
+        el.style.background = z === glideTarget ? 'rgba(16,185,129,0.16)' : 'rgba(15,23,42,0.7)';
+        el.style.color = z === glideTarget ? z.color : 'var(--text)';
+      });
+    }
+    document.getElementById('zoneTable').onclick = () => goToZone('table');
+    document.getElementById('zoneCoffee').onclick = () => goToZone('coffee');
+    document.getElementById('zoneTeam').onclick = () => goToZone('team');
+    document.getElementById('zoneMeeting').onclick = () => goToZone('meeting');
+    document.getElementById('zoneServer').onclick = () => goToZone('server');
+    controls.addEventListener('start', () => { glideTarget = null; });
+
+    // Sit / Stand Motorized Desk Height Toggle
+    let isStanding = false;
+    let deskTargetY = 0;
+    const deskBtn = document.getElementById('deskBtn');
+    deskBtn.onclick = () => {
+      isStanding = !isStanding;
+      deskTargetY = isStanding ? 0.36 : 0;
+      deskBtn.textContent = isStanding ? '↕ Desk: Stand' : '↕ Desk: Sit';
+    };
+
     // Lights ON / OFF (Dark Mode <-> Premium Beige + Aesthetic RGB)
     let lightsOn = false;
     const lightsBtn = document.getElementById('lightsBtn');
@@ -839,14 +2026,14 @@
         rgbLightL.intensity = 2.4;
         rgbLightR.intensity = 2.4;
         rgbStripMat.opacity = 0.95;
-        lightsBtn.textContent = '☀️ Lights: Beige + RGB';
+        lightsBtn.textContent = '☀️ Lights';
       } else {
         scene.background.set('#070a0f');
         scene.fog.color.set('#070a0f');
         scene.fog.density = 0.042;
         wallMat.color.set('#0c121b');
         floorMat.color.set('#090d14');
-        deskMat.color.set('#1b222d');
+        deskMat.color.set('#241a14');
         ambientLight.intensity = 0.6;
         studioLight.intensity = 0;
         rgbLightL.intensity = 0;
@@ -856,12 +2043,41 @@
       }
     };
 
+    // WASD / Arrow Keys Free-Roam Movement across the entire SaaS office
+    const keys = {};
+    window.addEventListener('keydown', (e) => { keys[e.key.toLowerCase()] = true; });
+    window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
+
     let tClock = 0;
+    const forwardVec = new THREE.Vector3();
+    const rightVec = new THREE.Vector3();
     function animate() {
       requestAnimationFrame(animate);
       tClock += 0.03;
+
+      // Free-roam walking with WASD / Arrow keys
+      const moveSpeed = 0.09;
+      camera.getWorldDirection(forwardVec);
+      forwardVec.y = 0;
+      forwardVec.normalize();
+      rightVec.crossVectors(forwardVec, camera.up).normalize();
+
+      const moveDelta = new THREE.Vector3();
+      if (keys['w'] || keys['arrowup']) moveDelta.addScaledVector(forwardVec, moveSpeed);
+      if (keys['s'] || keys['arrowdown']) moveDelta.addScaledVector(forwardVec, -moveSpeed);
+      if (keys['d'] || keys['arrowright']) moveDelta.addScaledVector(rightVec, moveSpeed);
+      if (keys['a'] || keys['arrowleft']) moveDelta.addScaledVector(rightVec, -moveSpeed);
+      if (moveDelta.lengthSq() > 0) {
+        glideTarget = null;
+        camera.position.add(moveDelta);
+        controls.target.add(moveDelta);
+      }
+      // Smooth motorized sit/stand desk animation
+      deskGroup.position.y += (deskTargetY - deskGroup.position.y) * 0.08;
       // Subtle capybara breathing/bobbing
       capyGroup.position.y = 0.95 + Math.sin(tClock) * 0.008;
+      // Calm screen-monitoring head scan (arms resting)
+      devHeadGroup.rotation.y = Math.sin(tClock * 0.45) * 0.14;
 
       // Smooth aesthetic RGB cycle when lights are ON
       if (lightsOn) {
@@ -870,6 +2086,32 @@
         rgbLightL.color.setHSL(hue, 0.85, 0.6);
         rgbLightR.color.setHSL((hue + 0.35) % 1, 0.85, 0.6);
       }
+
+      // Smooth camera glide when switching zones
+      if (glideTarget) {
+        camera.position.lerp(glideTarget.cam, 0.07);
+        controls.target.lerp(glideTarget.target, 0.07);
+        if (camera.position.distanceTo(glideTarget.cam) < 0.05) glideTarget = null;
+      }
+
+      // Rising coffee steam animation
+      steamPuffs.forEach((p) => {
+        const cycle = (tClock * 0.4 + p.offset) % 1;
+        p.mesh.position.y = 1.58 + cycle * 0.55;
+        p.mesh.scale.setScalar(0.8 + cycle * 0.8);
+      });
+
+      // Teammates typing & conference nodding/gesturing animation
+      teamMates.forEach(({ headGroup, armL, armR, typing, idx }) => {
+        headGroup.rotation.y = Math.sin(tClock * 0.8 + idx * 1.5) * 0.16;
+        headGroup.rotation.x = Math.sin(tClock * 1.1 + idx) * 0.06;
+        if (typing) {
+          armL.rotation.x = Math.sin(tClock * 7 + idx) * 0.08;
+          armR.rotation.x = Math.cos(tClock * 7 + idx) * 0.08;
+        } else {
+          armR.rotation.x = Math.sin(tClock * 1.8 + idx) * 0.22;
+        }
+      });
 
       nodeMeshes.forEach((n) => {
         const targetZ = hovered === n ? n.userData.baseZ + 0.24 : n.userData.baseZ;
