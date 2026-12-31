@@ -1,0 +1,47 @@
+<svg width="840" height="218" viewBox="0 0 840 218" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="838" height="216" rx="14" fill="#0a0f14" stroke="#1e293b" stroke-width="1.2"/>
+
+  <!-- Header bar -->
+  <rect x="1" y="1" width="838" height="36" rx="14" fill="#0f161e"/>
+  <rect x="1" y="24" width="838" height="13" fill="#0f161e"/>
+  <line x1="1" y1="37" x2="839" y2="37" stroke="#1e293b" stroke-width="1"/>
+  <text x="22" y="24" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">$ git log --graph --oneline --decorate  # how i ship</text>
+  <text x="816" y="24" text-anchor="end" fill="#10b981" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">4 milestones</text>
+
+  <!-- Vertical Git Graph Line -->
+  <line x1="36" y1="64" x2="36" y2="188" stroke="#10b981" stroke-width="2" opacity="0.6"/>
+
+  <!-- Row 1: Clever Studio -->
+  <circle cx="36" cy="66" r="5.5" fill="#10b981"/>
+  <circle cx="36" cy="66" r="9" stroke="#10b981" stroke-opacity="0.3" stroke-width="1.5"/>
+  <text x="56" y="70" fill="#10b981" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">hce-v1</text>
+  <text x="112" y="70" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">(HEAD -&gt; main)</text>
+  <text x="222" y="70" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="13" font-weight="600">Clever Studio · Backend Intern</text>
+  <text x="434" y="70" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="12.5">— Built 5-stage AI creative engine, BullMQ/Redis, 56 tests</text>
+  <text x="816" y="70" text-anchor="end" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">Jun–Nov '26</text>
+
+  <!-- Row 2: AcadFlow -->
+  <circle cx="36" cy="106" r="5" fill="#38bdf8"/>
+  <text x="56" y="110" fill="#38bdf8" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">v2.5k</text>
+  <text x="112" y="110" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">(tag: prod-scale)</text>
+  <text x="236" y="110" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="13" font-weight="600">AcadFlow</text>
+  <text x="308" y="110" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="12.5">— Hybrid Secure IDE &amp; RLS SQL playground · 2,500+ students, 60k+ submissions</text>
+  <text x="816" y="110" text-anchor="end" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">college-wide</text>
+
+  <!-- Row 3: FarmSeva -->
+  <circle cx="36" cy="146" r="5" fill="#a78bfa"/>
+  <text x="56" y="150" fill="#a78bfa" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">sih-25</text>
+  <text x="112" y="150" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">(tag: finalist)</text>
+  <text x="222" y="150" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="13" font-weight="600">FarmSeva</text>
+  <text x="294" y="150" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="12.5">— Biosecurity &amp; farm risk portal for Ministry of Fisheries &amp; Dairying</text>
+  <text x="816" y="150" text-anchor="end" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">SIH Finale</text>
+
+  <!-- Row 4: Labs & Educods -->
+  <circle cx="36" cy="186" r="5" fill="#fbbf24"/>
+  <text x="56" y="190" fill="#fbbf24" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">900+</text>
+  <text x="112" y="190" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5">(tag: shipped)</text>
+  <text x="216" y="190" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="13" font-weight="600">Zener Lab &amp; Educods</text>
+  <text x="358" y="190" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="12.5">— 550+ circuit sim learners &amp; 360+ active peer-learning users</text>
+  <text x="816" y="190" text-anchor="end" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">live</text>
+</svg>
+

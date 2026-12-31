@@ -1,0 +1,26 @@
+<svg width="412" height="172" viewBox="0 0 412 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="410" height="170" rx="12" fill="#0b1117" stroke="#1e293b" stroke-width="1.2"/>
+  <rect x="1" y="1" width="410" height="3" rx="1.5" fill="#38bdf8" opacity="0.85"/>
+
+  <text x="20" y="30" fill="#38bdf8" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700">PRODUCTION · 2,500+ STUDENTS</text>
+  <text x="392" y="30" text-anchor="end" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">60k+ runs</text>
+
+  <text x="20" y="58" fill="#f8fafc" font-family="'Inter', sans-serif" font-size="18" font-weight="700">AcadFlow</text>
+  <text x="20" y="82" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="12.5">Hybrid Secure IDE with AI auto-grading, viva</text>
+  <text x="20" y="100" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="12.5">verification &amp; isolated PostgreSQL RLS playground.</text>
+
+  <g transform="translate(20, 126)">
+    <rect x="0" y="0" width="54" height="24" rx="5" fill="#111827" stroke="#1f2937"/>
+    <text x="27" y="16" text-anchor="middle" fill="#cbd5e1" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">React</text>
+
+    <rect x="62" y="0" width="80" height="24" rx="5" fill="#111827" stroke="#1f2937"/>
+    <text x="102" y="16" text-anchor="middle" fill="#cbd5e1" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">TypeScript</text>
+
+    <rect x="150" y="0" width="106" height="24" rx="5" fill="#111827" stroke="#1f2937"/>
+    <text x="203" y="16" text-anchor="middle" fill="#cbd5e1" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">Postgres RLS</text>
+
+    <rect x="264" y="0" width="52" height="24" rx="5" fill="#111827" stroke="#1f2937"/>
+    <text x="290" y="16" text-anchor="middle" fill="#cbd5e1" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">Redis</text>
+  </g>
+</svg>
+
