@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="desk.svg" width="100%" alt="Krishna Choudhary — Product Engineer" />
+  <img src="./assets/desk.svg" width="100%" alt="Krishna Choudhary — Product Engineer" />
 </div>
 
 <p align="center">
