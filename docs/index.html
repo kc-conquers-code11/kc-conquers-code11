@@ -83,13 +83,16 @@
       }
       .hud-links::-webkit-scrollbar, .shelf-bar::-webkit-scrollbar { display: none; }
       .pill-btn { white-space: nowrap; font-size: 11px; padding: 6px 9px; flex-shrink: 0; }
-      .hud-bottom { bottom: 10px; max-width: calc(100vw - 20px); width: calc(100vw - 20px); }
+      .hud-bottom { bottom: calc(10px + env(safe-area-inset-bottom)); max-width: calc(100vw - 16px); width: calc(100vw - 16px); }
       .shelf-bar {
-        width: 100%; justify-content: flex-start; flex-wrap: nowrap;
-        overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
-        padding: 6px 8px; border-radius: 10px;
+        width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+        padding: 7px; border-radius: 12px;
       }
-      .hint { font-size: 10px; text-align: center; }
+      .shelf-bar .pill-btn {
+        font-size: 10.5px; padding: 7px 4px; text-align: center;
+        overflow: hidden; text-overflow: ellipsis;
+      }
+      .hint { font-size: 9.5px; text-align: center; }
       .modal { padding: 18px; border-radius: 14px; }
       .modal h2 { font-size: 18px; }
     }
@@ -1738,12 +1741,21 @@
       wrap.classList.toggle('hovering', Boolean(hovered));
     });
 
-    window.addEventListener('pointerdown', (e) => { downPos = { x: e.clientX, y: e.clientY }; });
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target !== renderer.domElement) return;
+      downPos = { x: e.clientX, y: e.clientY };
+    });
     window.addEventListener('pointerup', (e) => {
+      if (e.target !== renderer.domElement) return;
       const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
-      if (dist > 6) return;
-      if (hovered && hovered.userData?.data) {
-        openModal(hovered.userData.data);
+      if (dist > 14) return;
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(interactiveObjects, false);
+      const targetObj = hits.length > 0 ? hits[0].object : null;
+      if (targetObj && targetObj.userData?.data) {
+        openModal(targetObj.userData.data);
       }
     });
 
