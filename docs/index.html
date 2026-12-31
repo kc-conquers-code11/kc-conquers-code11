@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Krishna Choudhary · Live 3D Workspace</title>
+  <title>Krishna Choudhary · Server Room</title>
   <style>
     :root {
       --bg: #070a0f;
@@ -22,7 +22,6 @@
     #canvas-wrap.hovering { cursor: pointer; }
     #canvas-wrap:active { cursor: grabbing; }
 
-    /* Top HUD */
     .hud-top {
       position: fixed; top: 18px; left: 18px; right: 18px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -45,7 +44,6 @@
     }
     .pill-btn:hover { border-color: var(--green); color: var(--green); }
 
-    /* Bottom Shelf Quick-Nav & Hint */
     .hud-bottom {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       display: flex; flex-direction: column; align-items: center; gap: 8px;
@@ -61,21 +59,20 @@
       background: rgba(7, 10, 15, 0.75); padding: 4px 10px; border-radius: 999px;
     }
 
-    /* Book / Monitor Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(4, 7, 11, 0.72); backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center; padding: 20px; z-index: 30;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%; max-width: 560px; background: #0c121a;
+      width: 100%; max-width: 580px; background: #0c121a;
       border: 1px solid var(--border); border-radius: 16px; padding: 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); animation: pop 0.18s ease-out;
     }
     @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
     .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
     .tag { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
-    .modal h2 { font-size: 22px; margin-top: 4px; }
+    .modal h2 { font-size: 21px; margin-top: 4px; }
     .close-btn {
       background: transparent; border: 1px solid var(--border); color: var(--muted);
       width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 16px;
@@ -111,7 +108,7 @@
     <div class="hud-card">
       <div class="dot"></div>
       <div>
-        <div class="title">krishna's 3d workspace</div>
+        <div class="title">krishna's server room</div>
         <div class="sub" id="clockLabel">Mumbai, IN · loading...</div>
       </div>
     </div>
@@ -124,7 +121,7 @@
 
   <div class="hud-bottom">
     <div class="shelf-bar" id="quickBar"></div>
-    <div class="hint">Drag to orbit · Scroll to zoom · Hover/click any server node in the 3D rack or the monitor</div>
+    <div class="hint">Drag to orbit · Scroll to zoom · Click any server node, monitor, laptop, or the capybara</div>
   </div>
 
   <div class="modal-backdrop" id="modalBackdrop">
@@ -154,26 +151,26 @@
         color: '#10b981',
         tag: 'Clever Studio · AI Systems',
         title: 'Hybrid Creative Engine (HCE)',
-        desc: 'End-to-end AI creative engineering platform built from scratch—turning design briefs into evaluated, production-ready outputs.',
+        desc: 'End-to-end AI creative engineering platform architected from zero to production—turning briefs into evaluated creative outputs.',
         points: [
           '<b>5-Stage Pipeline:</b> Design Understanding → Creative Intelligence → Generation → Rendering → Quality Evaluation.',
           '<b>Resilient Orchestration:</b> Multi-model routing, contextual prompting, intelligent retries, and automated refinement.',
           '<b>Production Infra:</b> Auth, RBAC, rate limiting, BullMQ + Redis async queues, Docker Compose, 17 Jest suites (56 tests).'
         ],
-        stack: ['TypeScript', 'BullMQ', 'Redis', 'Supabase', 'Docker', 'Jest'],
+        stack: ['TypeScript', 'BullMQ', 'Redis', 'PostgreSQL', 'Docker', 'Jest'],
         links: [{ label: 'GitHub Profile ↗', url: 'https://github.com/kc-conquers-code11' }]
       },
       {
-        id: 'acadflow',
-        spine: 'ACADFLOW',
+        id: 'otherwise',
+        spine: 'OTHERWISE LEARNING',
         color: '#38bdf8',
-        tag: 'Production · 2,500+ Users',
-        title: 'AcadFlow — AI Academic Platform',
-        desc: 'Scaled from a single department to college-wide production, powering coding assessments and SQL labs at scale.',
+        tag: 'Production · 2,500+ Users · 60k+ Runs',
+        title: 'Otherwise Learning (Formerly AcadFlow)',
+        desc: 'Scaled from a single department pilot to college-wide production, powering secure coding exams and isolated SQL labs.',
         points: [
-          '<b>Real Scale:</b> 2,500+ students, 100+ faculty, and 60,000+ graded submissions.',
+          '<b>Production Scale:</b> 2,500+ students, 100+ faculty, and 60,000+ graded submissions.',
           '<b>Hybrid Secure IDE:</b> Fullscreen enforcement, tab-switch telemetry, anti-paste protection, AI auto-grading & viva verification.',
-          '<b>PostgreSQL RLS:</b> Isolated SQL playground enforced directly at the database layer via Row Level Security.'
+          '<b>PostgreSQL RLS:</b> Multi-tenant SQL playground enforced at the database layer via Row Level Security.'
         ],
         stack: ['React', 'TypeScript', 'PostgreSQL (RLS)', 'Redis'],
         links: [{ label: 'GitHub Profile ↗', url: 'https://github.com/kc-conquers-code11' }]
@@ -184,12 +181,12 @@
         color: '#a78bfa',
         tag: 'SIH 2025 Grand Finale Finalist',
         title: 'FarmSeva — Biosecurity Portal',
-        desc: 'Digital farm management and disease risk portal built for the Ministry of Fisheries, Animal Husbandry & Dairying (Govt. of India).',
+        desc: 'Digital farm management and disease risk portal engineered for the Ministry of Fisheries, Animal Husbandry & Dairying (Govt. of India).',
         points: [
           '<b>Biosecurity Modeling:</b> Disease risk tracking, early alerts, and decision support for farmers and officials.',
           '<b>Full-Stack Delivery:</b> Auth, workflow automation, and modular data pipelines shipped under national finale constraints.'
         ],
-        stack: ['Next.js', 'PostgreSQL', 'Supabase', 'n8n'],
+        stack: ['Next.js', 'PostgreSQL', 'n8n'],
         links: [{ label: 'Open Live App ↗', url: 'https://farmsevaindia.vercel.app' }]
       },
       {
@@ -232,19 +229,37 @@
         ],
         stack: ['React Native', 'Expo', 'IoT'],
         links: [{ label: 'GitHub Profile ↗', url: 'https://github.com/kc-conquers-code11' }]
+      },
+      {
+        id: 'resources',
+        spine: 'CLIENT & RESOURCES',
+        color: '#fb923c',
+        tag: 'Client Delivery · Systems & Tools',
+        title: 'Client Products & Engineering Resources',
+        desc: 'Production web apps, performance optimizations, and developer tools delivered for real clients and institutes.',
+        points: [
+          '<b>AdmitFlow:</b> Admission queue & workflow management system (React/TanStack, PostgreSQL).',
+          '<b>TIMEX-CERAMICS & PlaceX:</b> Client web platforms with SSR performance tuning and production deployments.',
+          '<b>Notice Pro AI & Algo_Visual:</b> Smart institute notice generator and interactive Dijkstra pathfinding visualizer.'
+        ],
+        stack: ['Next.js', 'React (TanStack)', 'PostgreSQL', 'Node.js', 'Docker'],
+        links: [
+          { label: 'Algo_Visual ↗', url: 'https://github.com/kc-conquers-code11/Algo_Visual' },
+          { label: 'All Repos ↗', url: 'https://github.com/kc-conquers-code11?tab=repositories' }
+        ]
       }
     ];
 
     const WORKSPACE_INFO = {
       id: 'monitor',
       color: '#10b981',
-      tag: 'Krishna Choudhary · Mumbai, IN',
-      title: 'How I Engineer Systems',
-      desc: 'I build backend infrastructure, AI orchestration pipelines, and full-stack products that survive real users.',
+      tag: 'Krishna Choudhary · Product & Backend Engineer',
+      title: 'Engineering Principles in Production',
+      desc: 'Production AI pipelines, async backends, and multi-tenant systems engineered to hold up under real-world traffic.',
       points: [
-        '<b>Queues over hope:</b> Slow/flaky work (multi-model AI, rendering) runs in BullMQ + Redis with idempotent retries.',
-        '<b>Invariants at the DB layer:</b> Multi-tenant isolation lives in PostgreSQL RLS, not just frontend guards.',
-        '<b>Measure adoption:</b> 60,000+ AcadFlow submissions, 550+ virtual lab students, 360+ Educods users.'
+        '<b>Queues over hope:</b> Slow or flaky work (multi-model AI, rendering, webhooks) runs in BullMQ + Redis with idempotent retries.',
+        '<b>Invariants at the DB layer:</b> Multi-tenant isolation lives in PostgreSQL Row Level Security (RLS), not just UI guards.',
+        '<b>Measured by adoption:</b> 60,000+ submissions on Otherwise Learning, 550+ virtual lab students, and shipped client systems.'
       ],
       stack: ['TypeScript', 'Java', 'Python', 'Node.js', 'Spring Boot', 'PostgreSQL', 'Redis', 'Docker'],
       links: [
@@ -253,7 +268,20 @@
       ]
     };
 
-    // Clock
+    const CAPY_INFO = {
+      id: 'capy',
+      color: '#fb923c',
+      tag: 'Workspace Mascot · Chief Vibe Officer',
+      title: 'Capybara on Duty 🍊',
+      desc: 'Unbothered by production incidents. Keeps the BullMQ queues calm and the latency low.',
+      points: [
+        '<b>Status:</b> Chilling beside the laptop with a yuzu on its head.',
+        '<b>Philosophy:</b> Ship clean systems, test your edge cases, stay unbothered.'
+      ],
+      stack: ['Chill', 'Zero-Panic', 'High-Uptime'],
+      links: [{ label: 'Say Hi on LinkedIn ↗', url: 'https://www.linkedin.com/in/kc-thedev/' }]
+    };
+
     function updateClock() {
       const t = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', timeStyle: 'short', dateStyle: 'medium' }).format(new Date());
       document.getElementById('clockLabel').textContent = `Mumbai, IN · ${t} IST`;
@@ -261,7 +289,6 @@
     updateClock();
     setInterval(updateClock, 30000);
 
-    // Quick-bar buttons
     const quickBar = document.getElementById('quickBar');
     PROJECTS.forEach((p) => {
       const b = document.createElement('button');
@@ -272,7 +299,6 @@
       quickBar.appendChild(b);
     });
 
-    // Modal logic
     const backdrop = document.getElementById('modalBackdrop');
     function openModal(item) {
       document.getElementById('mTag').textContent = item.tag;
@@ -293,10 +319,10 @@
     const wrap = document.getElementById('canvas-wrap');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#070a0f');
-    scene.fog = new THREE.FogExp2('#070a0f', 0.045);
+    scene.fog = new THREE.FogExp2('#070a0f', 0.042);
 
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 50);
-    camera.position.set(3.4, 2.8, 5.8);
+    camera.position.set(3.2, 2.85, 6.2);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -307,29 +333,33 @@
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.target.set(0.7, 1.25, -0.3);
-    controls.minDistance = 2.6;
-    controls.maxDistance = 9.5;
+    controls.target.set(0.85, 1.3, -0.35);
+    controls.minDistance = 2.8;
+    controls.maxDistance = 10;
     controls.maxPolarAngle = Math.PI / 2 - 0.05;
 
     // Lights
-    scene.add(new THREE.AmbientLight('#94a3b8', 0.55));
-    const lampLight = new THREE.PointLight('#fbbf24', 2.4, 8);
-    lampLight.position.set(-1.7, 2.2, 0.4);
+    scene.add(new THREE.AmbientLight('#94a3b8', 0.6));
+    const lampLight = new THREE.PointLight('#fbbf24', 2.6, 8);
+    lampLight.position.set(-1.75, 2.25, 0.4);
     lampLight.castShadow = true;
     scene.add(lampLight);
 
-    const screenLight = new THREE.PointLight('#10b981', 1.8, 6);
+    const screenLight = new THREE.PointLight('#10b981', 1.7, 6);
     screenLight.position.set(0, 1.5, 0.6);
     scene.add(screenLight);
 
-    const rimLight = new THREE.DirectionalLight('#38bdf8', 0.9);
+    const rackLight = new THREE.PointLight('#38bdf8', 1.4, 5);
+    rackLight.position.set(3.15, 2.0, 0.9);
+    scene.add(rackLight);
+
+    const rimLight = new THREE.DirectionalLight('#38bdf8', 0.85);
     rimLight.position.set(4, 5, 3);
     scene.add(rimLight);
 
-    // Floor & Walls
+    // Floor & Back Wall
     const floor = new THREE.Mesh(
-      new THREE.PlaneGeometry(24, 24),
+      new THREE.PlaneGeometry(26, 26),
       new THREE.MeshStandardMaterial({ color: '#090d14', roughness: 0.9 })
     );
     floor.rotation.x = -Math.PI / 2;
@@ -337,38 +367,42 @@
     scene.add(floor);
 
     const backWall = new THREE.Mesh(
-      new THREE.BoxGeometry(10, 5.5, 0.2),
+      new THREE.BoxGeometry(12, 5.8, 0.2),
       new THREE.MeshStandardMaterial({ color: '#0c121b', roughness: 0.92 })
     );
-    backWall.position.set(0, 2.75, -1.6);
+    backWall.position.set(0.8, 2.9, -1.65);
     backWall.receiveShadow = true;
     scene.add(backWall);
 
-    // Desk
-    const deskMat = new THREE.MeshStandardMaterial({ color: '#1e2530', roughness: 0.6, metalness: 0.1 });
-    const deskTop = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.1, 2.0), deskMat);
-    deskTop.position.set(0, 0.9, -0.2);
+    // Desk (shifted slightly left so rack has full clearance)
+    const deskGroup = new THREE.Group();
+    deskGroup.position.set(-0.15, 0, -0.2);
+    scene.add(deskGroup);
+
+    const deskMat = new THREE.MeshStandardMaterial({ color: '#1b222d', roughness: 0.6, metalness: 0.12 });
+    const deskTop = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.1, 1.9), deskMat);
+    deskTop.position.set(0, 0.9, 0);
     deskTop.castShadow = true;
     deskTop.receiveShadow = true;
-    scene.add(deskTop);
+    deskGroup.add(deskTop);
 
     const legGeo = new THREE.BoxGeometry(0.09, 0.9, 0.09);
     const legMat = new THREE.MeshStandardMaterial({ color: '#0f172a', metalness: 0.5, roughness: 0.4 });
-    [[-2.0, -1.0], [2.0, -1.0], [-2.0, 0.6], [2.0, 0.6]].forEach(([x, z]) => {
+    [[-1.9, -0.8], [1.9, -0.8], [-1.9, 0.8], [1.9, 0.8]].forEach(([x, z]) => {
       const leg = new THREE.Mesh(legGeo, legMat);
       leg.position.set(x, 0.45, z);
-      scene.add(leg);
+      deskGroup.add(leg);
     });
 
-    // Monitor + Live Canvas Texture
+    // Main Ultrawide Monitor
     const monStand = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.42, 0.12), legMat);
-    monStand.position.set(0, 1.15, -0.78);
-    scene.add(monStand);
+    monStand.position.set(0.15, 1.15, -0.58);
+    deskGroup.add(monStand);
 
-    const monFrame = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.18, 0.07), legMat);
-    monFrame.position.set(0, 1.62, -0.75);
+    const monFrame = new THREE.Mesh(new THREE.BoxGeometry(2.15, 1.18, 0.07), legMat);
+    monFrame.position.set(0.15, 1.62, -0.55);
     monFrame.castShadow = true;
-    scene.add(monFrame);
+    deskGroup.add(monFrame);
 
     const scrCanvas = document.createElement('canvas');
     scrCanvas.width = 512;
@@ -376,12 +410,12 @@
     const sctx = scrCanvas.getContext('2d');
     const scrTex = new THREE.CanvasTexture(scrCanvas);
     const scrMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.96, 1.04),
+      new THREE.PlaneGeometry(2.02, 1.04),
       new THREE.MeshBasicMaterial({ map: scrTex })
     );
-    scrMesh.position.set(0, 1.62, -0.71);
+    scrMesh.position.set(0.15, 1.62, -0.51);
     scrMesh.userData = { clickable: true, data: WORKSPACE_INFO };
-    scene.add(scrMesh);
+    deskGroup.add(scrMesh);
 
     let tick = 0;
     function drawScreen() {
@@ -396,122 +430,227 @@
       sctx.fillText('kc@mumbai-node:~$ ./workspace --live', 22, 38);
 
       sctx.fillStyle = '#94a3b8';
-      sctx.font = '14px monospace';
+      sctx.font = '13.5px monospace';
       sctx.fillText('> HCE 5-Stage Pipeline   [BullMQ: active]', 22, 74);
-      sctx.fillText('> AcadFlow IDE           [2,500+ users]', 22, 100);
+      sctx.fillText('> Otherwise Learning     [2,500+ users · 60k+]', 22, 100);
       sctx.fillText('> PostgreSQL RLS         [enforced]', 22, 126);
-      sctx.fillText('> FarmSeva · Zener Lab   [online]', 22, 152);
+      sctx.fillText('> Client & SIH Systems   [online]', 22, 152);
 
-      // Animated progress bar
       sctx.fillStyle = '#0f172a';
-      sctx.fillRect(22, 184, 468, 18);
-      const w = ((tick * 6) % 468);
+      sctx.fillRect(22, 184, 468, 16);
+      const w = ((tick * 7) % 468);
       sctx.fillStyle = '#10b981';
-      sctx.fillRect(22, 184, w, 18);
+      sctx.fillRect(22, 184, w, 16);
 
       sctx.fillStyle = '#38bdf8';
-      sctx.font = '13px monospace';
-      sctx.fillText('[Click monitor for engineering notes · Click books on shelf]', 22, 246);
+      sctx.font = '12.5px monospace';
+      sctx.fillText('[Click monitor for architecture · Click rack nodes]', 22, 246);
       scrTex.needsUpdate = true;
     }
     drawScreen();
     setInterval(drawScreen, 120);
 
-    // Keyboard & Coffee Mug
+    // Secondary Laptop on left side of desk
+    const laptopGroup = new THREE.Group();
+    laptopGroup.position.set(-1.35, 0.96, 0.1);
+    laptopGroup.rotation.y = 0.35;
+    deskGroup.add(laptopGroup);
+
+    const lapBase = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.03, 0.58), legMat);
+    laptopGroup.add(lapBase);
+    const lapLid = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.54, 0.025), legMat);
+    lapLid.position.set(0, 0.27, -0.28);
+    lapLid.rotation.x = -0.18;
+    laptopGroup.add(lapLid);
+
+    const lapCanvas = document.createElement('canvas');
+    lapCanvas.width = 256;
+    lapCanvas.height = 160;
+    const lctx = lapCanvas.getContext('2d');
+    lctx.fillStyle = '#0b1220';
+    lctx.fillRect(0, 0, 256, 160);
+    lctx.fillStyle = '#38bdf8';
+    lctx.font = 'bold 14px monospace';
+    lctx.fillText('docker compose up', 16, 32);
+    lctx.fillStyle = '#10b981';
+    lctx.font = '12px monospace';
+    lctx.fillText('✔ redis      healthy', 16, 60);
+    lctx.fillText('✔ postgres   RLS on', 16, 82);
+    lctx.fillText('✔ bullmq     4 workers', 16, 104);
+    lctx.fillText('✔ jest       56/56 pass', 16, 126);
+    const lapScreen = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.78, 0.46),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(lapCanvas) })
+    );
+    lapScreen.position.set(0, 0.27, -0.265);
+    lapScreen.rotation.x = -0.18;
+    lapScreen.userData = { clickable: true, data: WORKSPACE_INFO };
+    laptopGroup.add(lapScreen);
+
+    // Deskpad, Mechanical Keyboard, Mouse, Mug, Plant
+    const pad = new THREE.Mesh(
+      new THREE.BoxGeometry(1.55, 0.012, 0.62),
+      new THREE.MeshStandardMaterial({ color: '#0b1118', roughness: 0.9 })
+    );
+    pad.position.set(0.2, 0.956, 0.28);
+    deskGroup.add(pad);
+
     const kb = new THREE.Mesh(
-      new THREE.BoxGeometry(0.95, 0.04, 0.34),
+      new THREE.BoxGeometry(0.92, 0.04, 0.32),
       new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.5 })
     );
-    kb.position.set(0, 0.97, -0.1);
-    scene.add(kb);
+    kb.position.set(0.05, 0.98, 0.28);
+    deskGroup.add(kb);
+
+    const mouse = new THREE.Mesh(
+      new THREE.BoxGeometry(0.14, 0.045, 0.22),
+      new THREE.MeshStandardMaterial({ color: '#1f2937', roughness: 0.4 })
+    );
+    mouse.position.set(0.72, 0.98, 0.28);
+    deskGroup.add(mouse);
 
     const mug = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.08, 0.075, 0.17, 20),
+      new THREE.CylinderGeometry(0.075, 0.07, 0.16, 20),
       new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.3 })
     );
-    mug.position.set(0.85, 1.03, -0.15);
-    scene.add(mug);
+    mug.position.set(1.15, 1.03, 0.18);
+    deskGroup.add(mug);
+
+    // Small Desk Plant
+    const pot = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.12, 0.09, 0.18, 16),
+      new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.8 })
+    );
+    pot.position.set(1.65, 1.04, -0.45);
+    deskGroup.add(pot);
+    const leavesMat = new THREE.MeshStandardMaterial({ color: '#10b981', roughness: 0.7 });
+    [[-0.04, 0.16, 0], [0.05, 0.2, 0.04], [0, 0.22, -0.05]].forEach(([lx, ly, lz]) => {
+      const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 10), leavesMat);
+      leaf.position.set(1.65 + lx, 1.04 + ly, -0.45 + lz);
+      deskGroup.add(leaf);
+    });
 
     // Desk Lamp
     const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.04, 20), legMat);
-    lampBase.position.set(-1.7, 0.97, -0.4);
-    scene.add(lampBase);
+    lampBase.position.set(-1.75, 0.97, -0.45);
+    deskGroup.add(lampBase);
     const lampArm = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.95, 12), legMat);
-    lampArm.position.set(-1.7, 1.44, -0.4);
-    scene.add(lampArm);
+    lampArm.position.set(-1.75, 1.44, -0.45);
+    deskGroup.add(lampArm);
     const lampShade = new THREE.Mesh(
       new THREE.ConeGeometry(0.22, 0.25, 20, 1, true),
       new THREE.MeshStandardMaterial({ color: '#fbbf24', side: THREE.DoubleSide, emissive: '#78350f', emissiveIntensity: 0.4 })
     );
-    lampShade.position.set(-1.55, 1.92, -0.3);
+    lampShade.position.set(-1.6, 1.92, -0.35);
     lampShade.rotation.z = -0.4;
-    scene.add(lampShade);
+    deskGroup.add(lampShade);
 
-    // 3D Server Rack (each 1U/2U blade node = 1 project)
+    // Cute Low-Poly 3D Capybara Mascot sitting on the right corner of the desk!
+    const capyGroup = new THREE.Group();
+    capyGroup.position.set(1.62, 0.95, 0.45);
+    capyGroup.rotation.y = -0.55;
+    deskGroup.add(capyGroup);
+
+    const furMat = new THREE.MeshStandardMaterial({ color: '#8b5e3c', roughness: 0.85 });
+    const darkMat = new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.5 });
+
+    const capyBody = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.24, 0.46), furMat);
+    capyBody.position.set(0, 0.15, 0);
+    capyBody.castShadow = true;
+    capyGroup.add(capyBody);
+
+    const capyHead = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.21, 0.28), furMat);
+    capyHead.position.set(0, 0.28, 0.22);
+    capyGroup.add(capyHead);
+
+    // Ears & Eyes
+    [-0.09, 0.09].forEach((ex) => {
+      const ear = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.06, 0.04), furMat);
+      ear.position.set(ex, 0.4, 0.14);
+      capyGroup.add(ear);
+
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 8), darkMat);
+      eye.position.set(ex * 1.15, 0.31, 0.34);
+      capyGroup.add(eye);
+    });
+
+    // Little yuzu/orange on capybara's head!
+    const yuzu = new THREE.Mesh(
+      new THREE.SphereGeometry(0.055, 12, 12),
+      new THREE.MeshStandardMaterial({ color: '#f97316', roughness: 0.4 })
+    );
+    yuzu.position.set(0, 0.43, 0.22);
+    capyGroup.add(yuzu);
+
+    // Invisible click hitbox for capybara
+    const capyHit = new THREE.Mesh(
+      new THREE.BoxGeometry(0.45, 0.55, 0.65),
+      new THREE.MeshBasicMaterial({ visible: false })
+    );
+    capyHit.position.set(0, 0.25, 0.1);
+    capyHit.userData = { clickable: true, data: CAPY_INFO };
+    capyGroup.add(capyHit);
+
+    // 3D Server Rack (7 nodes, clear of the desk)
     const rackGroup = new THREE.Group();
-    rackGroup.position.set(2.35, 0, -0.55);
+    rackGroup.position.set(3.05, 0, -0.45);
     rackGroup.rotation.y = -0.35;
     scene.add(rackGroup);
 
     const rackMat = new THREE.MeshStandardMaterial({ color: '#0c1118', metalness: 0.7, roughness: 0.35 });
-    const rackFrame = new THREE.Mesh(new THREE.BoxGeometry(1.52, 2.75, 0.92), rackMat);
-    rackFrame.position.set(0, 1.375, 0);
+    const rackFrame = new THREE.Mesh(new THREE.BoxGeometry(1.56, 3.05, 0.92), rackMat);
+    rackFrame.position.set(0, 1.525, 0);
     rackFrame.castShadow = true;
     rackFrame.receiveShadow = true;
     rackGroup.add(rackFrame);
 
-    // Rack side rails
     const railMat = new THREE.MeshStandardMaterial({ color: '#1e293b', metalness: 0.8, roughness: 0.3 });
-    [-0.72, 0.72].forEach((x) => {
-      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.68, 0.04), railMat);
-      rail.position.set(x, 1.375, 0.46);
+    [-0.74, 0.74].forEach((x) => {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.98, 0.04), railMat);
+      rail.position.set(x, 1.525, 0.46);
       rackGroup.add(rail);
     });
 
     function makeNodeFaceplate(proj, idx, pulseOn) {
       const c = document.createElement('canvas');
       c.width = 512;
-      c.height = 112;
+      c.height = 104;
       const ctx = c.getContext('2d');
       ctx.fillStyle = '#090e14';
-      ctx.fillRect(0, 0, 512, 112);
+      ctx.fillRect(0, 0, 512, 104);
       ctx.strokeStyle = '#1e293b';
       ctx.lineWidth = 4;
-      ctx.strokeRect(2, 2, 508, 108);
+      ctx.strokeRect(2, 2, 508, 100);
 
-      // Left accent bar
       ctx.fillStyle = proj.color;
-      ctx.fillRect(6, 6, 10, 100);
+      ctx.fillRect(6, 6, 10, 92);
 
-      // Status LED
       ctx.beginPath();
-      ctx.arc(38, 34, 8, 0, Math.PI * 2);
+      ctx.arc(38, 32, 7.5, 0, Math.PI * 2);
       ctx.fillStyle = pulseOn ? proj.color : '#1e293b';
       ctx.fill();
 
-      // Node ID & Project Name
       ctx.fillStyle = '#64748b';
-      ctx.font = 'bold 18px monospace';
-      ctx.fillText(`NODE-0${idx + 1}  ·  ONLINE`, 58, 40);
+      ctx.font = 'bold 17px monospace';
+      ctx.fillText(`NODE-0${idx + 1}  ·  ONLINE`, 56, 38);
 
       ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 28px monospace';
-      ctx.fillText(proj.spine, 58, 82);
+      ctx.font = 'bold 25px monospace';
+      ctx.fillText(proj.spine, 56, 77);
 
-      // Right-side vent / activity bars
       for (let v = 0; v < 6; v++) {
         ctx.fillStyle = (v + idx) % 2 === 0 && pulseOn ? proj.color : '#16202e';
-        ctx.fillRect(390 + v * 16, 36, 10, 40);
+        ctx.fillRect(394 + v * 16, 32, 10, 40);
       }
       return c;
     }
 
-    const interactiveObjects = [scrMesh];
+    const interactiveObjects = [scrMesh, lapScreen, capyHit];
     const nodeMeshes = [];
 
     PROJECTS.forEach((proj, idx) => {
-      const nodeH = 0.34;
-      const geo = new THREE.BoxGeometry(1.36, nodeH, 0.86);
+      const nodeH = 0.33;
+      const geo = new THREE.BoxGeometry(1.4, nodeH, 0.86);
       const bodyMat = new THREE.MeshStandardMaterial({ color: '#111827', metalness: 0.6, roughness: 0.4 });
 
       const faceCanvas = makeNodeFaceplate(proj, idx, true);
@@ -520,8 +659,7 @@
 
       const node = new THREE.Mesh(geo, [bodyMat, bodyMat, bodyMat, bodyMat, faceMat, bodyMat]);
       const baseZ = 0.05;
-      // Stack from top of rack downward
-      const yPos = 2.38 - idx * 0.39;
+      const yPos = 2.74 - idx * 0.38;
       node.position.set(0, yPos, baseZ);
       node.castShadow = true;
       node.userData = {
@@ -538,7 +676,6 @@
       nodeMeshes.push(node);
     });
 
-    // Blink node LEDs subtly
     let ledPhase = 0;
     setInterval(() => {
       ledPhase += 1;
@@ -551,7 +688,6 @@
       });
     }, 550);
 
-    // Raycasting (Hover + Click)
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     let hovered = null;
@@ -581,8 +717,13 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
+    let tClock = 0;
     function animate() {
       requestAnimationFrame(animate);
+      tClock += 0.03;
+      // Subtle capybara breathing/bobbing
+      capyGroup.position.y = 0.95 + Math.sin(tClock) * 0.008;
+
       nodeMeshes.forEach((n) => {
         const targetZ = hovered === n ? n.userData.baseZ + 0.24 : n.userData.baseZ;
         n.position.z += (targetZ - n.position.z) * 0.14;
