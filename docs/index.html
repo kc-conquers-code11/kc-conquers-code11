@@ -124,7 +124,7 @@
 
   <div class="hud-bottom">
     <div class="shelf-bar" id="quickBar">
-      <button class="pill-btn" id="zoneCenter" style="border-color:#c4a46c">🏢 Office Center</button>
+      <button class="pill-btn" id="zoneCenter" style="border-color:#c4a46c">Office Center</button>
       <button class="pill-btn" id="zoneTable" style="border-color:#10b981;color:#10b981"> Krishna's Workspace</button>
       <button class="pill-btn" id="zoneCoffee" style="border-color:#fbbf24"> Coffee &amp; Jamming Spot</button>
       <button class="pill-btn" id="zoneTeam" style="border-color:#38bdf8"> Krishna's Team</button>
@@ -184,7 +184,7 @@
           '<b>PostgreSQL RLS:</b> Multi-tenant SQL playground enforced at the database layer via Row Level Security.'
         ],
         stack: ['React', 'TypeScript', 'PostgreSQL (RLS)', 'Redis'],
-        links: [{ label: 'GitHub Profile ↗', url: 'https://github.com/kc-conquers-code11' }]
+        links: [{ label: 'Open Live App ↗', url: 'https://otherwiselearning.com' }]
       },
       {
         id: 'farmseva',
@@ -979,9 +979,12 @@
       bolster.rotation.x = 0.08;
       chairGroup.add(bolster);
     });
-    const headrest = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.18, 0.1), accentChairMat);
-    headrest.position.set(0, 1.52, 0.34);
+    const headrest = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.16, 0.1), chairMat);
+    headrest.position.set(0, 1.4, 0.31);
     chairGroup.add(headrest);
+    const headrestTrim = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.03, 0.11), accentChairMat);
+    headrestTrim.position.set(0, 1.49, 0.31);
+    chairGroup.add(headrestTrim);
 
     [-0.39, 0.39].forEach((ax) => {
       const armPost = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.24, 0.06), accentChairMat);
@@ -992,71 +995,105 @@
       chairGroup.add(armPad);
     });
 
-    // Bold Articulated Founder Avatar (Krishna) seated in Executive Chair
+    // Tailored Executive Founder Avatar (Krishna) seated in Executive Chair
     const devGroup = new THREE.Group();
     chairGroup.add(devGroup);
 
     const skinMat = new THREE.MeshStandardMaterial({ color: '#d4956a', roughness: 0.62 });
-    const blazerMat = new THREE.MeshStandardMaterial({ color: '#18181b', roughness: 0.68, metalness: 0.08 });
+    const blazerMat = new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.6, metalness: 0.1 });
+    const shirtInnerMat = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.7 });
     const jeansMat = new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.82 });
     const hairMat = new THREE.MeshStandardMaterial({ color: '#09090b', roughness: 0.7 });
 
-    // Broad-shouldered blazer torso
+    // Tailored blazer torso + crisp white inner shirt V-neck
     const torso = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.54, 0.24), blazerMat);
-    torso.position.set(0, 0.84, 0.06);
-    torso.rotation.x = -0.06;
+    torso.position.set(0, 0.84, 0.08);
+    torso.rotation.x = 0.05; // relaxed confident lean-back
     torso.castShadow = true;
     devGroup.add(torso);
+    const innerShirt = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.36, 0.02), shirtInnerMat);
+    innerShirt.position.set(0, 0.92, -0.035);
+    innerShirt.rotation.x = 0.05;
+    devGroup.add(innerShirt);
 
-    // Seated legs
+    // Seated legs + shoes
     [-0.12, 0.12].forEach((lx) => {
       const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.07, 0.42, 12), jeansMat);
       thigh.rotation.x = Math.PI / 2;
-      thigh.position.set(lx, 0.59, -0.15);
+      thigh.position.set(lx, 0.59, -0.14);
       devGroup.add(thigh);
       const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.064, 0.054, 0.46, 12), jeansMat);
-      shin.position.set(lx, 0.31, -0.34);
+      shin.position.set(lx, 0.31, -0.33);
       devGroup.add(shin);
+      const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.07, 0.2), new THREE.MeshStandardMaterial({ color: '#09090b', roughness: 0.4 }));
+      shoe.position.set(lx, 0.05, -0.38);
+      devGroup.add(shoe);
     });
 
-    // Neck + Rounded Head + Styled Hair + Glasses
+    // Neck + Rounded Head + Ears + Styled Hair + Dual-Lens Glasses
     const devNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.058, 0.12, 12), skinMat);
-    devNeck.position.set(0, 1.14, 0.03);
+    devNeck.position.set(0, 1.15, 0.07);
     devGroup.add(devNeck);
 
     const devHeadGroup = new THREE.Group();
-    devHeadGroup.position.set(0, 1.29, 0.02);
+    devHeadGroup.position.set(0, 1.3, 0.06);
     devGroup.add(devHeadGroup);
 
-    const devHead = new THREE.Mesh(new THREE.SphereGeometry(0.14, 18, 16), skinMat);
+    const devHead = new THREE.Mesh(new THREE.SphereGeometry(0.14, 20, 18), skinMat);
     devHead.castShadow = true;
     devHeadGroup.add(devHead);
 
-    const devHair = new THREE.Mesh(new THREE.SphereGeometry(0.148, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
-    devHair.position.y = 0.015;
+    const devHair = new THREE.Mesh(new THREE.SphereGeometry(0.148, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
+    devHair.position.y = 0.018;
     devHeadGroup.add(devHair);
 
-    const glasses = new THREE.Mesh(
-      new THREE.BoxGeometry(0.22, 0.05, 0.03),
-      new THREE.MeshStandardMaterial({ color: '#38bdf8', metalness: 0.7, roughness: 0.2 })
-    );
-    glasses.position.set(0, 0.015, -0.13);
-    devHeadGroup.add(glasses);
-
-    // Calm Executive Arms resting on padded armrests + gold watch
-    [-0.3, 0.3].forEach((ax) => {
-      const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.048, 0.28, 10), blazerMat);
-      upper.position.set(ax, 0.94, 0.04);
-      upper.rotation.x = 0.15;
-      devGroup.add(upper);
-      const fore = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.04, 0.28, 10), blazerMat);
-      fore.rotation.x = Math.PI / 2;
-      fore.position.set(ax, 0.82, -0.06);
-      devGroup.add(fore);
+    // Ears
+    [-0.14, 0.14].forEach((ex) => {
+      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 8), skinMat);
+      ear.position.set(ex, 0, 0);
+      devHeadGroup.add(ear);
     });
-    const watch = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.03, 12), accentChairMat);
+
+    // Sleek Dual-Lens Glasses (dark metallic rims + bridge)
+    const rimMat = new THREE.MeshStandardMaterial({ color: '#1e293b', metalness: 0.85, roughness: 0.2 });
+    [-0.052, 0.052].forEach((gx) => {
+      const lensRim = new THREE.Mesh(new THREE.TorusGeometry(0.036, 0.006, 8, 16), rimMat);
+      lensRim.position.set(gx, 0.015, -0.132);
+      devHeadGroup.add(lensRim);
+    });
+    const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.008, 0.008), rimMat);
+    bridge.position.set(0, 0.02, -0.135);
+    devHeadGroup.add(bridge);
+
+    // Connected Shoulders, Elbows, Forearms on Armrests & Hands + Gold Watch
+    [-1, 1].forEach((side) => {
+      const sx = side * 0.26;
+      const shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.062, 10, 10), blazerMat);
+      shoulder.position.set(sx, 1.05, 0.08);
+      devGroup.add(shoulder);
+
+      const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.048, 0.28, 10), blazerMat);
+      upper.position.set(side * 0.31, 0.92, 0.06);
+      upper.rotation.z = side * 0.22;
+      upper.rotation.x = 0.12;
+      devGroup.add(upper);
+
+      const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 10), blazerMat);
+      elbow.position.set(side * 0.36, 0.8, 0.04);
+      devGroup.add(elbow);
+
+      const fore = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.038, 0.28, 10), blazerMat);
+      fore.rotation.x = Math.PI / 2;
+      fore.position.set(side * 0.36, 0.8, -0.09);
+      devGroup.add(fore);
+
+      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 10), skinMat);
+      hand.position.set(side * 0.36, 0.8, -0.24);
+      devGroup.add(hand);
+    });
+    const watch = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.028, 12), accentChairMat);
     watch.rotation.x = Math.PI / 2;
-    watch.position.set(-0.3, 0.82, -0.19);
+    watch.position.set(-0.36, 0.8, -0.2);
     devGroup.add(watch);
 
     // Flagship Founder Dual-Monitor Setup (34" Ultrawide + Vertical Portrait Monitor)
@@ -2404,7 +2441,7 @@
         rgbLightL.intensity = 2.4;
         rgbLightR.intensity = 2.4;
         rgbStripMat.opacity = 0.95;
-        lightsBtn.textContent = '☀️ Lights';
+        lightsBtn.textContent = 'Lights Off';
       } else {
         scene.background.set('#070a0f');
         scene.fog.color.set('#070a0f');
@@ -2417,7 +2454,7 @@
         rgbLightL.intensity = 0;
         rgbLightR.intensity = 0;
         rgbStripMat.opacity = 0.15;
-        lightsBtn.textContent = '💡 Lights: Dark';
+        lightsBtn.textContent = 'Lights On';
       }
     };
 
