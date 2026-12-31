@@ -16,40 +16,56 @@
   <circle cx="30" cy="30" r="4" fill="#10b981">
     <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
   </circle>
-  <text x="42" y="34" fill="#10b981" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700">INTERACTIVE 3D WORKSPACE · CLICK TO ENTER ↗</text>
+  <text x="42" y="34" fill="#10b981" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700">LIVE 3D WORKSPACE &amp; SERVER RACK · CLICK TO ENTER ↗</text>
 
   <text x="30" y="78" fill="#f8fafc" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="32" font-weight="800" letter-spacing="-0.8">Krishna Choudhary</text>
   <text x="30" y="106" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="14">Product &amp; Backend Engineer · AI Systems · Mumbai, IN</text>
 
-  <text x="30" y="142" fill="#cbd5e1" font-family="'Inter', sans-serif" font-size="13.5">Step inside my 3D desk: inspect the live terminal or pull any</text>
-  <text x="30" y="160" fill="#cbd5e1" font-family="'Inter', sans-serif" font-size="13.5">project book off the wall shelf to explore what I've shipped.</text>
+  <text x="30" y="142" fill="#cbd5e1" font-family="'Inter', sans-serif" font-size="13.5">Step into my 3D workspace: inspect the live terminal or pull any</text>
+  <text x="30" y="160" fill="#cbd5e1" font-family="'Inter', sans-serif" font-size="13.5">server node out of the rack to explore what I've built.</text>
 
-  <rect x="30" y="180" width="248" height="30" rx="7" fill="#0b1d17" stroke="#10b981" stroke-width="1"/>
-  <text x="154" y="199" text-anchor="middle" fill="#10b981" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700">▶ ENTER 3D WORKSPACE ↗</text>
+  <rect x="30" y="180" width="256" height="30" rx="7" fill="#0b1d17" stroke="#10b981" stroke-width="1"/>
+  <text x="158" y="199" text-anchor="middle" fill="#10b981" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700">▶ ENTER 3D SERVER ROOM ↗</text>
 
-  <!-- Right: Stylized Mini Desk & Bookshelf Illustration -->
-  <g transform="translate(500, 22)">
-    <rect x="0" y="0" width="312" height="186" rx="12" fill="#090e15" stroke="#1e293b"/>
+  <!-- Right: Stylized Desk + 3D Server Rack -->
+  <g transform="translate(494, 20)">
+    <rect x="0" y="0" width="320" height="190" rx="12" fill="#090e15" stroke="#1e293b"/>
 
-    <!-- Wall Bookshelf with 6 colored project books -->
-    <rect x="24" y="64" width="264" height="6" rx="2" fill="#27303f"/>
-    <rect x="36" y="24" width="28" height="40" rx="2" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
-    <rect x="70" y="20" width="28" height="44" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
-    <rect x="104" y="24" width="28" height="40" rx="2" fill="#0f172a" stroke="#a78bfa" stroke-width="1.2"/>
-    <rect x="138" y="22" width="28" height="42" rx="2" fill="#0f172a" stroke="#fbbf24" stroke-width="1.2"/>
-    <rect x="172" y="24" width="28" height="40" rx="2" fill="#0f172a" stroke="#f472b6" stroke-width="1.2"/>
-    <rect x="206" y="20" width="28" height="44" rx="2" fill="#0f172a" stroke="#34d399" stroke-width="1.2"/>
-    <text x="246" y="48" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5">6 books</text>
+    <!-- Desk + Monitor (left half) -->
+    <rect x="20" y="64" width="130" height="74" rx="6" fill="#0d141d" stroke="#38bdf8" stroke-width="1.2"/>
+    <text x="32" y="86" fill="#10b981" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5">$ ./hce --live</text>
+    <rect x="32" y="98" width="104" height="5" rx="2" fill="#1e293b"/>
+    <rect x="32" y="98" width="66" height="5" rx="2" fill="#10b981"/>
+    <text x="32" y="122" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.5">2.5k+ users · 60k+ runs</text>
+    <rect x="76" y="138" width="18" height="12" fill="#1e293b"/>
+    <rect x="16" y="150" width="142" height="8" rx="3" fill="#1e2530"/>
 
-    <!-- Monitor & Desk -->
-    <rect x="96" y="88" width="120" height="66" rx="5" fill="#0d141d" stroke="#38bdf8" stroke-width="1.2"/>
-    <text x="108" y="108" fill="#10b981" font-family="'JetBrains Mono', Consolas, monospace" font-size="9">$ ./hce --live</text>
-    <rect x="108" y="118" width="92" height="5" rx="2" fill="#1e293b"/>
-    <rect x="108" y="118" width="58" height="5" rx="2" fill="#10b981"/>
-    <text x="108" y="138" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="8.5">2.5k+ users · 60k+ runs</text>
+    <!-- 19" Server Rack (right half, 6 nodes) -->
+    <rect x="176" y="18" width="124" height="152" rx="6" fill="#0c121a" stroke="#334155" stroke-width="1.2"/>
+    <g transform="translate(184, 26)">
+      <rect y="0" width="108" height="18" rx="3" fill="#090e14" stroke="#10b981" stroke-width="0.9"/>
+      <circle cx="10" cy="9" r="2.5" fill="#10b981"/>
+      <text x="20" y="12" fill="#e2e8f0" font-family="'JetBrains Mono', monospace" font-size="8">NODE-01 HCE</text>
 
-    <rect x="148" y="154" width="16" height="10" fill="#1e293b"/>
-    <rect x="24" y="164" width="264" height="8" rx="3" fill="#1e2530"/>
+      <rect y="23" width="108" height="18" rx="3" fill="#090e14" stroke="#38bdf8" stroke-width="0.9"/>
+      <circle cx="10" cy="32" r="2.5" fill="#38bdf8"/>
+      <text x="20" y="35" fill="#e2e8f0" font-family="'JetBrains Mono', monospace" font-size="8">NODE-02 ACADFLOW</text>
+
+      <rect y="46" width="108" height="18" rx="3" fill="#090e14" stroke="#a78bfa" stroke-width="0.9"/>
+      <circle cx="10" cy="55" r="2.5" fill="#a78bfa"/>
+      <text x="20" y="58" fill="#e2e8f0" font-family="'JetBrains Mono', monospace" font-size="8">NODE-03 FARMSEVA</text>
+
+      <rect y="69" width="108" height="18" rx="3" fill="#090e14" stroke="#fbbf24" stroke-width="0.9"/>
+      <circle cx="10" cy="78" r="2.5" fill="#fbbf24"/>
+      <text x="20" y="81" fill="#e2e8f0" font-family="'JetBrains Mono', monospace" font-size="8">NODE-04 ZENER</text>
+
+      <rect y="92" width="108" height="18" rx="3" fill="#090e14" stroke="#f472b6" stroke-width="0.9"/>
+      <circle cx="10" cy="101" r="2.5" fill="#f472b6"/>
+      <text x="20" y="104" fill="#e2e8f0" font-family="'JetBrains Mono', monospace" font-size="8">NODE-05 EDUCODS</text>
+
+      <rect y="115" width="108" height="18" rx="3" fill="#090e14" stroke="#34d399" stroke-width="0.9"/>
+      <circle cx="10" cy="124" r="2.5" fill="#34d399"/>
+      <text x="20" y="127" fill="#e2e8f0" font-family="'JetBrains Mono', monospace" font-size="8">NODE-06 AGROSEVA</text>
+    </g>
   </g>
 </svg>
-

@@ -124,7 +124,7 @@
 
   <div class="hud-bottom">
     <div class="shelf-bar" id="quickBar"></div>
-    <div class="hint">Drag to orbit · Scroll to zoom · Click any book on the shelf or the monitor</div>
+    <div class="hint">Drag to orbit · Scroll to zoom · Hover/click any server node in the 3D rack or the monitor</div>
   </div>
 
   <div class="modal-backdrop" id="modalBackdrop">
@@ -296,7 +296,7 @@
     scene.fog = new THREE.FogExp2('#070a0f', 0.045);
 
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 50);
-    camera.position.set(3.8, 2.9, 5.4);
+    camera.position.set(3.4, 2.8, 5.8);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -307,7 +307,7 @@
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.target.set(0, 1.15, -0.3);
+    controls.target.set(0.7, 1.25, -0.3);
     controls.minDistance = 2.6;
     controls.maxDistance = 9.5;
     controls.maxPolarAngle = Math.PI / 2 - 0.05;
@@ -447,58 +447,109 @@
     lampShade.rotation.z = -0.4;
     scene.add(lampShade);
 
-    // Wall Bookshelf + Interactive 3D Project Books!
-    const shelfBoard = new THREE.Mesh(
-      new THREE.BoxGeometry(3.2, 0.08, 0.52),
-      new THREE.MeshStandardMaterial({ color: '#27303f', roughness: 0.7 })
-    );
-    shelfBoard.position.set(0, 2.55, -1.25);
-    shelfBoard.castShadow = true;
-    scene.add(shelfBoard);
+    // 3D Server Rack (each 1U/2U blade node = 1 project)
+    const rackGroup = new THREE.Group();
+    rackGroup.position.set(2.35, 0, -0.55);
+    rackGroup.rotation.y = -0.35;
+    scene.add(rackGroup);
 
-    function makeSpineTexture(text, color) {
+    const rackMat = new THREE.MeshStandardMaterial({ color: '#0c1118', metalness: 0.7, roughness: 0.35 });
+    const rackFrame = new THREE.Mesh(new THREE.BoxGeometry(1.52, 2.75, 0.92), rackMat);
+    rackFrame.position.set(0, 1.375, 0);
+    rackFrame.castShadow = true;
+    rackFrame.receiveShadow = true;
+    rackGroup.add(rackFrame);
+
+    // Rack side rails
+    const railMat = new THREE.MeshStandardMaterial({ color: '#1e293b', metalness: 0.8, roughness: 0.3 });
+    [-0.72, 0.72].forEach((x) => {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.68, 0.04), railMat);
+      rail.position.set(x, 1.375, 0.46);
+      rackGroup.add(rail);
+    });
+
+    function makeNodeFaceplate(proj, idx, pulseOn) {
       const c = document.createElement('canvas');
-      c.width = 128;
-      c.height = 512;
+      c.width = 512;
+      c.height = 112;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(0, 0, 128, 512);
-      ctx.fillStyle = color;
-      ctx.fillRect(0, 0, 128, 28);
-      ctx.fillRect(0, 484, 128, 28);
-      ctx.save();
-      ctx.translate(64, 256);
-      ctx.rotate(-Math.PI / 2);
+      ctx.fillStyle = '#090e14';
+      ctx.fillRect(0, 0, 512, 112);
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(2, 2, 508, 108);
+
+      // Left accent bar
+      ctx.fillStyle = proj.color;
+      ctx.fillRect(6, 6, 10, 100);
+
+      // Status LED
+      ctx.beginPath();
+      ctx.arc(38, 34, 8, 0, Math.PI * 2);
+      ctx.fillStyle = pulseOn ? proj.color : '#1e293b';
+      ctx.fill();
+
+      // Node ID & Project Name
+      ctx.fillStyle = '#64748b';
+      ctx.font = 'bold 18px monospace';
+      ctx.fillText(`NODE-0${idx + 1}  ·  ONLINE`, 58, 40);
+
       ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 34px monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(text, 0, 0);
-      ctx.restore();
-      return new THREE.CanvasTexture(c);
+      ctx.font = 'bold 28px monospace';
+      ctx.fillText(proj.spine, 58, 82);
+
+      // Right-side vent / activity bars
+      for (let v = 0; v < 6; v++) {
+        ctx.fillStyle = (v + idx) % 2 === 0 && pulseOn ? proj.color : '#16202e';
+        ctx.fillRect(390 + v * 16, 36, 10, 40);
+      }
+      return c;
     }
 
     const interactiveObjects = [scrMesh];
-    const bookMeshes = [];
+    const nodeMeshes = [];
 
     PROJECTS.forEach((proj, idx) => {
-      const height = 0.62 + (idx % 2) * 0.07;
-      const geo = new THREE.BoxGeometry(0.16, height, 0.38);
-      const coverMat = new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.6 });
-      const spineMat = new THREE.MeshStandardMaterial({
-        map: makeSpineTexture(proj.spine, proj.color),
-        roughness: 0.45
-      });
-      // BoxGeometry faces: +x, -x, +y, -y, +z (front spine), -z
-      const book = new THREE.Mesh(geo, [coverMat, coverMat, coverMat, coverMat, spineMat, coverMat]);
-      const baseZ = -1.24;
-      book.position.set(-1.1 + idx * 0.42, 2.59 + height / 2, baseZ);
-      book.castShadow = true;
-      book.userData = { clickable: true, isBook: true, baseZ, data: proj };
-      scene.add(book);
-      interactiveObjects.push(book);
-      bookMeshes.push(book);
+      const nodeH = 0.34;
+      const geo = new THREE.BoxGeometry(1.36, nodeH, 0.86);
+      const bodyMat = new THREE.MeshStandardMaterial({ color: '#111827', metalness: 0.6, roughness: 0.4 });
+
+      const faceCanvas = makeNodeFaceplate(proj, idx, true);
+      const faceTex = new THREE.CanvasTexture(faceCanvas);
+      const faceMat = new THREE.MeshBasicMaterial({ map: faceTex });
+
+      const node = new THREE.Mesh(geo, [bodyMat, bodyMat, bodyMat, bodyMat, faceMat, bodyMat]);
+      const baseZ = 0.05;
+      // Stack from top of rack downward
+      const yPos = 2.38 - idx * 0.39;
+      node.position.set(0, yPos, baseZ);
+      node.castShadow = true;
+      node.userData = {
+        clickable: true,
+        isNode: true,
+        baseZ,
+        data: proj,
+        idx,
+        faceCanvas,
+        faceTex
+      };
+      rackGroup.add(node);
+      interactiveObjects.push(node);
+      nodeMeshes.push(node);
     });
+
+    // Blink node LEDs subtly
+    let ledPhase = 0;
+    setInterval(() => {
+      ledPhase += 1;
+      nodeMeshes.forEach((n) => {
+        const pulseOn = (ledPhase + n.userData.idx) % 4 !== 0;
+        const updated = makeNodeFaceplate(n.userData.data, n.userData.idx, pulseOn);
+        const ctx = n.userData.faceCanvas.getContext('2d');
+        ctx.drawImage(updated, 0, 0);
+        n.userData.faceTex.needsUpdate = true;
+      });
+    }, 550);
 
     // Raycasting (Hover + Click)
     const raycaster = new THREE.Raycaster();
@@ -532,9 +583,9 @@
 
     function animate() {
       requestAnimationFrame(animate);
-      bookMeshes.forEach((b) => {
-        const targetZ = hovered === b ? b.userData.baseZ + 0.16 : b.userData.baseZ;
-        b.position.z += (targetZ - b.position.z) * 0.14;
+      nodeMeshes.forEach((n) => {
+        const targetZ = hovered === n ? n.userData.baseZ + 0.24 : n.userData.baseZ;
+        n.position.z += (targetZ - n.position.z) * 0.14;
       });
       controls.update();
       renderer.render(scene, camera);

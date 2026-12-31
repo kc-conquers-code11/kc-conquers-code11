@@ -19,10 +19,10 @@
   </a>
 </p>
 
-### 📚 Project Bookshelf *(click any book to open)*
+### 🖥️ Server Rack Nodes *(click any node to inspect)*
 
 <details>
-<summary><b>📕 Hybrid Creative Engine (HCE)</b> — <code>Clever Studio · AI Systems</code></summary>
+<summary><b>🟢 NODE-01 · Hybrid Creative Engine (HCE)</b> — <code>Clever Studio · AI Systems</code></summary>
 <br/>
 
 - **What it is:** End-to-end AI creative engineering platform built from scratch.
@@ -32,7 +32,7 @@
 </details>
 
 <details>
-<summary><b>📘 AcadFlow</b> — <code>2,500+ students · 100+ faculty · 60,000+ submissions</code></summary>
+<summary><b>🔵 NODE-02 · AcadFlow</b> — <code>2,500+ students · 100+ faculty · 60,000+ submissions</code></summary>
 <br/>
 
 - **What it is:** AI-powered academic platform scaled from departmental use to college-wide production.
@@ -41,7 +41,7 @@
 </details>
 
 <details>
-<summary><b>📗 FarmSeva</b> — <code>SIH 2025 Grand Finale Finalist</code></summary>
+<summary><b>🟣 NODE-03 · FarmSeva</b> — <code>SIH 2025 Grand Finale Finalist</code></summary>
 <br/>
 
 - **What it is:** Digital farm management & biosecurity risk portal built for the Ministry of Fisheries, Animal Husbandry & Dairying (Govt. of India).
@@ -50,7 +50,7 @@
 </details>
 
 <details>
-<summary><b>📙 Zener Diode Virtual Lab & Educods</b> — <code>900+ active learners</code></summary>
+<summary><b>🟡 NODE-04 &amp; 05 · Zener Lab &amp; Educods</b> — <code>900+ active learners</code></summary>
 <br/>
 
 - **Zener Virtual Lab:** Interactive circuit waveform simulator used by `550+` students (`JavaScript`, `p5.js`, `Chart.js`, `Firebase`) · **[Live ↗](https://zenersim.netlify.app)**
@@ -59,7 +59,7 @@
 </details>
 
 <details>
-<summary><b>📓 AgroSeva</b> — <code>Winner, Best UI/UX Track · Quasar 4.0 National Hackathon</code></summary>
+<summary><b>🟢 NODE-06 · AgroSeva</b> — <code>Winner, Best UI/UX Track · Quasar 4.0 National Hackathon</code></summary>
 <br/>
 
 - **What it is:** Autonomous smart irrigation & farm intelligence mobile system (`React Native`, `Expo`, `IoT`).
